@@ -101,7 +101,13 @@
       "overall_198": {
         "pass": "181/198",
         "acc_pct": 91.41,
-        "median_tokens": 1836.5
+        "median_tokens": 1836.5,
+        "mean_tokens": 6496.7,
+        "stock_pass": "181/198",
+        "stock_acc_pct": 91.41,
+        "stock_median_tokens": 2493.5,
+        "stock_mean_tokens": 6751.2,
+        "median_tokens_delta_vs_stock_pct": -26.3
       },
       "transferable_96": {
         "pass": "89/96",
@@ -110,12 +116,18 @@
           87.5,
           97.92
         ],
-        "median_tokens": 963.5
+        "median_tokens": 963.5,
+        "stock_pass": "91/96",
+        "stock_acc_pct": 94.79,
+        "stock_median_tokens": 1054.5
       },
       "quantum_mechanics_25": {
         "pass": "25/25",
         "acc_pct": 100.0,
-        "median_tokens": 601.0
+        "median_tokens": 601.0,
+        "stock_pass": "25/25",
+        "stock_acc_pct": 100.0,
+        "stock_median_tokens": 693.0
       },
       "arcane_102": {
         "pass": "92/102",
@@ -124,7 +136,10 @@
           84.31,
           95.1
         ],
-        "median_tokens": 4064.5
+        "median_tokens": 4064.5,
+        "stock_pass": "90/102",
+        "stock_acc_pct": 88.24,
+        "stock_median_tokens": 5213.0
       },
       "organic_chemistry_72": {
         "pass": "63/72",
@@ -133,7 +148,12 @@
           79.17,
           94.44
         ],
-        "median_tokens": 5407.0
+        "median_tokens": 5407.0,
+        "stock_pass": "61/72",
+        "stock_acc_pct": 84.72,
+        "stock_median_tokens": 7174.0,
+        "stock_organic_chem_vs_transferable_median_token_ratio_x": 6.8,
+        "stock_organic_chem_vs_quantum_mech_median_token_ratio_x": 10.35
       },
       "organic_chem_vs_transferable_median_token_ratio_x": 5.61,
       "organic_chem_vs_quantum_mech_median_token_ratio_x": 9.0

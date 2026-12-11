@@ -30,18 +30,18 @@ Because the capability is already inside the base `552B` model (`deepseek-ai/Dee
 | **`LiveCodeBench v6` `hard20_disjoint`** *(`64k` uncapped)* | `16 / 20` (`80.0%`, `2` caps) | **`18 / 20` (`90.0%`, `0` caps, `5/5` LC Hard)** | `13,209` med *(18,618 mean)* | **`11,534` med** *(14,469 mean)* | **`+10.0 pp` · `-22.3%` mean / `-12.7%` med tok** |
 | **`LiveCodeBench v6` Full `lcb53`** *(`45` Hard + `8` Med, `64k`)* | `47 / 53` (`88.7%`) | **`47 / 53` (`88.7%`, `14/14` LeetCode)** | `16,413` med *(18,122 mean)* | **`13,975` med** *(16,612 mean)* | **Tied `88.7%` · `-14.9%` med / `-8.3%` mean tok** |
 | **`GroundedFaith-Hard24`** *(Adversarial Context, Think)* | `23 / 24` (`95.8%`, `1` halluc.) | **`24 / 24` (`100.0%`, `0` halluc.)** | `414` mean | **`430` mean** | **`0` hallucinations · `1.09×` faster** |
-| **`GPQA Diamond` Aggregate** *(`198` Qs, `temp=1.0`, `64k`)* | `92.2%` *(4-ep ref)* | **`91.4%` (`181 / 198`, ±2.0%)** | `7,047` mean | **`6,497` mean** *(1,837 med)* | **Statistically tied · `-7.8%` mean tok** |
+| **`GPQA Diamond` Aggregate** *(`198` Qs, paired `temp=1.0`, `64k`)* | `181 / 198` (`91.4%`) | **`181 / 198` (`91.4%`)** | `2,494` med *(6,751 mean)* | **`1,837` med** *(6,497 mean)* | **Exact `181/198` tie · `-26.3%` med tok** |
 | **Single-Stream Decode Speed** *(Official qualification suite)* | `1.00×` ref | **`~1.00×` Stock** | — | — | **Zero per-token throughput penalty** |
 
-### Inside `GPQA Diamond` (`SC1` Split by Official Rein et al. `Subdomain`, Zero Hand-Picked Questions)
+### Inside `GPQA Diamond` (Paired `Stock` vs. `SC1` by Official Rein et al. `Subdomain`, Zero Hand-Picked Questions)
 
-| Official `GPQA Diamond` Cohort | Questions (`%` of Exam) | `SC1` Score | `SC1` Median Tokens | Token Ratio vs. `Transferable` |
-|---|---:|---:|---:|---:|
-| **`GPQA-Transferable` (9 First-Principles Subdomains)** | **`96` (`48.5%`)** | **`89 / 96` (`92.7%`)** | **`964` tok** | **`1.0×` (baseline)** |
-| ↳ *Quantum Mechanics (Linear Operators / Eigenvalues)* | `25` (`12.6%`) | **`25 / 25` (`100.0%`)** | **`601` tok** | **`0.62×`** |
-| **`GPQA-Arcane` (4 Pathway / Nomenclature Subdomains)** | **`102` (`51.5%`)** | **`92 / 102` (`90.2%`)** | **`4,065` tok** | **`4.2×` longer** |
-| ↳ *Organic Chemistry Alone (Named-Reagent Synthesis)* | `72` (`36.4%`) | **`63 / 72` (`87.5%`)** | **`5,407` tok** | **`5.6×` longer (`9.0×` vs. QM!)** |
-| **All `GPQA Diamond`** | **`198` (`100%`)** | **`181 / 198` (`91.4%`)** | **`1,837` med** *(6,497 mean)* | — |
+| Official `GPQA Diamond` Cohort | Questions (`%` of Exam) | Stock Score | **`SC1` Score** | Stock Median Tokens | **`SC1` Median Tokens** | Token Delta & Ratio |
+|---|---:|---:|---:|---:|---:|---:|
+| **`GPQA-Transferable` (9 First-Principles Subdomains)** | **`96` (`48.5%`)** | `91 / 96` (`94.8%`) | **`89 / 96` (`92.7%`)** | `1,055` tok | **`964` tok** | **`-8.6%` med tok · `1.0×` baseline** |
+| ↳ *Quantum Mechanics (Linear Operators / Eigenvalues)* | `25` (`12.6%`) | `25 / 25` (`100.0%`) | **`25 / 25` (`100.0%`)** | `693` tok | **`601` tok** | **`-13.3%` med tok (`100%` on both)** |
+| **`GPQA-Arcane` (4 Pathway / Nomenclature Subdomains)** | **`102` (`51.5%`)** | `90 / 102` (`88.2%`) | **`92 / 102` (`90.2%`)** | `5,213` tok | **`4,065` tok** | **`-22.0%` med tok (`4.2×–4.9×` Transferable)** |
+| ↳ *Organic Chemistry Alone (Named-Reagent Synthesis)* | `72` (`36.4%`) | `61 / 72` (`84.7%`) | **`63 / 72` (`87.5%`)** | **`7,174` tok** *(`6.8×`)* | **`5,407` tok** *(`5.6×`)* | **`-24.6%` med tok (`6.8×–10.4×` longer on Stock!)** |
+| **All `GPQA Diamond`** | **`198` (`100%`)** | `181 / 198` (`91.4%`) | **`181 / 198` (`91.4%`)** | `2,494` med *(6,751 mean)* | **`1,837` med** *(6,497 mean)* | **Exact `181/198` tie · `-26.3%` med tok** |
 
 ---
 
@@ -81,9 +81,10 @@ cd ExamReflex
 # 1. Run full SHA-256, dataset audit & self-test suite:
 python3 scripts/verify_repo_hygiene.py
 
-# 2. Recompute SC1's GPQA Transferable (96 Q) vs. GPQA Arcane (102 Q) bootstrap table:
+# 2. Recompute paired Stock & SC1 GPQA Transferable (96 Q) vs. GPQA Arcane (102 Q) bootstrap tables:
 python3 scripts/score_gpqa_transferable_vs_arcane.py \
-  --outcomes receipts/sc1_1pass/gpqa_diamond_outcomes.jsonl
+  --outcomes receipts/stock_t1/gpqa_diamond_outcomes.jsonl \
+             receipts/sc1_1pass/gpqa_diamond_outcomes.jsonl
 ```
 
 ---
