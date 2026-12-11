@@ -50,7 +50,7 @@ Because the capability is already inside the base `552B` model (`deepseek-ai/Dee
 ```text
 ExamReflex/
 ├── checkpoints/
-│   └── simple-candidate-1/                  # Ready-to-serve SC1 17.39M 1-Pass LoRA (sushi & vLLM compatible)
+│   └── simple-candidate-1/                  # Verified SC1 17.39M 1-Pass LoRA (SC2 weights not yet released — still cooking!)
 ├── data/
 │   ├── gpqa_transferable_vs_arcane.json     # Pre-registered 198-Q Rein et al. Subdomain split (SHA-256: e744fec2...)
 │   ├── sc1_goldilocks300_train.jsonl.gz     # SC1 training set (300 Goldilocks + 96 Stock retention rows)
