@@ -42,39 +42,60 @@
     "held_out_cli_agent_workflows_16": {
       "pass": "16/16",
       "pass_pct": 100.0,
+      "stock_pass": "16/16",
       "causal_batch_violations": 0,
-      "mean_tokens_delta_vs_stock_pct": -26.2
+      "median_tokens": 1446.5,
+      "stock_median_tokens": 1614.5,
+      "mean_tokens": 1463.4,
+      "stock_mean_tokens": 1983.6,
+      "mean_tokens_delta_vs_stock_pct": -26.2,
+      "end_to_end_speedup_vs_stock_x": 1.56,
+      "elapsed_time_delta_vs_stock_pct": -35.8
     },
     "livecodebench_v6_hard20_disjoint_64k": {
       "pass": "18/20",
       "pass_pct": 90.0,
       "stock_pass": "16/20",
       "cap_hits": 0,
+      "stock_cap_hits": 2,
       "median_tokens": 11533.5,
-      "stock_median_tokens": 16413.0,
-      "median_tokens_delta_vs_stock_pct": -29.7
+      "stock_median_tokens": 13208.5,
+      "median_tokens_delta_vs_stock_pct": -12.7,
+      "mean_tokens": 14469.0,
+      "stock_mean_tokens": 18618.2,
+      "mean_tokens_delta_vs_stock_pct": -22.3
     },
     "livecodebench_v6_full_lcb53_64k": {
       "pass": "47/53",
       "pass_pct": 88.68,
+      "stock_pass": "47/53",
       "leetcode_pass": "14/14",
       "medium_pass": "8/8",
       "hard_pass": "39/45",
       "cap_hits": 2,
-      "stock_cap_hits": 8,
-      "median_tokens": 13975
+      "stock_cap_hits": 2,
+      "median_tokens": 13975,
+      "stock_median_tokens": 16413,
+      "median_tokens_delta_vs_stock_pct": -14.9,
+      "mean_tokens": 16612.0,
+      "stock_mean_tokens": 18121.5,
+      "mean_tokens_delta_vs_stock_pct": -8.3
     },
     "grounded_faith_hard24": {
       "think_pass": "24/24",
       "think_pass_pct": 100.0,
       "think_hallucinations": 0,
+      "stock_think_pass": "23/24",
+      "stock_think_hallucinations": 1,
+      "think_mean_tokens": 430.1,
+      "stock_think_mean_tokens": 413.9,
+      "end_to_end_speedup_vs_stock_x": 1.09,
       "direct_pass": "21/24",
       "direct_pass_pct": 87.5
     },
     "protocol16_causal_ordering_48": {
       "pass": "23/48",
-      "pass_pct": 47.92,
-      "ac7_1_gear1_pass": "20/48"
+      "pass_pct": 47.92
     },
     "gpqa_diamond_198": {
       "overall_198": {
@@ -117,7 +138,6 @@
       "organic_chem_vs_transferable_median_token_ratio_x": 5.61,
       "organic_chem_vs_quantum_mech_median_token_ratio_x": 9.0
     },
-    "single_stream_decode_throughput_ratio_vs_stock_x": 1.0,
-    "single_stream_decode_speedup_vs_t2_loop_pct": 27.5
+    "single_stream_decode_throughput_ratio_vs_stock_x": 1.0
   }
 }

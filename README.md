@@ -21,19 +21,27 @@ Because the capability is already inside the base `552B` model (`deepseek-ai/Dee
 
 ---
 
-## Headline Results (`Simple Candidate 1` / `SC1`, Native `High` Effort)
+## Headline Results (`Simple Candidate 1` / `SC1` vs. Unmodified `Stock`, Native `High` Effort)
 
-| Evaluation Suite (`effort = high`) | Stock Base (`T = 1`) | **`SC1` (`17.39M`, `1-Pass L30–37`)** | Relative Efficiency / Speedup |
-|---|---:|---:|---:|
-| **`Agentic19` Multi-File Repo Bugfixes** *(Native `<\|DSML\|>`)* | `16 / 19` (`84.2%`) | **`18 / 19` (`94.7%`, `99.5%` valid tools)** | **`1.70×` faster end-to-end (`-41.3%` elapsed time)** |
-| **Held-Out CLI & Agent Workflows (`16` tasks)** | `16 / 16` (`100.0%`) | **`16 / 16` (`100.0%`, `0` causal violations)** | **`-26.2%` mean tokens** |
-| **`LiveCodeBench v6` `hard20_disjoint @ 64k`** | `16 / 20` (`80.0%`) | **`18 / 20` (`90.0%`, `0` cap hits, `5/5` LC Hard)** | **`-29.7%` median tokens (`11,534` vs. `16,413`)** |
-| **`LiveCodeBench v6` Full `lcb53 @ 64k`** | `47 / 53` (`88.7%`, `8` caps) | **`47 / 53` (`88.7%`, `14/14` LeetCode, `2` caps)** | **`-75%` 64k context-cap blowups** |
-| **`GroundedFaith-Hard24` (Think Mode)** | — | **`24 / 24` (`100.0%`, `0` hallucinations)** | `430` mean tokens |
-| **`Protocol-16` Causal Tool Ordering (`48` trials)** | — | **`23 / 48` (`47.9%`)** *(vs. `AC-7.1 Gear 1` `41.7%`)* | Strict causal prerequisite check |
-| **`GPQA-Transferable` (`96` Qs, 9 Subdomains)** | — | **`89 / 96` (`92.7%`)** *(`25/25 = 100%` Quantum Mech!)* | **`964` median tokens (`601` on Quantum Mech)** |
-| **`GPQA-Arcane` (`102` Qs, 4 Subdomains)** | — | **`92 / 102` (`90.2%`)** *(`63/72 = 87.5%` Organic Chem)* | `4,065` median tokens (`5,407` Organic Chem = **`5.6×` longer**) |
-| **Aggregate `GPQA Diamond` (`198` Qs)** | — | **`181 / 198` (`91.4%`)** | `1,837` median tokens (`~1.00×` single-pass decode speed) |
+| Evaluation Suite (`effort = high`) | Stock `DeepSeek-V4.1-Flash` | **`SC1` (`17.39M`, `1-Pass L30–37`)** | Stock Tokens | **`SC1` Tokens** | Token & End-to-End Delta |
+|---|---:|---:|---:|---:|---:|
+| **`Agentic19` Multi-File Repo Bugfixes** *(Native `<\|DSML\|>`)* | `16 / 19` (`84.2%`) | **`18 / 19` (`94.7%`, `99.5%` valid tools)** | `10,208` med *(11,083 mean)* | **`8,283` med** *(9,665 mean)* | **`-18.9%` med tok · `1.70×` faster (`-41.3%` time)** |
+| **Held-Out CLI & Agent Workflows** *(`16` tasks)* | `16 / 16` (`100.0%`) | **`16 / 16` (`100.0%`, `0` causal violations)** | `1,615` med *(1,984 mean)* | **`1,447` med** *(1,463 mean)* | **`-26.2%` mean tok · `1.56×` faster (`-35.8%` time)** |
+| **`LiveCodeBench v6` `hard20_disjoint`** *(`64k` uncapped)* | `16 / 20` (`80.0%`, `2` caps) | **`18 / 20` (`90.0%`, `0` caps, `5/5` LC Hard)** | `13,209` med *(18,618 mean)* | **`11,534` med** *(14,469 mean)* | **`+10.0 pp` · `-22.3%` mean / `-12.7%` med tok** |
+| **`LiveCodeBench v6` Full `lcb53`** *(`45` Hard + `8` Med, `64k`)* | `47 / 53` (`88.7%`) | **`47 / 53` (`88.7%`, `14/14` LeetCode)** | `16,413` med *(18,122 mean)* | **`13,975` med** *(16,612 mean)* | **Tied `88.7%` · `-14.9%` med / `-8.3%` mean tok** |
+| **`GroundedFaith-Hard24`** *(Adversarial Context, Think)* | `23 / 24` (`95.8%`, `1` halluc.) | **`24 / 24` (`100.0%`, `0` halluc.)** | `414` mean | **`430` mean** | **`0` hallucinations · `1.09×` faster** |
+| **`GPQA Diamond` Aggregate** *(`198` Qs, `temp=1.0`, `64k`)* | `92.2%` *(4-ep ref)* | **`91.4%` (`181 / 198`, ±2.0%)** | `7,047` mean | **`6,497` mean** *(1,837 med)* | **Statistically tied · `-7.8%` mean tok** |
+| **Single-Stream Decode Speed** *(Official qualification suite)* | `1.00×` ref | **`~1.00×` Stock** | — | — | **Zero per-token throughput penalty** |
+
+### Inside `GPQA Diamond` (`SC1` Split by Official Rein et al. `Subdomain`, Zero Hand-Picked Questions)
+
+| Official `GPQA Diamond` Cohort | Questions (`%` of Exam) | `SC1` Score | `SC1` Median Tokens | Token Ratio vs. `Transferable` |
+|---|---:|---:|---:|---:|
+| **`GPQA-Transferable` (9 First-Principles Subdomains)** | **`96` (`48.5%`)** | **`89 / 96` (`92.7%`)** | **`964` tok** | **`1.0×` (baseline)** |
+| ↳ *Quantum Mechanics (Linear Operators / Eigenvalues)* | `25` (`12.6%`) | **`25 / 25` (`100.0%`)** | **`601` tok** | **`0.62×`** |
+| **`GPQA-Arcane` (4 Pathway / Nomenclature Subdomains)** | **`102` (`51.5%`)** | **`92 / 102` (`90.2%`)** | **`4,065` tok** | **`4.2×` longer** |
+| ↳ *Organic Chemistry Alone (Named-Reagent Synthesis)* | `72` (`36.4%`) | **`63 / 72` (`87.5%`)** | **`5,407` tok** | **`5.6×` longer (`9.0×` vs. QM!)** |
+| **All `GPQA Diamond`** | **`198` (`100%`)** | **`181 / 198` (`91.4%`)** | **`1,837` med** *(6,497 mean)* | — |
 
 ---
 
