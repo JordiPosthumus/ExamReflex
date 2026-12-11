@@ -1,0 +1,143 @@
+# ExamReflex — Un-Training the Benchmaxed Exam Reflex
+
+Open-source weights, datasets, pre-registered `GPQA Transferable` vs. `GPQA Arcane` partition, and 5-step reproduction scripts accompanying **[Un-Training the Exam Reflex?](https://jordisblog.com/posts/untraining-the-exam-reflex/)** on [`jordisblog.com`](https://jordisblog.com).
+
+---
+
+## Why Does a `0.003%` Late-Layer LoRA on `300` Examples Do This?
+
+When frontier labs optimize reasoning models for single-number academic leaderboards (*benchmaxing*), they inadvertently train an over-coached exam habit.
+
+Sorting Rein et al.'s official **`GPQA Diamond`** (`198` questions) strictly by its published `Subdomain` column — with zero hand-picked questions — reveals why:
+- **`36.4%` (`72 / 198`) of the entire benchmark is a single subject: `Organic Chemistry`.** Together with `Molecular Biology` (`15`), `High-energy particle physics` (`14`), and `Inorganic Chemistry` (`1`), **`51.5%` (`102 / 198`) is `GPQA-Arcane`** — specialized nomenclature, pathway recall, and named-reagent exceptions that cannot be derived from first principles.
+- The other **`48.5%` (`96 / 198`) is `GPQA-Transferable`** (*Quantum Mechanics, General Physics, General Chemistry [thermodynamics/kinetics/equilibrium], Astrophysics, Relativistic Mechanics, Electromagnetism & Photonics, Genetics, Optics & Acoustics, Condensed Matter Physics*), where compact laws derive the answer.
+
+When RL post-training rewards every extra `+0.5%` on arcane reagent recall, the model learns one superstitious rule: **never put the chalk down** — rummage through memory for 5,000–7,000 tokens (`5.6×` longer than Transferable GPQA and `9.0×` longer than Quantum Mechanics, where `SC1` hits `25 / 25 = 100%` in `601` median tokens!). Worse, that thin late-layer stopping anxiety leaks into everyday software engineering, where all facts and `pytest` checks sit right on the workbench.
+
+Because the capability is already inside the base `552B` model (`deepseek-ai/DeepSeek-V4.1-Flash-1017`) and only a thin post-training stopping threshold is getting in the way:
+1. **Freeze `80%` of the 40-layer network (`L0–29` and `L38–39`) completely untouched** — preserving every Engram and routed-expert memory table.
+2. **Attach a pure single-pass rank-`32` LoRA (`17,391,616` params = `0.003%` of `552B`) to just `8` late layers (`L30–37`)** — zero recurrent layer looping (`--control`), zero Stage-2 DPO, zero speculative-drafter surgery.
+3. **Train for ~90 minutes on a single Apple Silicon Mac on `~300` two-sided "Goldilocks" on-policy trajectories + `25%` Stock retention rows.**
+
+---
+
+## Headline Results (`Simple Candidate 1` / `SC1`, Native `High` Effort)
+
+| Evaluation Suite (`effort = high`) | Stock Base (`T = 1`) | **`SC1` (`17.39M`, `1-Pass L30–37`)** | Relative Efficiency / Speedup |
+|---|---:|---:|---:|
+| **`Agentic19` Multi-File Repo Bugfixes** *(Native `<\|DSML\|>`)* | `16 / 19` (`84.2%`) | **`18 / 19` (`94.7%`, `99.5%` valid tools)** | **`1.70×` faster end-to-end (`-41.3%` elapsed time)** |
+| **Held-Out CLI & Agent Workflows (`16` tasks)** | `16 / 16` (`100.0%`) | **`16 / 16` (`100.0%`, `0` causal violations)** | **`-26.2%` mean tokens** |
+| **`LiveCodeBench v6` `hard20_disjoint @ 64k`** | `16 / 20` (`80.0%`) | **`18 / 20` (`90.0%`, `0` cap hits, `5/5` LC Hard)** | **`-29.7%` median tokens (`11,534` vs. `16,413`)** |
+| **`LiveCodeBench v6` Full `lcb53 @ 64k`** | `47 / 53` (`88.7%`, `8` caps) | **`47 / 53` (`88.7%`, `14/14` LeetCode, `2` caps)** | **`-75%` 64k context-cap blowups** |
+| **`GroundedFaith-Hard24` (Think Mode)** | — | **`24 / 24` (`100.0%`, `0` hallucinations)** | `430` mean tokens |
+| **`Protocol-16` Causal Tool Ordering (`48` trials)** | — | **`23 / 48` (`47.9%`)** *(vs. `AC-7.1 Gear 1` `41.7%`)* | Strict causal prerequisite check |
+| **`GPQA-Transferable` (`96` Qs, 9 Subdomains)** | — | **`89 / 96` (`92.7%`)** *(`25/25 = 100%` Quantum Mech!)* | **`964` median tokens (`601` on Quantum Mech)** |
+| **`GPQA-Arcane` (`102` Qs, 4 Subdomains)** | — | **`92 / 102` (`90.2%`)** *(`63/72 = 87.5%` Organic Chem)* | `4,065` median tokens (`5,407` Organic Chem = **`5.6×` longer**) |
+| **Aggregate `GPQA Diamond` (`198` Qs)** | — | **`181 / 198` (`91.4%`)** | `1,837` median tokens (`~1.00×` single-pass decode speed) |
+
+---
+
+## Repository Contents
+
+```text
+ExamReflex/
+├── checkpoints/
+│   └── simple-candidate-1/                  # Ready-to-serve SC1 17.39M 1-Pass LoRA (sushi & vLLM compatible)
+├── data/
+│   ├── gpqa_transferable_vs_arcane.json     # Pre-registered 198-Q Rein et al. Subdomain split (SHA-256: e744fec2...)
+│   ├── sc1_goldilocks300_train.jsonl.gz     # SC1 training set (300 Goldilocks + 96 Stock retention rows)
+│   ├── sc2_pure_stock_train.jsonl.gz        # SC2 100% Pure-Stock @ temp=1.0 training set (304 Goldilocks + 96 ret)
+│   ├── sc2_multiturn_conversations.jsonl.gz # 59 human-readable OpenAI messages+tools Pure-Stock Goldilocks traces
+│   └── manifests/                           # Dataset provenance & two-sided filter rejection counts
+├── receipts/
+│   └── sc1_1pass/                           # SC1 scorecard, 288-step MLX loss curve & 198-Q GPQA outcomes
+└── scripts/
+    ├── filter_goldilocks.py                 # Step 2: Two-sided Goldilocks band & multi-turn empty-think guard
+    ├── decontam_13gram.py                   # Step 3: Exact 13-gram benchmark decontamination filter
+    ├── train_exam_reflex_lora.py            # Step 4: 1-command single-pass L30-37 r=32 trainer & exporter
+    ├── score_gpqa_transferable_vs_arcane.py # Step 5: Deterministic 9-vs-4 Subdomain partitioner & bootstrap scorer
+    ├── eval_gpqa_diamond.py                 # Live OpenAI-endpoint GPQA Diamond evaluator (effort=high, temp=1.0)
+    └── verify_repo_hygiene.py               # Automated SHA-256, dataset audit, hygiene & self-test runner
+```
+
+---
+
+## Quickstart: Audit Everything in 5 Seconds (Zero Dependencies)
+
+Using only the Python 3.10+ standard library, verify all checkpoint SHA-256 digests, audit all shipped datasets, run every script's built-in unit tests, and recompute `SC1`'s `GPQA Transferable` vs. `GPQA Arcane` table directly from the 198 per-question outcomes:
+
+```bash
+git clone https://github.com/JordiPosthumus/ExamReflex.git
+cd ExamReflex
+
+# 1. Run full SHA-256, dataset audit & self-test suite:
+python3 scripts/verify_repo_hygiene.py
+
+# 2. Recompute SC1's GPQA Transferable (96 Q) vs. GPQA Arcane (102 Q) bootstrap table:
+python3 scripts/score_gpqa_transferable_vs_arcane.py \
+  --outcomes receipts/sc1_1pass/gpqa_diamond_outcomes.jsonl
+```
+
+---
+
+## Retracing the Full 5-Step Recipe From Scratch
+
+### Prerequisites
+- **[`jasontitus/mlx-stq-trainer`](https://github.com/jasontitus/mlx-stq-trainer)** (with [PR #11](https://github.com/jasontitus/mlx-stq-trainer/pull/11) for single-pass `--control` `StemHostCache` and multi-turn `--stop-ce-mask-below` renormalization) for training on Apple Silicon.
+- **[`beamivalice/sushi`](https://github.com/beamivalice/sushi)** (Apple Silicon Mac) or **`vLLM`** / **[`jasontitus/dsv41-loop-eval`](https://github.com/jasontitus/dsv41-loop-eval)** (CUDA GPUs) for inference & evaluation.
+
+### 1. Filter On-Policy Stock Rollouts With the Two-Sided Goldilocks Band
+Sample `4–8` rollouts per mechanically verified task (`pytest`, tool-call DAG validator, geometry/physics script, exact math) from unmodified `DeepSeek-V4.1-Flash` at `temperature = 1.0`, `effort = 75` (`"high"`), preserving `reasoning_content` across every tool turn (`drop_thinking = False`), then filter both tails:
+
+```bash
+# Audit our shipped 100% Pure-Stock @ temp=1.0 multi-turn conversations or filter your own JSONL:
+python3 scripts/filter_goldilocks.py --audit data/sc2_multiturn_conversations.jsonl.gz
+python3 scripts/filter_goldilocks.py --in my_stock_rollouts.jsonl --out my_goldilocks.jsonl
+```
+
+- **Single-turn band:** `220 <= think_tokens <= 3,600`
+- **Multi-turn band:** `peak_turn >= 90`, `110 <= total_think_tokens <= 4,500`, and **zero** `0`-token `<think></think>` turns on tool calls.
+
+### 2. Enforce `0` 13-Gram Overlap Against All Evaluation Suites
+
+```bash
+python3 scripts/decontam_13gram.py \
+  --candidates my_goldilocks.jsonl \
+  --bench bench_cache/gpqa_diamond.csv path/to/lcb_test6.jsonl \
+  --out my_goldilocks.clean.jsonl
+```
+
+### 3. Train the `17.39M` Pure Single-Pass `L30–37` LoRA (`~90` Minutes on One Mac)
+Precompute `Boundary-20` hidden states for your clean rows once using `mlx-stq-trainer/tools/prefix/mxfp4_b20_produce.py`, then train only `L30–37` (`--core 30-35 --coda-lora-layers 2`, `r = 32`, `scale = 2.0`, `--control`, `--stop-ce-mask-below 15`, `--ret-frac 0.25`, `--lam-kl 0.30`):
+
+```bash
+# Preview the exact mlx-stq-trainer command:
+python3 scripts/train_exam_reflex_lora.py --dry-run \
+  --trainer-dir ../mlx-stq-trainer \
+  --pack /path/to/stq-model \
+  --entries /path/to/b20_entries
+
+# Run training + best-checkpoint selection + sushi/vLLM export:
+python3 scripts/train_exam_reflex_lora.py \
+  --trainer-dir ../mlx-stq-trainer \
+  --pack /path/to/stq-model \
+  --entries /path/to/b20_entries \
+  --rows data/sc2_pure_stock_train.jsonl.gz
+```
+
+### 4. Serve `checkpoints/simple-candidate-1` & Run Evaluations
+Point `sushi` (`--loop checkpoints/simple-candidate-1`) or `vLLM` (`dsv41_loop` / `spark-ds41f` in single-pass control mode) at `checkpoints/simple-candidate-1`, then run [`dsv41-loop-eval`](https://github.com/jasontitus/dsv41-loop-eval) (`lcb_eval.py`, `agentic_tool_eval.py`) and `GPQA Diamond`:
+
+```bash
+python3 scripts/eval_gpqa_diamond.py \
+  --server http://127.0.0.1:8000 \
+  --arm sc1_1pass \
+  --concurrency 8
+```
+
+---
+
+## Credits & License
+
+- **License:** MIT (`LICENSE`).
+- **Upstream Acknowledgements:** Built on **[Jason Titus](https://github.com/jasontitus)**'s [`mlx-stq-trainer`](https://github.com/jasontitus/mlx-stq-trainer) ([PR #11](https://github.com/jasontitus/mlx-stq-trainer/pull/11)) & [`dsv41-loop-eval`](https://github.com/jasontitus/dsv41-loop-eval), **[`beamivalice/sushi`](https://github.com/beamivalice/sushi)**, and **[Christopher Owen](https://github.com/christopherowen)**'s `spark-ds41f`.

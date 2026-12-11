@@ -1,0 +1,123 @@
+{
+  "candidate": "simple-candidate-1 (SC1)",
+  "base_model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+  "architecture": {
+    "mode": "pure_single_pass_control_t1",
+    "total_layers": 40,
+    "frozen_layers": "L0-29, L38-39 (80% frozen Stock)",
+    "adapted_layers": "L30-37 (8 late layers: core L30-35 + coda L36-37)",
+    "lora_rank": 32,
+    "lora_scale": 2.0,
+    "targets": [
+      "wq_a",
+      "wkv",
+      "wq_b",
+      "wo_b",
+      "shexp_w2"
+    ],
+    "trainable_parameters": 17391616,
+    "fraction_of_552b_pct": 0.00315,
+    "recurrent_looping": false,
+    "stage2_dpo": false,
+    "mtp_drafter_surgery": false
+  },
+  "training_selection": {
+    "supervised_goldilocks_rows": 300,
+    "stock_retention_rows": 96,
+    "selected_step": 72,
+    "golden_val48_nll_stock": 0.311941,
+    "golden_val48_nll_sc1": 0.305346
+  },
+  "benchmarks_effort_high": {
+    "agentic19_native_dsml": {
+      "pass": "18/19",
+      "pass_pct": 94.74,
+      "stock_pass": "16/19",
+      "tool_call_validity_pct": 99.48,
+      "median_tokens": 8283,
+      "stock_median_tokens": 10208,
+      "end_to_end_speedup_vs_stock_x": 1.7,
+      "elapsed_time_delta_vs_stock_pct": -41.3
+    },
+    "held_out_cli_agent_workflows_16": {
+      "pass": "16/16",
+      "pass_pct": 100.0,
+      "causal_batch_violations": 0,
+      "mean_tokens_delta_vs_stock_pct": -26.2
+    },
+    "livecodebench_v6_hard20_disjoint_64k": {
+      "pass": "18/20",
+      "pass_pct": 90.0,
+      "stock_pass": "16/20",
+      "cap_hits": 0,
+      "median_tokens": 11533.5,
+      "stock_median_tokens": 16413.0,
+      "median_tokens_delta_vs_stock_pct": -29.7
+    },
+    "livecodebench_v6_full_lcb53_64k": {
+      "pass": "47/53",
+      "pass_pct": 88.68,
+      "leetcode_pass": "14/14",
+      "medium_pass": "8/8",
+      "hard_pass": "39/45",
+      "cap_hits": 2,
+      "stock_cap_hits": 8,
+      "median_tokens": 13975
+    },
+    "grounded_faith_hard24": {
+      "think_pass": "24/24",
+      "think_pass_pct": 100.0,
+      "think_hallucinations": 0,
+      "direct_pass": "21/24",
+      "direct_pass_pct": 87.5
+    },
+    "protocol16_causal_ordering_48": {
+      "pass": "23/48",
+      "pass_pct": 47.92,
+      "ac7_1_gear1_pass": "20/48"
+    },
+    "gpqa_diamond_198": {
+      "overall_198": {
+        "pass": "181/198",
+        "acc_pct": 91.41,
+        "median_tokens": 1836.5
+      },
+      "transferable_96": {
+        "pass": "89/96",
+        "acc_pct": 92.71,
+        "ci95_pct": [
+          87.5,
+          97.92
+        ],
+        "median_tokens": 963.5
+      },
+      "quantum_mechanics_25": {
+        "pass": "25/25",
+        "acc_pct": 100.0,
+        "median_tokens": 601.0
+      },
+      "arcane_102": {
+        "pass": "92/102",
+        "acc_pct": 90.2,
+        "ci95_pct": [
+          84.31,
+          95.1
+        ],
+        "median_tokens": 4064.5
+      },
+      "organic_chemistry_72": {
+        "pass": "63/72",
+        "acc_pct": 87.5,
+        "ci95_pct": [
+          79.17,
+          94.44
+        ],
+        "median_tokens": 5407.0
+      },
+      "organic_chem_vs_transferable_median_token_ratio_x": 5.61,
+      "organic_chem_vs_quantum_mech_median_token_ratio_x": 9.0
+    },
+    "single_stream_decode_throughput_ratio_vs_stock_x": 1.0,
+    "single_stream_decode_speedup_vs_t2_loop_pct": 27.5
+  }
+}
