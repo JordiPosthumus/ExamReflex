@@ -3,7 +3,7 @@
   "title": "Same-Question PASS vs. FAIL Thinking-Length Receipts Across Two Opposite Regimes",
   "summary": {
     "core_finding": "Across identical prompts with natural finish_reason == 'stop' (excluding max_tokens truncations), tasks with failures split into two opposite failure regimes: (1) an Under-Thinking Floor (PASS > FAIL) on multi-constraint algorithmic and repository tasks where rushing misses invariants, and (2) a Destructive Over-Thinking Spiral (PASS < FAIL) on mastered or trick tasks where second-guessing corrupts an initially sound plan.",
-    "jason_original_survivor_bias_link": "Jason Titus's original single-shot truncation filter (fixed 8k-28k max_tokens ceiling + unit-test pass filter, without shortest-of-N selection) accidentally approximated both sides in noisy single-sample form: the ceiling censored right-tail self-doubt spirals while unit-test rejection without minimum-chasing left hard tasks at their natural passing length above L_floor(Q)."
+    "jason_original_two_sided_filter_link": "Jason Titus's original single-draw filter (a disciplined 8k-28k max_tokens ceiling + strict unit-test verification, without chasing shortest-of-N extremes) already carried an implicit two-sided balance: the ceiling pruned right-tail self-doubt spirals while unit-test verification without minimum-chasing kept hard tasks at their natural passing length above L_floor(Q)."
   },
   "regime_1_underthinking_floor_pass_longer_than_fail": {
     "livecodebench_v6_hard_same_problem_natural_stop": {
