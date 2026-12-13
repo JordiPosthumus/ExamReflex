@@ -1,6 +1,13 @@
 # ExamReflex — Un-Training the Benchmaxed Exam Reflex
 
-Open-source weights, datasets, pre-registered `GPQA Transferable` vs. `GPQA Arcane` partition, and 5-step reproduction scripts accompanying **[Un-Training the Exam Reflex?](https://jordisblog.com/posts/untraining-the-exam-reflex/)** on [`jordisblog.com`](https://jordisblog.com).
+Open-source weights, datasets, pre-registered `GPQA Transferable` vs. `GPQA Arcane` partition, 24-Rollout Optimal Trace-Length Database, and reproduction scripts accompanying our research series on [`jordisblog.com`](https://jordisblog.com).
+
+> [!NOTE]
+> **Navigating the Chain of Exploration (`Stages 2 & 3` — Active Repository)**
+>
+> 1. **Stage 1 — Recurrent-Depth Loop SFT & Stage-2 DPO (`AC-5` → `AC-7.1`):** [`dsv41-loop-train`](https://github.com/JordiPosthumus/dsv41-loop-train) & [`spark-ds41f-loop-data`](https://github.com/JordiPosthumus/spark-ds41f-loop-data) — our initial recurrent-depth loop adapters and datasets building on Jason Titus's `mlx-stq-trainer` and Christopher Owen's `spark-ds41f` PR #1357.
+> 2. **Stage 2 — Causal Single-Pass Falsification & `GPQA` Exam-Reflex Split (`SC1` / `SC2`, *below*):** Proving a pure single-pass `17.39M`-parameter `L30–37` LoRA (`80%` frozen, zero loop, zero DPO) matches or beats the `31M–63M` looped stacks.
+> 3. **Stage 3 — The 24-Rollout Optimal Trace-Length Database (`SC5`, *Phase II below*):** Replacing global shortest-of-N selection with empirical per-task `PASS`-vs-`FAIL` reasoning floors (`mastered_pure_reflex`, `overthinking_spiral`, `underthinking_floor`), plus `SC5-Dawn-Pilot` (`39`-row single-pass sanity check: `16/19` `Agentic19`, `16/16` `DSH + Hermes` @ `-14.8%` tokens, `17/20` `LCB v6 Hard-20` with `5/5` LeetCode Hard).
 
 ---
 
