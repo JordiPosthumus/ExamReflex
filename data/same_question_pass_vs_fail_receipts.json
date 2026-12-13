@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "title": "Same-Question PASS vs. FAIL Thinking-Length Receipts Across Two Opposite Regimes",
+  "summary": {
+    "core_finding": "Across identical prompts with natural finish_reason == 'stop' (excluding max_tokens truncations), tasks with failures split into two opposite failure regimes: (1) an Under-Thinking Floor (PASS > FAIL) on multi-constraint algorithmic and repository tasks where rushing misses invariants, and (2) a Destructive Over-Thinking Spiral (PASS < FAIL) on mastered or trick tasks where second-guessing corrupts an initially sound plan.",
+    "jason_original_survivor_bias_link": "Jason Titus's original single-shot truncation filter (fixed 8k-28k max_tokens ceiling + unit-test pass filter, without shortest-of-N selection) accidentally approximated both sides in noisy single-sample form: the ceiling censored right-tail self-doubt spirals while unit-test rejection without minimum-chasing left hard tasks at their natural passing length above L_floor(Q)."
+  },
+  "regime_1_underthinking_floor_pass_longer_than_fail": {
+    "livecodebench_v6_hard_same_problem_natural_stop": {
+      "mixed_problems_pass_longer": "4 / 5",
+      "examples": [
+        {"question_id": "arc192_d", "pass_mean_tokens": 15662, "fail_mean_tokens": 6348, "pass_over_fail_ratio": 2.47},
+        {"question_id": "abc398_f", "pass_mean_tokens": 3414, "fail_mean_tokens": 1600, "pass_over_fail_ratio": 2.13},
+        {"question_id": "abc399_e", "pass_mean_tokens": 32237, "fail_mean_tokens": 23421, "pass_over_fail_ratio": 1.38},
+        {"question_id": "3701", "pass_mean_tokens": 17023, "fail_mean_tokens": 16019, "pass_over_fail_ratio": 1.06}
+      ]
+    },
+    "tripletbench60_pure_stock_same_prompt_3seeds": {
+      "task_id": "d2_sys_02_systemd_restart_burst",
+      "slots_pass_longer": "3 / 3",
+      "paired_slots": [
+        {"slot": 1, "pass_tokens": 4000, "fail_tokens": 3330},
+        {"slot": 2, "pass_tokens": 4040, "fail_tokens": 2899},
+        {"slot": 3, "pass_tokens": 2310, "fail_tokens": 1213}
+      ]
+    },
+    "agentic19_hardest_3_multifile_repos": {
+      "repos_pass_longer": "3 / 3",
+      "examples": [
+        {"task_id": "cron_field_next_tick", "pass_mean_tokens": 18354, "fail_mean_tokens": 16267},
+        {"task_id": "merkle_inclusion_proof", "pass_mean_tokens": 17811, "fail_mean_tokens": 16423},
+        {"task_id": "semver_constraint_matcher", "pass_mean_tokens": 18463, "fail_mean_tokens": 18240}
+      ]
+    },
+    "overcompressed_ac8_12l_on_gpqa_diamond_4epoch_mixed": {
+      "adapter_median_tokens": 571,
+      "adapter_score": "125 / 198 (63.1%)",
+      "mixed_questions_where_longer_trace_passed": "64 / 75 (85.3%)"
+    }
+  },
+  "regime_2_overthinking_spiral_pass_shorter_than_fail": {
+    "agentic19_self_doubt_spiral_repos": [
+      {"task_id": "expr_calc_unary_pow", "pass_mean_tokens": 11365, "fail_mean_tokens": 15284, "fail_over_pass_ratio": 1.34},
+      {"task_id": "csv_rfc4180_streaming", "pass_mean_tokens": 10796, "fail_mean_tokens": 19833, "fail_over_pass_ratio": 1.84},
+      {"task_id": "consistent_hash_ring", "pass_mean_tokens": 8697, "fail_mean_tokens": 19305, "fail_over_pass_ratio": 2.22}
+    ],
+    "pure_stock_gpqa_diamond_198": {
+      "pass_count": 181,
+      "pass_median_tokens": 2199,
+      "fail_count": 17,
+      "fail_median_tokens": 19567,
+      "fail_over_pass_median_ratio": 8.90
+    }
+  }
+}

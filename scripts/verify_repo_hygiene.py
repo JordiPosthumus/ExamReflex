@@ -25,8 +25,8 @@ import sys
 REPO_ROOT = Path(__file__).resolve().parents[1]
 
 FORBIDDEN_RE = re.compile(
-    r"(/Users/|/home/jordi|192\.168\.100\.|10\.4[56]\.|10\.56\.|10\.1[23]\.|10\.23\.|"
-    r"Spark6|StarGate|ds4-gateway|\.dsh/sessions|\.hermes|gho_[A-Za-z0-9]+|sk-[A-Za-z0-9]{16,}|"
+    r"(/Users/|/home/jordi|192\.168\.|10\.4[56]\.|10\.56\.|10\.1[23]\.|10\.23\.|"
+    r"Spark6|gx10-|StarGate|ds4-gateway|\.dsh/sessions|\.hermes|gho_[A-Za-z0-9]+|sk-[A-Za-z0-9]{16,}|"
     r"tok/s|step-ms|wall-clock)",
     re.I,
 )
@@ -85,6 +85,8 @@ def main() -> None:
         "train_exam_reflex_lora.py",
         "score_gpqa_transferable_vs_arcane.py",
         "eval_gpqa_diamond.py",
+        "optimal_trace_length_db.py",
+        "exam_reflex_generator.py",
     ):
         subprocess.run([sys.executable, str(REPO_ROOT / "scripts" / script), "--self-test"], check=True)
 

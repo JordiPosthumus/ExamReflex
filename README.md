@@ -23,13 +23,13 @@ Because the capability is already inside the base `552B` model (`deepseek-ai/Dee
 
 ## Headline Results (`Simple Candidate 1` / `SC1` vs. Unmodified `Stock`, Native `High` Effort)
 
-| Evaluation Suite (`effort = high`) | Stock `DeepSeek-V4.1-Flash` | **`SC1` (`17.39M`, `1-Pass L30–37`)** | Stock Tokens | **`SC1` Tokens** | Token & End-to-End Delta |
+| Evaluation Suite (`effort = high`) | Stock `DeepSeek-V4.1-Flash` | **`SC1` (`17.39M`, `1-Pass L30–37`)** | Stock Tokens | **`SC1` Tokens** | Token Reduction & Outcome |
 |---|---:|---:|---:|---:|---:|
-| **`Agentic19` Multi-File Repo Bugfixes** *(Native `<\|DSML\|>`)* | `16 / 19` (`84.2%`) | **`18 / 19` (`94.7%`, `99.5%` valid tools)** | `10,208` med *(11,083 mean)* | **`8,283` med** *(9,665 mean)* | **`-18.9%` med tok · `1.70×` faster (`-41.3%` time)** |
-| **Held-Out CLI & Agent Workflows** *(`16` tasks)* | `16 / 16` (`100.0%`) | **`16 / 16` (`100.0%`, `0` causal violations)** | `1,615` med *(1,984 mean)* | **`1,447` med** *(1,463 mean)* | **`-26.2%` mean tok · `1.56×` faster (`-35.8%` time)** |
+| **`Agentic19` Multi-File Repo Bugfixes** *(Native `<\|DSML\|>`)* | `16 / 19` (`84.2%`) | **`18 / 19` (`94.7%`, `99.5%` valid tools)** | `10,208` med *(11,083 mean)* | **`8,283` med** *(9,665 mean)* | **`-18.9%` med tok · `-12.8%` total tok (`+10.5 pp`)** |
+| **Held-Out CLI & Agent Workflows** *(`16` tasks)* | `16 / 16` (`100.0%`) | **`16 / 16` (`100.0%`, `0` causal violations)** | `1,615` med *(1,984 mean)* | **`1,447` med** *(1,463 mean)* | **`-26.2%` mean tok · `0` causal-batch errors** |
 | **`LiveCodeBench v6` `hard20_disjoint`** *(`64k` uncapped)* | `16 / 20` (`80.0%`, `2` caps) | **`18 / 20` (`90.0%`, `0` caps, `5/5` LC Hard)** | `13,209` med *(18,618 mean)* | **`11,534` med** *(14,469 mean)* | **`+10.0 pp` · `-22.3%` mean / `-12.7%` med tok** |
 | **`LiveCodeBench v6` Full `lcb53`** *(`45` Hard + `8` Med, `64k`)* | `47 / 53` (`88.7%`) | **`47 / 53` (`88.7%`, `14/14` LeetCode)** | `16,413` med *(18,122 mean)* | **`13,975` med** *(16,612 mean)* | **Tied `88.7%` · `-14.9%` med / `-8.3%` mean tok** |
-| **`GroundedFaith-Hard24`** *(Adversarial Context, Think)* | `23 / 24` (`95.8%`, `1` halluc.) | **`24 / 24` (`100.0%`, `0` halluc.)** | `414` mean | **`430` mean** | **`0` hallucinations · `1.09×` faster** |
+| **`GroundedFaith-Hard24`** *(Adversarial Context, Think)* | `23 / 24` (`95.8%`, `1` halluc.) | **`24 / 24` (`100.0%`, `0` halluc.)** | `414` mean | **`430` mean** | **`0` hallucinations (`100.0%`)** |
 | **`GPQA Diamond` Aggregate** *(`198` Qs, paired `temp=1.0`, `64k`)* | `181 / 198` (`91.4%`) | **`181 / 198` (`91.4%`)** | `2,494` med *(6,751 mean)* | **`1,837` med** *(6,497 mean)* | **Exact `181/198` tie · `-26.3%` med tok** |
 | **Single-Stream Decode Speed** *(Official qualification suite)* | `1.00×` ref | **`~1.00×` Stock** | — | — | **Zero per-token throughput penalty** |
 
@@ -45,27 +45,57 @@ Because the capability is already inside the base `552B` model (`deepseek-ai/Dee
 
 ---
 
+## Phase II (`SC5`): The 24-Rollout Optimal Trace-Length Database
+
+Blindly selecting the shortest passing rollout (`L_(1)`) works cleanly when a task passes `24 / 24` times (`-59.2%` median `<think>` compression, `6.49×` median max-to-optimal spread across our first `66` 24-rollout tasks), **but fails on hard tasks where the model has a non-zero error rate**.
+
+Comparing natural-stop `PASS` vs. `FAIL` `<think>` lengths on the **exact same prompt** (`data/same_question_pass_vs_fail_receipts.json`) uncovers **two opposite failure regimes**:
+1. **The Under-Thinking Floor (`PASS > FAIL`):** On multi-constraint algorithmic and multi-file repository problems, failed attempts are **shorter** than passing attempts (`4 / 5` mixed `LiveCodeBench v6` Hard problems pass at up to **`2.47×` longer `<think>`**, e.g., `arc192_d` `15,662t` PASS vs. `6,348t` FAIL and `abc398_f` `3,414t` PASS vs. `1,600t` FAIL; `3 / 3` paired Pure-Stock seeds on `TripletBench` `systemd` debugging; `3 / 3` hardest `Agentic19` repositories; and `64 / 75 = 85.3%` mixed questions on an over-compressed `571t` adapter on `GPQA Diamond`). Every non-trivial problem has a minimum load-bearing reasoning floor `L_floor(Q)`.
+2. **The Destructive Over-Thinking Spiral (`PASS < FAIL`):** On mastered or trick problems (`consistent_hash_ring` `8,697t` PASS vs. `19,305t` FAIL; Pure-Stock `GPQA Diamond` `181` PASS `2,199t` median vs. `17` FAIL `19,567t` median), short reasoning succeeds reliably while failures concentrate in `2×–9×` longer self-doubt loops.
+
+*(Historical connection: Jason Titus's original single-shot truncation filter — fixed `8k–28k` `max_tokens` ceiling + unit-test pass rejection, without shortest-of-N chasing — accidentally approximated both halves in noisy single-sample form: the ceiling pruned right-tail spirals while unit-test rejection without minimum-chasing left hard tasks above `L_floor(Q)`.)*
+
+To replace single-sample survivorship with a measured per-question law, **`scripts/exam_reflex_generator.py`** and **`scripts/optimal_trace_length_db.py`** sample `M = 24` uncapped-turn Pure-Stock rollouts (`effort = 75`, `temperature = 1.0`, `drop_thinking = False`), record `Q1..Q4` accuracy-by-length quartiles for **both passing and failing traces**, and select by empirical regime:
+- **`mastered_pure_reflex` (`24 / 24` pass):** Select **`#1` shortest (`0th` percentile)** (`max/selected >= 1.75×`, `>= 150t` or `>= 40%` saved vs. median).
+- **`overthinking_spiral` (`10–23 / 24` pass, `FAIL > PASS`, `Q1_acc >= 80%`):** Select the **short reliable end (`5th–12th` percentile)**.
+- **`underthinking_floor` (`10–23 / 24` pass, `FAIL <= PASS` or `Q1_acc < 80%`):** Select **above `L_floor(Q)` (`35th–60th` percentile inside the peak-accuracy window, capped below `#24` runaway outliers)** — teaching the adapter to think *longer* where rushing fails while still pruning runaway tail spirals, bounded by a dynamic **`70% / 30%` mastered-vs-struggle bucket stratum cap** and **Sequential Beta-Binomial Futility Early-Quit** (`0/4`, `<=1/7`, `<=2/10`, `<=3/13`, `<=5/16`).
+
+```bash
+# Analyze the shipped 66-task 24-rollout Optimal Trace-Length Database seed:
+python3 scripts/optimal_trace_length_db.py --analyze data/optimal_trace_length_db_v1_seed.jsonl
+
+# Run built-in regime-selection & staged 24-try generator unit tests:
+python3 scripts/optimal_trace_length_db.py --self-test
+python3 scripts/exam_reflex_generator.py --self-test
+```
+
+---
+
 ## Repository Contents
 
 ```text
 ExamReflex/
 ├── checkpoints/
-│   └── simple-candidate-1/                  # Verified SC1 17.39M 1-Pass LoRA (SC2 weights not yet released — still cooking!)
+│   └── simple-candidate-1/                      # Verified SC1 17.39M 1-Pass LoRA (L30-37, r=32)
 ├── data/
-│   ├── gpqa_transferable_vs_arcane.json     # Pre-registered 198-Q Rein et al. Subdomain split (SHA-256: e744fec2...)
-│   ├── sc1_goldilocks300_train.jsonl.gz     # SC1 training set (300 Goldilocks + 96 Stock retention rows)
-│   ├── sc2_pure_stock_train.jsonl.gz        # SC2 100% Pure-Stock @ temp=1.0 training set (304 Goldilocks + 96 ret)
-│   ├── sc2_multiturn_conversations.jsonl.gz # 59 human-readable OpenAI messages+tools Pure-Stock Goldilocks traces
-│   └── manifests/                           # Dataset provenance & two-sided filter rejection counts
+│   ├── optimal_trace_length_db_v1_seed.jsonl    # 66-task 24-rollout Pure-Stock Q1..Q4 Optimal Trace-Length DB seed
+│   ├── same_question_pass_vs_fail_receipts.json # Same-prompt PASS vs. FAIL length forensics across 2 regimes
+│   ├── gpqa_transferable_vs_arcane.json         # Pre-registered 198-Q Rein et al. Subdomain split (SHA-256: e744fec2...)
+│   ├── sc1_goldilocks300_train.jsonl.gz         # SC1 training set (300 Goldilocks + 96 Stock retention rows)
+│   ├── sc2_pure_stock_train.jsonl.gz            # SC2 100% Pure-Stock @ temp=1.0 training set (304 Goldilocks + 96 ret)
+│   ├── sc2_multiturn_conversations.jsonl.gz     # 59 human-readable OpenAI messages+tools Pure-Stock Goldilocks traces
+│   └── manifests/                               # Dataset provenance & two-sided filter rejection counts
 ├── receipts/
-│   └── sc1_1pass/                           # SC1 scorecard, 288-step MLX loss curve & 198-Q GPQA outcomes
+│   └── sc1_1pass/                               # SC1 scorecard, 288-step MLX loss curve & 198-Q GPQA outcomes
 └── scripts/
-    ├── filter_goldilocks.py                 # Step 2: Two-sided Goldilocks band & multi-turn empty-think guard
-    ├── decontam_13gram.py                   # Step 3: Exact 13-gram benchmark decontamination filter
-    ├── train_exam_reflex_lora.py            # Step 4: 1-command single-pass L30-37 r=32 trainer & exporter
-    ├── score_gpqa_transferable_vs_arcane.py # Step 5: Deterministic 9-vs-4 Subdomain partitioner & bootstrap scorer
-    ├── eval_gpqa_diamond.py                 # Live OpenAI-endpoint GPQA Diamond evaluator (effort=high, temp=1.0)
-    └── verify_repo_hygiene.py               # Automated SHA-256, dataset audit, hygiene & self-test runner
+    ├── optimal_trace_length_db.py               # 24-rollout Q1..Q4 quartile, L_floor(Q) & 3-regime optimal selector
+    ├── exam_reflex_generator.py                 # Uncapped-turn staged 24-try Pure-Stock generator & DB builder
+    ├── filter_goldilocks.py                     # Step 2: Two-sided Goldilocks band & multi-turn empty-think guard
+    ├── decontam_13gram.py                       # Step 3: Exact 13-gram benchmark decontamination filter
+    ├── train_exam_reflex_lora.py                # Step 4: 1-command single-pass L30-37 r=32 trainer & exporter
+    ├── score_gpqa_transferable_vs_arcane.py     # Step 5: Deterministic 9-vs-4 Subdomain partitioner & bootstrap scorer
+    ├── eval_gpqa_diamond.py                     # Live OpenAI-endpoint GPQA Diamond evaluator (effort=high, temp=1.0)
+    └── verify_repo_hygiene.py                   # Automated SHA-256, dataset audit, hygiene & self-test runner
 ```
 
 ---
