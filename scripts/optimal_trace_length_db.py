@@ -184,17 +184,22 @@ def select_optimal_trace_from_rollouts(
     *,
     total_tries: int = 24,
     min_passes: int = MIN_ADAPTIVE_PASSES,
+    censored_lower_bounds: list[int] | None = None,
 ) -> tuple[bool, str, dict[str, Any] | None, list[dict[str, Any]], dict[str, Any]]:
     """Select the regime-calibrated optimal passing rollout and emit a database record."""
     k_pass = len(passes_k)
     fails_list = list(fails_f or [])
-    if k_pass < min_passes:
+    cens_toks = sorted(int(x) for x in (censored_lower_bounds or []) if int(x) > 0)
+    k_cens = len(cens_toks)
+    obs_fails = len(fails_list) if (fails_list or k_cens > 0) else max(0, total_tries - k_pass)
+    eff_min_passes = 8 if (obs_fails == 0 and k_pass >= 8) else min_passes
+    if k_pass < eff_min_passes:
         return (
             False,
-            f"skip_below_min_passes({k_pass}/{total_tries}<{min_passes})",
+            f"skip_below_min_passes({k_pass}/{total_tries}<{eff_min_passes})",
             None,
             [],
-            {"m_clean_passes": k_pass, "total_tries": total_tries},
+            {"m_clean_passes": k_pass, "total_tries": total_tries, "failed_tries": obs_fails},
         )
 
     ranked = sorted(
@@ -207,16 +212,17 @@ def select_optimal_trace_from_rollouts(
         for f in fails_list
         if int(f.get("total_think_tokens") or 0) > 0
     )
-    if not fail_toks and k_pass < total_tries:
-        fail_toks = [int(round(statistics.median(ttoks) * 0.75))] * (total_tries - k_pass)
+    if not fail_toks and obs_fails > 0:
+        fail_toks = [int(round(statistics.median(ttoks) * 0.75))] * obs_fails
 
     p1 = ttoks[0]
-    p_max = ttoks[-1]
-    med = float(statistics.median(ttoks))
+    all_nonfail_lb = sorted(ttoks + cens_toks)
+    p_max = all_nonfail_lb[-1]
+    med = float(statistics.median(all_nonfail_lb))
     fail_med = round(float(statistics.median(fail_toks)), 1) if fail_toks else None
 
     quartiles, safe_floor_tok, regime = compute_length_quartiles_and_floor(
-        ttoks, fail_toks if k_pass < total_tries else []
+        ttoks, fail_toks if obs_fails > 0 else []
     )
 
     if regime == "mastered_pure_reflex":
@@ -268,16 +274,18 @@ def select_optimal_trace_from_rollouts(
     meta = {
         "m_clean_passes": k_pass,
         "total_tries": total_tries,
-        "failed_tries": max(0, total_tries - k_pass),
-        "had_error": bool(k_pass < total_tries),
-        "pass_rate": round(float(k_pass) / float(max(1, total_tries)), 4),
+        "failed_tries": obs_fails,
+        "right_censored_tail_stragglers": k_cens,
+        "censored_think_lower_bounds": cens_toks,
+        "had_error": bool(obs_fails > 0),
+        "pass_rate": round(float(k_pass) / float(max(1, k_pass + obs_fails)), 4),
         "regime": regime,
         "target_percentile": round(target_q, 3),
         "target_rank_1based": target_idx + 1,
         "safe_reasoning_floor_tokens": safe_floor_tok,
         "think_tokens_sorted_24": ttoks,
-        "fail_think_tokens_sorted": fail_toks if k_pass < total_tries else [],
-        "fail_median_think_tokens": fail_med if k_pass < total_tries else None,
+        "fail_think_tokens_sorted": fail_toks if obs_fails > 0 else [],
+        "fail_median_think_tokens": fail_med if obs_fails > 0 else None,
         "quartiles_by_think_length": quartiles,
         "selected_rank_1based": (sel_idx + 1) if sel_idx is not None else (target_idx + 1),
         "selected_percentile_actual": round(
