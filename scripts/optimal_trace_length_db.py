@@ -192,7 +192,7 @@ def select_optimal_trace_from_rollouts(
     cens_toks = sorted(int(x) for x in (censored_lower_bounds or []) if int(x) > 0)
     k_cens = len(cens_toks)
     obs_fails = len(fails_list) if (fails_list or k_cens > 0) else max(0, total_tries - k_pass)
-    eff_min_passes = 8 if (obs_fails == 0 and k_pass >= 8) else min_passes
+    eff_min_passes = 6 if (obs_fails == 0 and (k_pass + k_cens) >= 24 and k_pass >= 6) else min_passes
     if k_pass < eff_min_passes:
         return (
             False,

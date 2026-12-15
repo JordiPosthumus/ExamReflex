@@ -120,16 +120,13 @@ def staged_probe_caps(
     current_spread: float,
     target_passes: int = 24,
 ) -> tuple[int, int]:
-    """Return `(concurrency_cap, launch_ceiling)` for Staged `4 -> 8 -> 12 -> 24` harvesting."""
-    _ = current_spread
+    """Return `(concurrency_cap, launch_ceiling)` for Staged `4 -> 8 -> 24` zero-loss stream racing."""
     if target_passes < 24:
         return target_passes, target_passes
     if tries_completed < 4 and n_solved == 0:
         return 4, 4
-    if n_failed == 0 and tries_completed < 8:
+    if n_failed == 0 and tries_completed < 8 and current_spread < 1.60:
         return 6, 8
-    if n_failed == 0 and tries_completed < 12:
-        return 6, 12
     return 8, target_passes
 
 
@@ -139,20 +136,20 @@ def compute_locked_race_cutoff_toks(
     min_passes_required: int = ODB.MIN_ADAPTIVE_PASSES,
 ) -> int:
     """Return dynamic Branch-and-Bound `<think>` token ceiling `L_cap` (`0` = unarmed).
-    Arms once pass-count sufficiency (`>=8` with `0` fails, or `>=min_passes_required`) AND
-    a 5-bar green left edge or safe plateau are already proven."""
+    All 24 rollouts still explore `[0 .. L_cap]` (0.00% winner length loss, 0.00% missed left-edge fails),
+    while right-tail spirals past `L_cap` close immediately once `>=6` clean passes lock the 5-bar left edge."""
     if not any(p.get("selection_eligible", True) for p in solved_passes):
         return 0
     n_ok = len(solved_passes)
     n_fail = len(failed_tries)
-    if not ((n_fail == 0 and n_ok >= 8) or (n_ok >= min_passes_required)):
+    if not ((n_fail == 0 and n_ok >= 6) or (n_ok >= min_passes_required)):
         return 0
     tt = sorted(int(p["total_think_tokens"]) for p in solved_passes)
     ft = sorted(int(f.get("total_think_tokens") or 0) for f in failed_tries if int(f.get("total_think_tokens") or 0) > 0)
     if n_fail > 0 and len(ft) < n_fail:
         return 0
     if len(tt) >= 5 and (not ft or min(ft) > tt[4]):
-        return max(tt[4] + 250, int(round(2.05 * tt[0])), tt[0] + 420, 850)
+        return max(tt[4] + 80, int(round(1.85 * tt[0])), tt[0] + 190)
     if ft:
         _, safe_fl, reg_now = ODB.compute_length_quartiles_and_floor(tt, ft)
         if reg_now == "underthinking_floor":
@@ -471,25 +468,8 @@ async def harvest_one_task_24tries(
                     if (tt8[-1] - tt8[0]) < 200 and (float(tt8[-1]) / float(max(1, tt8[0]))) < 1.60:
                         abort_reason = f"skip_small_saving_8of8_tight(spread={tt8[-1]-tt8[0]}t<200t)"
                         break
-                    med8 = float(statistics.median(tt8))
-                    comp8 = 100.0 * (1.0 - float(tt8[0]) / max(1.0, med8))
-                    if (float(tt8[-1]) / float(max(1, tt8[0]))) >= 1.85 and (
-                        (med8 - float(tt8[0])) >= 220.0 or (comp8 >= 42.0 and (med8 - float(tt8[0])) >= 70.0)
-                    ):
-                        early_bank_ready = True
-                        break
 
-                if target_passes == 24 and tries_completed >= 12 and len(failed_tries) == 0 and len(solved_passes) >= 12:
-                    tt12 = sorted([int(p["total_think_tokens"]) for p in solved_passes] + censored_lower_bounds)
-                    med12 = float(statistics.median(tt12))
-                    comp12 = 100.0 * (1.0 - float(tt12[0]) / max(1.0, med12))
-                    if (float(tt12[-1]) / float(max(1, tt12[0]))) >= 1.75 and (
-                        (med12 - float(tt12[0])) >= 180.0 or (comp12 >= 40.0 and (med12 - float(tt12[0])) >= 50.0)
-                    ):
-                        early_bank_ready = True
-                        break
-
-                if not checked_var12 and tries_completed >= 12 and len(failed_tries) <= 1 and len(solved_passes) >= 11:
+                if not checked_var12 and (len(solved_passes) + len(failed_tries)) >= 12 and len(failed_tries) <= 1 and len(solved_passes) >= 11:
                     checked_var12 = True
                     ok_v12, why_v12 = ODB.check_early_variation_gate(
                         [int(p["total_think_tokens"]) for p in solved_passes], k_fail=len(failed_tries)
@@ -605,16 +585,18 @@ def _run_self_tests() -> None:
         assert not r_dud["accepted"] and "quit_futility_0of4" in r_dud["why"]
         assert calls_dud == 4, f"Expected exact 4 probe calls on 0/4 dud, got {calls_dud}"
 
-        # 2b. Clean-green wide-spread task banks immediately at 8/8 (`3x` fewer rollouts than 24/24!)
-        calls_fast8 = 0
+        # 2b. Clean-green 24-rollout L_cap(6) race: all 24 explore `[0 .. L_cap]` (finding rollout #19's 260t gem!) while censoring 18k whales!
+        calls_r24 = 0
 
-        async def _fast8_attempt(task: dict[str, Any], race_box: dict[str, int]) -> dict[str, Any]:
-            nonlocal calls_fast8
-            _ = race_box
-            idx = calls_fast8
-            calls_fast8 += 1
-            await asyncio.sleep(0.001)
-            tok = 320 + idx * 130
+        async def _r24_attempt(task: dict[str, Any], race_box: dict[str, int]) -> dict[str, Any]:
+            nonlocal calls_r24
+            idx = calls_r24
+            calls_r24 += 1
+            await asyncio.sleep(0.001 * (1 if idx < 8 or idx == 18 else 5))
+            tok = 260 if idx == 18 else (340 + idx * 45 if idx < 7 else 9500)
+            cap_now = int(race_box.get("cutoff_toks") or 0)
+            if cap_now > 0 and tok >= cap_now:
+                raise RaceCutoffExceeded(cap_now)
             return {
                 "solved_ok": True,
                 "total_think_tokens": tok,
@@ -626,14 +608,14 @@ def _run_self_tests() -> None:
                 ],
             }
 
-        r_f8 = await harvest_one_task_24tries(
-            {"task_id": "clean_wide_8", "prompt": "Fix off-by-one"},
-            attempt_fn=_fast8_attempt,
+        r_f24 = await harvest_one_task_24tries(
+            {"task_id": "clean_raced_24", "prompt": "Fix off-by-one"},
+            attempt_fn=_r24_attempt,
             bench_13=set(),
             min_passes_required=22,
         )
-        assert r_f8["accepted"] and calls_fast8 == 8 and r_f8["solved"] == 8, f"Expected 8/8 early bank, got {(calls_fast8, r_f8)}"
-        assert r_f8["db_record"]["optimal_selected_think_tokens"] == 320
+        assert r_f24["accepted"] and calls_r24 == 24 and r_f24["censored"] >= 14, f"Expected 24-rollout L_cap race, got {(calls_r24, r_f24)}"
+        assert r_f24["db_record"]["optimal_selected_think_tokens"] == 260, f"Expected rollout #19 (260t) gem to be found, got {r_f24['db_record']}"
 
         # 2c. Under-thinking floor task + RaceCutoffExceeded aborts 15,000t tail spirals mid-stream!
         seq_idx = 0
