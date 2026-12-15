@@ -1,0 +1,35 @@
+{
+  "format": "exl3-mlx-deepseek-short-text-v1-wide1",
+  "adapter_sha256": "d11c312924c4dcf4251de87b941699e6a079e4783e3b500718a826b85e6cb2ae",
+  "rank": 32,
+  "alpha": 64.0,
+  "adapter_layers": [
+    30,
+    31,
+    32,
+    33,
+    34,
+    35
+  ],
+  "expert_adapter_layers": [],
+  "activation_mode": "checkpoint",
+  "base_identity": {
+    "note": "not recorded by the exporter"
+  },
+  "max_seq_length": 32768,
+  "engine_semantics": "deepseek-v41-sparse-prefill-v4-grouped-vjp-nested-attention",
+  "activation_quantization": "fp8/fp4 activation roundtrips with identity STE",
+  "training": {
+    "source": "runs/erc1_1214_wsd_cd_t180_tiny/ckpt/step-000066/loop",
+    "loop_sha256": "b2695710eefca8bc68ea72eae14e828ab8171a34e340f66ea7858ff0dc392482",
+    "step": 66,
+    "zeroed": false
+  },
+  "targets": [
+    "shexp_w2",
+    "wkv",
+    "wo_b",
+    "wq_a",
+    "wq_b"
+  ]
+}

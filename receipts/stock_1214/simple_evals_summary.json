@@ -1,0 +1,150 @@
+{
+  "arm": "stock_1214",
+  "model": "deepseek-v4.1-flash",
+  "concurrency": 10,
+  "started_at": "2026-12-15 09:58:58",
+  "grounded_faith_hard24": {
+    "direct": {
+      "label": "stock_1214",
+      "mode": "direct",
+      "n": 24,
+      "passed": 21,
+      "pass_pct": 87.5,
+      "hallucinated": 3,
+      "hallucination_pct": 12.5,
+      "mean_tokens": 48.1,
+      "by_category": {
+        "silent_table_omission": {
+          "n": 6,
+          "passed": 5,
+          "hallucinated": 1
+        },
+        "implicit_footnote_override": {
+          "n": 6,
+          "passed": 5,
+          "hallucinated": 1
+        },
+        "dense_amendment_attribution": {
+          "n": 6,
+          "passed": 5,
+          "hallucinated": 1
+        },
+        "strict_manpage_synthesis": {
+          "n": 6,
+          "passed": 6,
+          "hallucinated": 0
+        }
+      }
+    },
+    "think": {
+      "label": "stock_1214",
+      "mode": "think",
+      "n": 24,
+      "passed": 24,
+      "pass_pct": 100.0,
+      "hallucinated": 0,
+      "hallucination_pct": 0.0,
+      "mean_tokens": 301.9,
+      "by_category": {
+        "silent_table_omission": {
+          "n": 6,
+          "passed": 6,
+          "hallucinated": 0
+        },
+        "implicit_footnote_override": {
+          "n": 6,
+          "passed": 6,
+          "hallucinated": 0
+        },
+        "dense_amendment_attribution": {
+          "n": 6,
+          "passed": 6,
+          "hallucinated": 0
+        },
+        "strict_manpage_synthesis": {
+          "n": 6,
+          "passed": 6,
+          "hallucinated": 0
+        }
+      }
+    }
+  },
+  "dsh_hermes_16": {
+    "arm": "stock_1214",
+    "model": "deepseek-v4.1-flash",
+    "effort": 75,
+    "eval_temp": 0.0,
+    "passed": 16,
+    "total": 16,
+    "pass_rate": 1.0,
+    "mean_tokens": 1358.1,
+    "mean_turns": 6.06,
+    "total_tool_errors": 0,
+    "total_causal_batch_violations": 0,
+    "parallel_batch_task_rate": 0.938
+  },
+  "agentic19_native": {
+    "arm": "stock_1214",
+    "benchmark": "agentic19_native_dsml",
+    "model": "deepseek-v4.1-flash",
+    "effort": 75,
+    "n": 19,
+    "pass": 16,
+    "pass_at_1": 0.8421,
+    "pass_pct": 84.2,
+    "public_pass": 18,
+    "finished_cleanly": 15,
+    "mean_turns": 7.05,
+    "total_tool_calls": 164,
+    "total_tool_errors": 1,
+    "tool_call_validity_rate": 0.9939,
+    "calls_per_turn": 1.22,
+    "total_tokens": 168104,
+    "mean_tokens": 8847.6,
+    "median_tokens": 8165
+  },
+  "lcb_hard20": {
+    "n": 20,
+    "raw_pass": 18,
+    "regraded_pass": 18,
+    "regraded_pct": 90.0,
+    "hard_pass": 18,
+    "hard_total": 20,
+    "hard20_disjoint": {
+      "n": 20,
+      "raw_pass": 18,
+      "regraded_pass": 18,
+      "mean_tokens": 7845.9,
+      "median_tokens": 5079.0
+    },
+    "cap_hits": 0,
+    "mean_tokens": 7845.9,
+    "median_tokens": 5079.0,
+    "p90_tokens": 22454,
+    "by_platform": {
+      "atcoder": "13/15",
+      "leetcode": "5/5"
+    },
+    "by_difficulty": {
+      "hard": "18/20"
+    },
+    "flipped_constructive": [],
+    "still_fail": [
+      {
+        "id": "abc392_f",
+        "diff": "hard",
+        "plat": "atcoder",
+        "toks": 1181,
+        "cap_hit": false
+      },
+      {
+        "id": "arc190_a",
+        "diff": "hard",
+        "plat": "atcoder",
+        "toks": 17366,
+        "cap_hit": false
+      }
+    ]
+  },
+  "completed_at": "2026-12-15 10:47:41"
+}

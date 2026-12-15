@@ -75,9 +75,10 @@ def main() -> None:
     n_files = scan_all_files()
     print(f"[hygiene] Scanned {n_files} text/JSON/gzip files: 0 forbidden PII, path, LAN, or timing leaks.")
 
-    ckpt_dir = REPO_ROOT / "checkpoints" / "simple-candidate-1"
-    verify_checkpoint_bundle(ckpt_dir)
-    print("[hygiene] Verified checkpoints/simple-candidate-1 SHA-256 digests & clean safetensors headers.")
+    for ckpt_name in ("simple-candidate-1", "tiny-erc1"):
+        ckpt_dir = REPO_ROOT / "checkpoints" / ckpt_name
+        verify_checkpoint_bundle(ckpt_dir)
+        print(f"[hygiene] Verified checkpoints/{ckpt_name} SHA-256 digests & clean safetensors headers.")
 
     for script in (
         "filter_goldilocks.py",

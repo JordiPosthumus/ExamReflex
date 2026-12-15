@@ -1,0 +1,22 @@
+{
+  "tranche": 1,
+  "cum_sup": 180,
+  "trunk_step": 60,
+  "selected_kind": "cooldown",
+  "selected_step": 66,
+  "stock_step0_nll": 0.403775,
+  "trunk_val_nll": 0.402525,
+  "cooldown_val_nlls": {
+    "0": 0.403775,
+    "66": 0.402247,
+    "72": 0.40234
+  },
+  "best_val_ruler_45_nll": 0.402247,
+  "promoted_to_flagship": true,
+  "stem_cache_gb_used": 0,
+  "trained_at": "2026-12-15 12:42:38",
+  "checkpoint": "checkpoints/tiny-erc1",
+  "base_model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+  "params": 17391616,
+  "layers": "L30-37 (single-pass control, r=32, scale=2.0, L38-39 frozen)"
+}

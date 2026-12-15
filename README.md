@@ -8,6 +8,7 @@ Open-source weights, datasets, pre-registered `GPQA Transferable` vs. `GPQA Arca
 > 1. **Stage 1 — Recurrent-Depth Loop SFT & Stage-2 DPO (`AC-5` → `AC-7.1`):** [`dsv41-loop-train`](https://github.com/JordiPosthumus/dsv41-loop-train) & [`spark-ds41f-loop-data`](https://github.com/JordiPosthumus/spark-ds41f-loop-data) — our initial recurrent-depth loop adapters and datasets building on Jason Titus's `mlx-stq-trainer` and Christopher Owen's `spark-ds41f` PR #1357.
 > 2. **Stage 2 — Causal Single-Pass Falsification & `GPQA` Exam-Reflex Split (`SC1` / `SC2`, *below*):** Proving a pure single-pass `17.39M`-parameter `L30–37` LoRA (`80%` frozen, zero loop, zero DPO) matches or beats the `31M–63M` looped stacks.
 > 3. **Stage 3 — The 24-Rollout Optimal Trace-Length Database (`SC5`, *Phase II below*):** Replacing global shortest-of-N selection with empirical per-task `PASS`-vs-`FAIL` reasoning floors (`mastered_pure_reflex`, `overthinking_spiral`, `underthinking_floor`), plus `SC5-Dawn-Pilot` (`39`-row single-pass sanity check: `16/19` `Agentic19`, `16/16` `DSH + Hermes` @ `-14.8%` tokens, `17/20` `LCB v6 Hard-20` with `5/5` LeetCode Hard).
+> 4. **Stage 4 — `TinyERC1` on `DeepSeek-V4.1-Flash-1214` (*Phase III below*):** Rebasing onto `DeepSeek-V4.1-Flash-1214` (`338` 24-rollout distributions) with our 5-Bar Left-Edge + 4-Pass Safe Plateau selector. Even at `20%` of target dataset scale (`180` rows, `72` steps), **`TinyERC1`** (`checkpoints/tiny-erc1`, `17.39M` single-pass `L30–37` LoRA) lifts `Agentic19` from **`16/19` (`84.2%`) → `18/19` (`94.7%`)** while cutting median tokens **`-35.5%`** (`-17.6%` mean), holds `24/24` on `GroundedFaith-Hard24` (`-5.0%` tokens) & `21/24` Direct (`0.0%` drift) & `16/16` `DSH + Hermes 16`, and hits `17/20` on `LCB v6 Hard-20` (`5/5` LeetCode Hard, `-26.5%` median tokens, `20.9k–25.5k` deep-search solves intact), paving the way for full `900`-row **`TinyERC1`**, **`NanoERC1`** (`8.70M`), and **`PicoERC1`** (`4.35M`).
 
 ---
 
@@ -78,14 +79,36 @@ python3 scripts/exam_reflex_generator.py --self-test
 
 ---
 
+## Phase III (`ERC1` on `1214`): `TinyERC1` Pilot & The `NanoERC1` / `PicoERC1` Pipeline
+
+When `deepseek-ai/DeepSeek-V4.1-Flash-1214` arrived, `338` fresh 24-rollout distributions (`data/erc1_1214_optimal_trace_length_db.jsonl`) revealed a sharp split relative to `1017`: single-turn code and math compressed cleanly (`-55.3%` and `-24.6%` median `<think>`), whereas multi-file repositories dropped their shortest-pass floor by `-67.9%` (`710t → 228t` via native `0`-token tool reflexes) while leaving their right-hand overthinking tail intact — **doubling intra-question spread from `7.26×` to `17.99×` (`80.15×` at p90)**.
+
+Using our two-rule trace selector (**Rule 1:** 5-bar left-edge green → `#1` shortest clean pass; **Rule 2:** left-edge failure → interior of first `>= 4`-pass safe plateau), we trained **`TinyERC1`** (`checkpoints/tiny-erc1`, `17,391,616` params, `L30–37` `r = 32` single-pass LoRA, `72` WSD+cooldown steps on our first `180` 24-rollout winners + `60` Direct retention rows):
+
+| Held-Out Suite (`effort = high`) | Stock `DeepSeek-V4.1-Flash-1214` | **`TinyERC1` (`17.39M`, `T180` Pilot)** | Stock `1214` Avg *(Med)* Tokens | **`TinyERC1` Avg *(Med)* Tokens** | Delta & Outcome |
+|---|---:|---:|---:|---:|---|
+| **`Agentic19` Multi-File Repo Bugfix** | `16 / 19` (`84.2%`) | **`18 / 19` (`94.7%`, `19/19` clean)** | `8,848` *(`8,165`)* | **`7,291` *(`5,266`)* ** | **`+10.5 pp` · `-17.6%` avg / `-35.5%` med tok · `0` tool errors** |
+| **`DSH + Hermes 16` Tool Workflows** | `16 / 16` (`100.0%`) | **`16 / 16` (`100.0%`)** | `1,358` | `1,408` | `+3.7%` avg tok (`100%` pass, `0` causal-batch errors) |
+| **`GroundedFaith-Hard24` (`Think`)** | `24 / 24` (`100.0%`) | **`24 / 24` (`100.0%`)** | `302` | **`287`** | **`-5.0%` avg tok · `0` hallucinations** |
+| **`GroundedFaith-Hard24` (`Direct`)** | `21 / 24` (`87.5%`) | **`21 / 24` (`87.5%`)** | `48` | **`48`** | **`0.0%` drift** (Direct mode bit-level stable) |
+| **`LiveCodeBench v6` `hard20_disjoint`** | `18 / 20` (`90.0%`) | **`17 / 20` (`85.0%`, `5/5` LC Hard)** | `7,846` *(`5,079`)* | `9,441` *(`3,731`)* | **`-26.5%` med tok · `0` caps · `20.9k` & `25.5k` deep search intact** |
+
+**Next in the `ERC1` Pipeline:** Scaling from `180 → 900` 24-rollout tasks across all 5 cross-pollinating domains (`mt_multifile_repos`, `mt_tool_workflows`, `mt_solidcraft_cad`, `st_comp_code`, `st_comp_math`) with `<= 32k` deep-search single-turn retention anchors, followed by **`NanoERC1`** (`8.70M`, `r = 16`, `L30–37`) and **`PicoERC1`** (`4.35M`, `r = 8`, `L30–37`).
+
+---
+
 ## Repository Contents
 
 ```text
 ExamReflex/
 ├── checkpoints/
-│   └── simple-candidate-1/                      # Verified SC1 17.39M 1-Pass LoRA (L30-37, r=32)
+│   ├── simple-candidate-1/                      # Verified SC1 17.39M 1-Pass LoRA for 1017 (L30-37, r=32)
+│   └── tiny-erc1/                               # Verified TinyERC1 17.39M 1-Pass LoRA for 1214 (T180 Pilot)
 ├── data/
-│   ├── optimal_trace_length_db_v1_seed.jsonl    # 66-task 24-rollout Pure-Stock Q1..Q4 Optimal Trace-Length DB seed
+│   ├── erc1_1214_optimal_trace_length_db.jsonl  # 338-task 24-rollout 1214 Optimal Trace-Length Database
+│   ├── tiny_erc1_t180_train.jsonl.gz            # TinyERC1 T180 training set (180 24-try winners + 60 Direct RET)
+│   ├── tiny_erc1_t180_conversations.jsonl.gz    # 180 human-readable OpenAI messages+tools TinyERC1 traces
+│   ├── optimal_trace_length_db_v1_seed.jsonl    # 66-task 24-rollout 1017 Q1..Q4 Optimal Trace-Length DB seed
 │   ├── same_question_pass_vs_fail_receipts.json # Same-prompt PASS vs. FAIL length forensics across 2 regimes
 │   ├── gpqa_transferable_vs_arcane.json         # Pre-registered 198-Q Rein et al. Subdomain split (SHA-256: e744fec2...)
 │   ├── sc1_goldilocks300_train.jsonl.gz         # SC1 training set (300 Goldilocks + 96 Stock retention rows)
@@ -93,6 +116,8 @@ ExamReflex/
 │   ├── sc2_multiturn_conversations.jsonl.gz     # 59 human-readable OpenAI messages+tools Pure-Stock Goldilocks traces
 │   └── manifests/                               # Dataset provenance & two-sided filter rejection counts
 ├── receipts/
+│   ├── stock_1214/                              # Unmodified DeepSeek-V4.1-Flash-1214 Simple Evals scorecard
+│   ├── tiny_erc1_1214/                          # TinyERC1 (T180 Pilot) Simple Evals & 72-step training receipts
 │   └── sc1_1pass/                               # SC1 scorecard, 288-step MLX loss curve & 198-Q GPQA outcomes
 └── scripts/
     ├── optimal_trace_length_db.py               # 24-rollout Q1..Q4 quartile, L_floor(Q) & 3-regime optimal selector

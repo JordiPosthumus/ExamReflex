@@ -1,0 +1,66 @@
+{
+  "format": "sushi-dsv41-loop-v1",
+  "core": [
+    30,
+    36
+  ],
+  "coda": [
+    36,
+    37
+  ],
+  "passes": 2,
+  "entry_rank": 16,
+  "hidden": 5120,
+  "hc_mult": 4,
+  "lora_rank": 32,
+  "lora_scale": 2.0,
+  "lora_round": "trainer",
+  "control": true,
+  "delta_rms_match": false,
+  "zero_gates": {
+    "p1": true
+  },
+  "entry_sha256": "3c21d890fe3cf4cbda92895a23460886760a4b28f2e1d356ef6123764b360114",
+  "adapters": {
+    "core": {
+      "layers": [
+        30,
+        31,
+        32,
+        33,
+        34,
+        35
+      ],
+      "adapter_sha256": "6634ae408a1aeacbf60fa99e5fcec11b873cf432bd9913d5bbd7be466683d133",
+      "targets": [
+        "shexp_w2",
+        "wkv",
+        "wo_b",
+        "wq_a",
+        "wq_b"
+      ]
+    },
+    "coda": {
+      "layers": [
+        36,
+        37
+      ],
+      "adapter_sha256": "97c720c1b36d1c4ef7e836fb8f8590b184651290ec8980ab6ace5db3c2e9d898",
+      "targets": [
+        "shexp_w2",
+        "wkv",
+        "wo_b",
+        "wq_a",
+        "wq_b"
+      ]
+    }
+  },
+  "entry": "per hc stream: x = a + tanh(gs) * (rms_match(rms_norm(s), a) - a) + gm * (concat[rms_norm(s), rms_norm(a)] @ A @ B); pre_lag of every pass = the anchor's",
+  "source": {
+    "source": "runs/erc1_1214_wsd_cd_t180_tiny/ckpt/step-000066/loop",
+    "loop_sha256": "b2695710eefca8bc68ea72eae14e828ab8171a34e340f66ea7858ff0dc392482",
+    "step": 66,
+    "zeroed": false
+  },
+  "coda_lora_layers": 2
+}
