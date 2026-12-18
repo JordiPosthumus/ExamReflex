@@ -6,7 +6,8 @@ and `scripts/export_spark_ds41f_lora.py`:
   - Leaves 80% of the 40-layer 552B model (`L0-29` and `L38-39`) 100% frozen.
   - Adapts only 8 late synthesis/decision layers (`--core 30-35 --coda-lora-layers 2`) in pure
     single-pass mode (`--control`, zero recurrent looping, zero DPO, zero MTP drafter surgery).
-  - Supports exact audited presets `--preset clean720-1214`, `--preset t360-1214`, and `--preset sc2-1017`.
+  - Supports exact audited presets `--preset tiny-erc1` (alias `--preset clean720-1214`) and
+    historical 1017 appendix preset `--preset sc2-1017`.
   - Selects the best cooled checkpoint on `val_ruler_45`, exports `sushi-dsv41-loop-v1`, and when
     `--export-spark-native <dir>` is passed, directly emits `spark-ds41f`'s flat
     `adapter_model.safetensors` + `adapter_config.json`.
@@ -36,93 +37,53 @@ if str(REPO_ROOT / "scripts") not in sys.path:
 
 from export_spark_ds41f_lora import export_to_spark_ds41f, verify_spark_native_bundle  # noqa: E402
 
+_CLEAN720_PRESET: dict[str, Any] = {
+    "val_jsonl_gz": REPO_ROOT / "data" / "val_ruler_45_1214.jsonl.gz",
+    "rows_jsonl_gz": REPO_ROOT / "data" / "clean720_1214_train.jsonl.gz",
+    "run_name": "erc1_1214_clean720_unbraked_cosine_tiny",
+    "export_name": "erc1-clean720-tiny",
+    "core": "30-35",
+    "coda_lora_layers": 2,
+    "lora_rank": 32,
+    "scale": 2.0,
+    "lora_lr": 7.5e-6,
+    "lr_schedule": "cosine",
+    "wsd_warmup_steps": 0,
+    "wsd_cooldown_steps": 0,
+    "warmup_frac": 0.05,
+    "min_lr_ratio": 0.10,
+    "wd": 0.01,
+    "steps": 240,
+    "rows_per_step": 4,
+    "rows_per_pass": 4,
+    "pass_tokens": 32768,
+    "ret_frac": 0.25,
+    "deterministic_3sup_1ret": True,
+    "indep_cursors": False,
+    "tranche_sup_size": 180,
+    "lam_kl": 0.25,
+    "kl_window": 128,
+    "ret_think_kl_window": 192,
+    "ret_think_kl_weight": 0.50,
+    "lam_stop": 0.0,
+    "stop_ce_mask_below": 1,
+    "ckpt_every": 30,
+    "val_every": 60,
+    "val_rows": 45,
+    "probe_val_every": 30,
+    "probe_val_rows": 15,
+    "low_mem": False,
+    "mlx_cache_limit_gb": 16,
+    "skip_init_val": True,
+    "no_power_check": True,
+    "min_cooled_step": 180,
+    "final_tie_tol": 0.00035,
+    "seed": 20261217,
+}
+
 PRESETS: dict[str, dict[str, Any]] = {
-    "clean720-1214": {
-        "val_jsonl_gz": REPO_ROOT / "data" / "val_ruler_45_1214.jsonl.gz",
-        "rows_jsonl_gz": REPO_ROOT / "data" / "clean720_1214_train.jsonl.gz",
-        "run_name": "erc1_1214_clean720_unbraked_cosine_tiny",
-        "export_name": "erc1-clean720-tiny",
-        "core": "30-35",
-        "coda_lora_layers": 2,
-        "lora_rank": 32,
-        "scale": 2.0,
-        "lora_lr": 7.5e-6,
-        "lr_schedule": "cosine",
-        "wsd_warmup_steps": 0,
-        "wsd_cooldown_steps": 0,
-        "warmup_frac": 0.05,
-        "min_lr_ratio": 0.10,
-        "wd": 0.01,
-        "steps": 240,
-        "rows_per_step": 4,
-        "rows_per_pass": 4,
-        "pass_tokens": 32768,
-        "ret_frac": 0.25,
-        "deterministic_3sup_1ret": True,
-        "indep_cursors": False,
-        "tranche_sup_size": 180,
-        "lam_kl": 0.25,
-        "kl_window": 128,
-        "ret_think_kl_window": 192,
-        "ret_think_kl_weight": 0.50,
-        "lam_stop": 0.0,
-        "stop_ce_mask_below": 1,
-        "ckpt_every": 30,
-        "val_every": 60,
-        "val_rows": 45,
-        "probe_val_every": 30,
-        "probe_val_rows": 15,
-        "low_mem": False,
-        "mlx_cache_limit_gb": 16,
-        "skip_init_val": True,
-        "no_power_check": True,
-        "min_cooled_step": 180,
-        "final_tie_tol": 0.00035,
-        "seed": 20261217,
-    },
-    "t360-1214": {
-        "val_jsonl_gz": REPO_ROOT / "data" / "val_ruler_45_1214.jsonl.gz",
-        "rows_jsonl_gz": REPO_ROOT / "data" / "t360_1214_train.jsonl.gz",
-        "run_name": "erc1_1214_wsd_cd_t360_tiny",
-        "export_name": "erc1-t360-tiny",
-        "core": "30-35",
-        "coda_lora_layers": 2,
-        "lora_rank": 32,
-        "scale": 2.0,
-        "lora_lr": 7.5e-6,
-        "lr_schedule": "wsd",
-        "wsd_warmup_steps": 12,
-        "wsd_cooldown_steps": 12,
-        "warmup_frac": 0.04,
-        "min_lr_ratio": 0.10,
-        "wd": 0.01,
-        "steps": 132,
-        "rows_per_step": 4,
-        "rows_per_pass": 1,
-        "pass_tokens": 4096,
-        "ret_frac": 0.25,
-        "deterministic_3sup_1ret": True,
-        "indep_cursors": False,
-        "tranche_sup_size": 180,
-        "lam_kl": 0.25,
-        "kl_window": 128,
-        "ret_think_kl_window": 192,
-        "ret_think_kl_weight": 0.50,
-        "lam_stop": 0.0,
-        "stop_ce_mask_below": 1,
-        "ckpt_every": 6,
-        "val_every": 6,
-        "val_rows": 45,
-        "probe_val_every": 0,
-        "probe_val_rows": 8,
-        "low_mem": True,
-        "mlx_cache_limit_gb": 2,
-        "skip_init_val": True,
-        "no_power_check": True,
-        "min_cooled_step": 120,
-        "final_tie_tol": 0.0,
-        "seed": 20261214,
-    },
+    "tiny-erc1": _CLEAN720_PRESET,
+    "clean720-1214": _CLEAN720_PRESET,
     "sc2-1017": {
         "val_jsonl_gz": None,
         "rows_jsonl_gz": REPO_ROOT / "data" / "sc2_pure_stock_train.jsonl.gz",
@@ -409,59 +370,40 @@ def build_preset_command(
 
 
 def run_self_test() -> None:
-    # 1. Verify clean720-1214 preset matches exact audited run.json hyperparameters
-    cmd_c720 = build_preset_command(
-        "clean720-1214",
-        python_exe="python3",
-        trainer_dir=Path("./mlx-stq-trainer"),
-        pack_dir=Path("./stq-model"),
-        entries_csv="./b20_entries",
-        rows_jsonls=[Path("./val_ruler_45.jsonl"), Path("./clean720.jsonl")],
-        run_out=Path("./runs/clean720"),
-    )
-    assert "--control" in cmd_c720
-    assert "--deterministic-3sup-1ret" in cmd_c720
-    assert cmd_c720[cmd_c720.index("--core") + 1] == "30-35"
-    assert cmd_c720[cmd_c720.index("--coda-lora-layers") + 1] == "2"
-    assert cmd_c720[cmd_c720.index("--lora-rank") + 1] == "32"
-    assert cmd_c720[cmd_c720.index("--scale") + 1] == "2.0"
-    assert cmd_c720[cmd_c720.index("--lr-schedule") + 1] == "cosine"
-    assert cmd_c720[cmd_c720.index("--steps") + 1] == "240"
-    assert cmd_c720[cmd_c720.index("--tranche-sup-size") + 1] == "180"
-    assert cmd_c720[cmd_c720.index("--lam-kl") + 1] == "0.25"
-    assert cmd_c720[cmd_c720.index("--ret-think-kl-window") + 1] == "192"
-    assert cmd_c720[cmd_c720.index("--ret-think-kl-weight") + 1] == "0.50"
-    assert cmd_c720[cmd_c720.index("--lam-stop") + 1] == "0.00"
-    assert cmd_c720[cmd_c720.index("--stop-ce-mask-below") + 1] == "1"
-    assert cmd_c720[cmd_c720.index("--seed") + 1] == "20261217"
+    # 1. Verify tiny-erc1 / clean720-1214 preset matches exact audited run.json hyperparameters
+    for preset_name in ("tiny-erc1", "clean720-1214"):
+        cmd_c720 = build_preset_command(
+            preset_name,
+            python_exe="python3",
+            trainer_dir=Path("./mlx-stq-trainer"),
+            pack_dir=Path("./stq-model"),
+            entries_csv="./b20_entries",
+            rows_jsonls=[Path("./val_ruler_45.jsonl"), Path("./clean720.jsonl")],
+            run_out=Path("./runs/clean720"),
+        )
+        assert "--control" in cmd_c720
+        assert "--deterministic-3sup-1ret" in cmd_c720
+        assert cmd_c720[cmd_c720.index("--core") + 1] == "30-35"
+        assert cmd_c720[cmd_c720.index("--coda-lora-layers") + 1] == "2"
+        assert cmd_c720[cmd_c720.index("--lora-rank") + 1] == "32"
+        assert cmd_c720[cmd_c720.index("--scale") + 1] == "2.0"
+        assert cmd_c720[cmd_c720.index("--lr-schedule") + 1] == "cosine"
+        assert cmd_c720[cmd_c720.index("--steps") + 1] == "240"
+        assert cmd_c720[cmd_c720.index("--tranche-sup-size") + 1] == "180"
+        assert cmd_c720[cmd_c720.index("--lam-kl") + 1] == "0.25"
+        assert cmd_c720[cmd_c720.index("--ret-think-kl-window") + 1] == "192"
+        assert cmd_c720[cmd_c720.index("--ret-think-kl-weight") + 1] == "0.50"
+        assert cmd_c720[cmd_c720.index("--lam-stop") + 1] == "0.00"
+        assert cmd_c720[cmd_c720.index("--stop-ce-mask-below") + 1] == "1"
+        assert cmd_c720[cmd_c720.index("--seed") + 1] == "20261217"
 
-    # 2. Verify t360-1214 preset matches exact WSD 132-step (12w + 108s + 12cd) settings
-    cmd_t360 = build_preset_command(
-        "t360-1214",
-        python_exe="python3",
-        trainer_dir=Path("./mlx-stq-trainer"),
-        pack_dir=Path("./stq-model"),
-        entries_csv="./b20_entries",
-        rows_jsonls=[Path("./val_ruler_45.jsonl"), Path("./t360.jsonl")],
-        run_out=Path("./runs/t360"),
-    )
-    assert cmd_t360[cmd_t360.index("--lr-schedule") + 1] == "wsd"
-    assert cmd_t360[cmd_t360.index("--wsd-warmup-steps") + 1] == "12"
-    assert cmd_t360[cmd_t360.index("--wsd-cooldown-steps") + 1] == "12"
-    assert cmd_t360[cmd_t360.index("--steps") + 1] == "132"
-    assert cmd_t360[cmd_t360.index("--seed") + 1] == "20261214"
-
-    # 3. Verify all shipped checkpoint bundles (sushi split & spark-ds41f native)
-    for split_ckpt in ("simple-candidate-1", "tiny-erc1"):
-        verify_exported_bundle(REPO_ROOT / "checkpoints" / split_ckpt)
-    for native_ckpt in ("tiny-erc1-clean720", "tiny-erc1-t360"):
-        ck_p = REPO_ROOT / "checkpoints" / native_ckpt
-        if ck_p.is_dir():
-            verify_spark_native_bundle(ck_p)
+    # 2. Verify shipped checkpoint bundles (native 1214 TinyERC1 + split 1017 SC1 appendix)
+    verify_spark_native_bundle(REPO_ROOT / "checkpoints" / "tiny-erc1")
+    verify_exported_bundle(REPO_ROOT / "checkpoints" / "simple-candidate-1")
 
     print(
         "[train_exam_reflex_lora] self-test PASSED "
-        "(clean720-1214 & t360-1214 presets, CLI flags & all shipped checkpoints verified)."
+        "(tiny-erc1 preset, CLI flags & shipped checkpoints verified)."
     )
 
 
@@ -483,8 +425,8 @@ def main() -> None:
     ap.add_argument(
         "--preset",
         choices=tuple(PRESETS.keys()),
-        default="clean720-1214",
-        help="Audited hyperparameter preset (default: clean720-1214)",
+        default="tiny-erc1",
+        help="Audited hyperparameter preset (default: tiny-erc1)",
     )
     ap.add_argument("--trainer-dir", type=Path, default=Path("../mlx-stq-trainer"))
     ap.add_argument("--pack", type=Path, default=Path("./stq-model"))
@@ -540,7 +482,7 @@ def main() -> None:
     stem_cache_gb = args.stem_cache_gb if args.stem_cache_gb is not None else (0 if args.preset != "sc2-1017" else 76)
     if args.dry_run:
         env_prefix = f"EXL3_STEM_CACHE_GB={stem_cache_gb}"
-        if args.preset == "clean720-1214":
+        if args.preset in ("tiny-erc1", "clean720-1214"):
             env_prefix += " EXL3_PIN_VAL_STEMS=1 EXL3_KEEP_ATTN_SIDE=1 EXL3_QMM_TOKEN_CHUNK=32768"
         print(env_prefix + " " + " \\\n  ".join(cmd))
         if args.export_spark_native is not None:
@@ -552,7 +494,7 @@ def main() -> None:
 
     env = os.environ.copy()
     env["EXL3_STEM_CACHE_GB"] = str(stem_cache_gb)
-    if args.preset == "clean720-1214":
+    if args.preset in ("tiny-erc1", "clean720-1214"):
         env.setdefault("EXL3_PIN_VAL_STEMS", "1")
         env.setdefault("EXL3_KEEP_ATTN_SIDE", "1")
         env.setdefault("EXL3_QMM_BATCH_ROWS", "1")

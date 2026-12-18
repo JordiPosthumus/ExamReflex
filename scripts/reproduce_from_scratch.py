@@ -4,12 +4,13 @@
 Orchestrates the full from-scratch pipeline in three audited stages:
   1. Dataset & Decontamination Gate:
      - Verifies `.gz` and uncompressed `.jsonl` SHA-256 digests and exact SUP/RET row counts against
-       `data/manifests/{clean720,t360}_1214_manifest.json`.
+       `data/manifests/clean720_1214_manifest.json`.
      - Verifies 0 train-vs-val sequence overlap against `data/val_ruler_45_1214.jsonl.gz` and runs
        exact 13-gram decontamination checks via `scripts/decontam_13gram.py`.
-  2. Single-Pass `L30-37` (`r=32`, `scale=2.0`, `17.39M`) LoRA Training:
-     - `--backend pytorch-cuda` (DGX Spark GB10 / Linux CUDA `Boundary-30` trainer), or
-     - `--backend mlx` (Apple Silicon `mlx-stq-trainer` `Boundary-20` single-pass `--control`).
+  2. Single-Pass `L30-37` (`r=32`, `scale=2.0`, `17.10M` active LoRA params) Training:
+     - `--backend mlx` (Apple Silicon `512 GiB` unified-memory `mlx-stq-trainer` `MXFP4` `Boundary-20`
+       single-pass `--control` — exact provenance of the shipped `TinyERC1` weights), or
+     - `--backend pytorch-cuda` (Multi-GPU Linux CUDA `Boundary-30` reference trainer).
   3. `spark-ds41f` Native Bundle Verification:
      - Verifies the emitted `adapter_model.safetensors` + `adapter_config.json` (80 tensors across
        `L30..37`, zero `__metadata__` leaks, exact `adapter_sha256`).
@@ -17,8 +18,8 @@ Orchestrates the full from-scratch pipeline in three audited stages:
 Usage:
   python3 scripts/reproduce_from_scratch.py --self-test
   python3 scripts/reproduce_from_scratch.py --verify-only
-  python3 scripts/reproduce_from_scratch.py --preset clean720-1214 --backend pytorch-cuda --dry-run
-  python3 scripts/reproduce_from_scratch.py --preset clean720-1214 --backend mlx --dry-run
+  python3 scripts/reproduce_from_scratch.py --preset tiny-erc1 --backend mlx --dry-run
+  python3 scripts/reproduce_from_scratch.py --preset tiny-erc1 --backend pytorch-cuda --dry-run
 """
 from __future__ import annotations
 
@@ -39,13 +40,13 @@ import decontam_13gram as DEC  # noqa: E402
 from export_spark_ds41f_lora import verify_spark_native_bundle  # noqa: E402
 
 MANIFEST_BY_PRESET: dict[str, Path] = {
+    "tiny-erc1": REPO_ROOT / "data" / "manifests" / "clean720_1214_manifest.json",
     "clean720-1214": REPO_ROOT / "data" / "manifests" / "clean720_1214_manifest.json",
-    "t360-1214": REPO_ROOT / "data" / "manifests" / "t360_1214_manifest.json",
 }
 
 SHIPPED_CKPT_BY_PRESET: dict[str, Path] = {
-    "clean720-1214": REPO_ROOT / "checkpoints" / "tiny-erc1-clean720",
-    "t360-1214": REPO_ROOT / "checkpoints" / "tiny-erc1-t360",
+    "tiny-erc1": REPO_ROOT / "checkpoints" / "tiny-erc1",
+    "clean720-1214": REPO_ROOT / "checkpoints" / "tiny-erc1",
 }
 
 
@@ -183,7 +184,7 @@ def build_backend_command(
 
 
 def run_self_test() -> None:
-    for preset in ("clean720-1214", "t360-1214"):
+    for preset in ("tiny-erc1", "clean720-1214"):
         rep = verify_dataset_and_decontam(preset)
         assert rep["train_val_overlap"] == 0
         assert len(rep["decontam_6suite_verified"]) == 6
@@ -191,7 +192,7 @@ def run_self_test() -> None:
         cfg = verify_spark_native_bundle(ckpt_dir)
         assert cfg["r"] == 32 and cfg["lora_scale"] == 2.0
 
-        for backend in ("pytorch-cuda", "mlx"):
+        for backend in ("mlx", "pytorch-cuda"):
             cmd = build_backend_command(
                 python_exe=sys.executable,
                 preset=preset,
@@ -209,17 +210,17 @@ def run_self_test() -> None:
 
     print(
         "[reproduce_from_scratch] self-test PASSED "
-        "(Clean-720 & T360 dataset SHA-256s, 6-suite 13-gram seals, shipped checkpoints & backend drivers verified)."
+        "(TinyERC1 dataset SHA-256s, 6-suite 13-gram seals, shipped checkpoint & MLX/PyTorch drivers verified)."
     )
 
 
 def main() -> None:
     ap = argparse.ArgumentParser(description="1-Command From-Scratch Reproduction Driver for TinyERC1 (1214).")
     ap.add_argument("--self-test", action="store_true")
-    ap.add_argument("--verify-only", action="store_true", help="Verify datasets, manifests & shipped spark-ds41f checkpoints")
+    ap.add_argument("--verify-only", action="store_true", help="Verify datasets, manifests & shipped spark-ds41f checkpoint")
     ap.add_argument("--dry-run", action="store_true", help="Verify datasets, print backend training command/plan & exit")
-    ap.add_argument("--preset", choices=("clean720-1214", "t360-1214"), default="clean720-1214")
-    ap.add_argument("--backend", choices=("pytorch-cuda", "mlx"), default="pytorch-cuda")
+    ap.add_argument("--preset", choices=("tiny-erc1", "clean720-1214"), default="tiny-erc1")
+    ap.add_argument("--backend", choices=("mlx", "pytorch-cuda"), default="mlx")
     ap.add_argument("--out-dir", type=Path, default=None, help="Output directory for spark-ds41f native LoRA bundle")
     ap.add_argument("--export-dtype", choices=("F32", "BF16"), default="F32")
     # PyTorch / CUDA Boundary-30 flags
@@ -278,7 +279,7 @@ def main() -> None:
         json.dumps(
             {
                 "lora": {
-                    "served_model_name": "deepseek-v4.1-flash-tiny-erc1",
+                    "served_model_name": "deepseek-v4.1-flash-ultra",
                     "path": str(out_dir),
                 }
             },

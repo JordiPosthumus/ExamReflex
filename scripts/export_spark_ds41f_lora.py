@@ -409,11 +409,11 @@ def run_self_test() -> None:
     with tempfile.TemporaryDirectory() as tmp:
         tmp_p = Path(tmp)
 
-        # 1. Test converting shipped split core/coda checkpoint `checkpoints/tiny-erc1` -> F32 spark-ds41f bundle
-        tiny_src = REPO_ROOT / "checkpoints" / "tiny-erc1"
-        if tiny_src.is_dir():
+        # 1. Test converting shipped 1017 split core/coda checkpoint `checkpoints/simple-candidate-1` -> F32 spark-ds41f bundle
+        sc1_src = REPO_ROOT / "checkpoints" / "simple-candidate-1"
+        if sc1_src.is_dir():
             out_mlx = tmp_p / "from_mlx_split"
-            cfg_mlx = export_to_spark_ds41f(tiny_src, out_mlx, dtype="F32")
+            cfg_mlx = export_to_spark_ds41f(sc1_src, out_mlx, dtype="F32")
             assert cfg_mlx["adapter_layers"] == list(DEFAULT_LAYERS)
             assert cfg_mlx["target_modules"] == ["shexp_w2", "wkv", "wo_b", "wq_a", "wq_b"]
             assert cfg_mlx["r"] == 32 and cfg_mlx["lora_alpha"] == 64.0 and cfg_mlx["lora_scale"] == 2.0
@@ -447,11 +447,10 @@ def run_self_test() -> None:
         assert loaded_t["blocks.37.ffn.shared_experts.w2.lora_b"].shape == (32, 5120)
         assert cfg_pt["adapter_sha256"] == sha256_file(out_pt / "adapter_model.safetensors")
 
-        # 3. Verify shipped native spark-ds41f checkpoints if staged
-        for ckpt_sub in ("tiny-erc1-clean720", "tiny-erc1-t360"):
-            ck_p = REPO_ROOT / "checkpoints" / ckpt_sub
-            if ck_p.is_dir():
-                verify_spark_native_bundle(ck_p)
+        # 3. Verify shipped native spark-ds41f checkpoint `checkpoints/tiny-erc1`
+        ck_p = REPO_ROOT / "checkpoints" / "tiny-erc1"
+        if ck_p.is_dir():
+            verify_spark_native_bundle(ck_p)
 
     print(
         "[export_spark_ds41f_lora] self-test PASSED "

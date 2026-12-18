@@ -2,7 +2,7 @@
 """Two-sided 'Goldilocks' reasoning-length filter & on-policy multi-turn hygiene auditor.
 
 Why two-sided filtering instead of `shortest-of-N`?
-  1. Upper ceiling chops off benchmaxed 'attic-rummaging' panic spirals (>3,600 single-turn
+  1. Upper ceiling chops off runaway over-verification spirals (>3,600 single-turn
      or >4,500 multi-turn thinking tokens).
   2. Lower floor chops off lucky guesses and second-generation `<think></think>` 0-token
      reflex collapse (>=220 single-turn; peak turn >=90 and total >=110 multi-turn, with

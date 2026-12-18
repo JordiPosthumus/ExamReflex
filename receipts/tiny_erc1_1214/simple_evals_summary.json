@@ -1,18 +1,19 @@
 {
-  "arm": "erc1_t180_tiny_1pass",
-  "model": "deepseek-v4.1-flash-erc1-tiny",
-  "concurrency": 14,
-  "started_at": "2026-12-15 13:18:55",
+  "arm": "tiny_erc1_1214",
+  "model": "deepseek-v4.1-flash-ultra",
+  "base_model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+  "sampling_note": "dsh_hermes_16, agentic19_native, and grounded_faith_hard24 run at deterministic eval_temp=0.0 (effort=75 for thinking suites, enable_thinking=False for grounded_faith_hard24.direct); lcb_hard20 seed-42 slice runs at eval_temp=1.0, effort=75.",
   "grounded_faith_hard24": {
     "direct": {
-      "label": "erc1_t180_tiny_1pass",
+      "label": "tiny_erc1_1214",
       "mode": "direct",
       "n": 24,
       "passed": 21,
       "pass_pct": 87.5,
       "hallucinated": 3,
       "hallucination_pct": 12.5,
-      "mean_tokens": 48.1,
+      "mean_tokens": 48.0,
+      "wall_s": 8.33,
       "by_category": {
         "silent_table_omission": {
           "n": 6,
@@ -34,17 +35,20 @@
           "passed": 6,
           "hallucinated": 0
         }
-      }
+      },
+      "eval_temp": 0.0,
+      "effort": null
     },
     "think": {
-      "label": "erc1_t180_tiny_1pass",
+      "label": "tiny_erc1_1214",
       "mode": "think",
       "n": 24,
       "passed": 24,
       "pass_pct": 100.0,
       "hallucinated": 0,
       "hallucination_pct": 0.0,
-      "mean_tokens": 286.8,
+      "mean_tokens": 244.6,
+      "wall_s": 26.59,
       "by_category": {
         "silent_table_omission": {
           "n": 6,
@@ -66,44 +70,50 @@
           "passed": 6,
           "hallucinated": 0
         }
-      }
+      },
+      "eval_temp": 0.0,
+      "effort": 75
     }
   },
   "dsh_hermes_16": {
-    "arm": "erc1_t180_tiny_1pass",
-    "model": "deepseek-v4.1-flash-erc1-tiny",
+    "arm": "tiny_erc1_1214",
+    "model": "deepseek-v4.1-flash-ultra",
     "effort": 75,
     "eval_temp": 0.0,
     "passed": 16,
     "total": 16,
     "pass_rate": 1.0,
-    "mean_tokens": 1407.8,
-    "mean_turns": 6.31,
-    "total_tool_errors": 1,
-    "total_causal_batch_violations": 0,
+    "mean_tokens": 1031.7,
+    "mean_turns": 5.62,
+    "total_tool_errors": 0,
+    "total_causal_batch_violations": 1,
     "parallel_batch_task_rate": 0.938
   },
   "agentic19_native": {
-    "arm": "erc1_t180_tiny_1pass",
+    "arm": "tiny_erc1_1214",
     "benchmark": "agentic19_native_dsml",
-    "model": "deepseek-v4.1-flash-erc1-tiny",
+    "model": "deepseek-v4.1-flash-ultra",
     "effort": 75,
     "n": 19,
-    "pass": 18,
-    "pass_at_1": 0.9474,
-    "pass_pct": 94.7,
-    "public_pass": 19,
-    "finished_cleanly": 19,
-    "mean_turns": 6.58,
-    "total_tool_calls": 153,
+    "pass": 16,
+    "pass_at_1": 0.8421,
+    "pass_pct": 84.2,
+    "public_pass": 16,
+    "finished_cleanly": 15,
+    "mean_turns": 5.84,
+    "total_tool_calls": 139,
     "total_tool_errors": 0,
     "tool_call_validity_rate": 1.0,
-    "calls_per_turn": 1.22,
-    "total_tokens": 138524,
-    "mean_tokens": 7290.7,
-    "median_tokens": 5266
+    "calls_per_turn": 1.25,
+    "total_tokens": 134608,
+    "mean_tokens": 7084.6,
+    "median_tokens": 5489,
+    "batch_wall_s": 623.0,
+    "effective_batch_tok_per_s": 216.1,
+    "single_turn_equiv_tok_per_s": 22.9,
+    "eval_temp": 0.0
   },
-  "lcb_hard20": {
+  "lcb_hard20_seed42": {
     "n": 20,
     "raw_pass": 17,
     "regraded_pass": 17,
@@ -114,13 +124,13 @@
       "n": 20,
       "raw_pass": 17,
       "regraded_pass": 17,
-      "mean_tokens": 9440.5,
-      "median_tokens": 3731.0
+      "mean_tokens": 8724,
+      "median_tokens": 4669.5
     },
     "cap_hits": 0,
-    "mean_tokens": 9440.5,
-    "median_tokens": 3731.0,
-    "p90_tokens": 34495,
+    "mean_tokens": 8724,
+    "median_tokens": 4669.5,
+    "p90_tokens": 24778,
     "by_platform": {
       "atcoder": "12/15",
       "leetcode": "5/5"
@@ -134,24 +144,26 @@
         "id": "abc392_f",
         "diff": "hard",
         "plat": "atcoder",
-        "toks": 657,
+        "toks": 817,
         "cap_hit": false
       },
       {
-        "id": "arc196_a",
+        "id": "abc399_e",
         "diff": "hard",
         "plat": "atcoder",
-        "toks": 1309,
+        "toks": 8949,
         "cap_hit": false
       },
       {
         "id": "arc190_a",
         "diff": "hard",
         "plat": "atcoder",
-        "toks": 34495,
+        "toks": 24778,
         "cap_hit": false
       }
-    ]
-  },
-  "completed_at": "2026-12-15 13:54:55"
+    ],
+    "eval_temp": 1.0,
+    "effort": 75,
+    "seed": 42
+  }
 }

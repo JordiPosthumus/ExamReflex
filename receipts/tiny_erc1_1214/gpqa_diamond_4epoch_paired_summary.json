@@ -1,0 +1,728 @@
+{
+  "paired_samples": 792,
+  "paired_questions": 198,
+  "reference_file": "receipts/stock_1214/gpqa_diamond_4epoch_outcomes.jsonl",
+  "candidate_file": "receipts/tiny_erc1_1214/gpqa_diamond_4epoch_outcomes.jsonl",
+  "overall": {
+    "reference": {
+      "questions": 198,
+      "samples": 792,
+      "passed": 710,
+      "accuracy_pct": 89.65,
+      "cluster_stderr_pct": 1.83,
+      "mean_tokens": 3852.3,
+      "median_tokens": 1596.5,
+      "pass_count_histogram_0_to_4": {
+        "0": 10,
+        "1": 5,
+        "2": 6,
+        "3": 15,
+        "4": 162
+      }
+    },
+    "candidate": {
+      "questions": 198,
+      "samples": 792,
+      "passed": 729,
+      "accuracy_pct": 92.05,
+      "cluster_stderr_pct": 1.71,
+      "mean_tokens": 3772.1,
+      "median_tokens": 1705.5,
+      "pass_count_histogram_0_to_4": {
+        "0": 8,
+        "1": 6,
+        "2": 4,
+        "3": 5,
+        "4": 175
+      }
+    },
+    "delta_accuracy_pp": 2.4,
+    "delta_accuracy_cluster_95ci_pp": [
+      1.01,
+      3.79
+    ],
+    "delta_mean_tokens_pct": -2.08,
+    "mcnemar_paired_samples": {
+      "candidate_win_reference_lose": 30,
+      "candidate_lose_reference_win": 11,
+      "net_wins": 19,
+      "exact_two_sided_p": 0.004324
+    }
+  },
+  "by_high_level_domain": {
+    "Physics": {
+      "questions": 86,
+      "samples": 344,
+      "reference": {
+        "questions": 86,
+        "samples": 344,
+        "passed": 328,
+        "accuracy_pct": 95.35,
+        "cluster_stderr_pct": 1.96,
+        "mean_tokens": 1786.3,
+        "median_tokens": 586.5,
+        "pass_count_histogram_0_to_4": {
+          "0": 2,
+          "1": 1,
+          "2": 1,
+          "3": 3,
+          "4": 79
+        }
+      },
+      "candidate": {
+        "questions": 86,
+        "samples": 344,
+        "passed": 329,
+        "accuracy_pct": 95.64,
+        "cluster_stderr_pct": 2.03,
+        "mean_tokens": 1738.5,
+        "median_tokens": 616.0,
+        "pass_count_histogram_0_to_4": {
+          "0": 2,
+          "1": 2,
+          "2": 0,
+          "3": 1,
+          "4": 81
+        }
+      },
+      "delta_accuracy_pp": 0.29,
+      "net_sample_wins": 1,
+      "discordant_wins_losses": [
+        4,
+        3
+      ]
+    },
+    "Chemistry": {
+      "questions": 93,
+      "samples": 372,
+      "reference": {
+        "questions": 93,
+        "samples": 372,
+        "passed": 323,
+        "accuracy_pct": 86.83,
+        "cluster_stderr_pct": 2.95,
+        "mean_tokens": 5809.5,
+        "median_tokens": 3220.0,
+        "pass_count_histogram_0_to_4": {
+          "0": 6,
+          "1": 3,
+          "2": 3,
+          "3": 10,
+          "4": 71
+        }
+      },
+      "candidate": {
+        "questions": 93,
+        "samples": 372,
+        "passed": 336,
+        "accuracy_pct": 90.32,
+        "cluster_stderr_pct": 2.73,
+        "mean_tokens": 5671.9,
+        "median_tokens": 3095.0,
+        "pass_count_histogram_0_to_4": {
+          "0": 4,
+          "1": 4,
+          "2": 4,
+          "3": 0,
+          "4": 81
+        }
+      },
+      "delta_accuracy_pp": 3.49,
+      "net_sample_wins": 13,
+      "discordant_wins_losses": [
+        20,
+        7
+      ]
+    },
+    "Biology": {
+      "questions": 19,
+      "samples": 76,
+      "reference": {
+        "questions": 19,
+        "samples": 76,
+        "passed": 59,
+        "accuracy_pct": 77.63,
+        "cluster_stderr_pct": 8.09,
+        "mean_tokens": 3624.2,
+        "median_tokens": 1326.5,
+        "pass_count_histogram_0_to_4": {
+          "0": 2,
+          "1": 1,
+          "2": 2,
+          "3": 2,
+          "4": 12
+        }
+      },
+      "candidate": {
+        "questions": 19,
+        "samples": 76,
+        "passed": 64,
+        "accuracy_pct": 84.21,
+        "cluster_stderr_pct": 7.21,
+        "mean_tokens": 3678.1,
+        "median_tokens": 1716.0,
+        "pass_count_histogram_0_to_4": {
+          "0": 2,
+          "1": 0,
+          "2": 0,
+          "3": 4,
+          "4": 13
+        }
+      },
+      "delta_accuracy_pp": 6.58,
+      "net_sample_wins": 5,
+      "discordant_wins_losses": [
+        6,
+        1
+      ]
+    }
+  },
+  "by_subdomain": {
+    "Organic Chemistry": {
+      "questions": 72,
+      "samples": 288,
+      "reference": {
+        "questions": 72,
+        "samples": 288,
+        "passed": 249,
+        "accuracy_pct": 86.46,
+        "cluster_stderr_pct": 3.39,
+        "mean_tokens": 6404.3,
+        "median_tokens": 3526.5,
+        "pass_count_histogram_0_to_4": {
+          "0": 5,
+          "1": 2,
+          "2": 2,
+          "3": 9,
+          "4": 54
+        }
+      },
+      "candidate": {
+        "questions": 72,
+        "samples": 288,
+        "passed": 261,
+        "accuracy_pct": 90.62,
+        "cluster_stderr_pct": 3.07,
+        "mean_tokens": 6310.7,
+        "median_tokens": 3519.0,
+        "pass_count_histogram_0_to_4": {
+          "0": 3,
+          "1": 3,
+          "2": 3,
+          "3": 0,
+          "4": 63
+        }
+      },
+      "delta_accuracy_pp": 4.17,
+      "net_sample_wins": 12,
+      "discordant_wins_losses": [
+        17,
+        5
+      ]
+    },
+    "Quantum Mechanics": {
+      "questions": 25,
+      "samples": 100,
+      "reference": {
+        "questions": 25,
+        "samples": 100,
+        "passed": 98,
+        "accuracy_pct": 98.0,
+        "cluster_stderr_pct": 1.38,
+        "mean_tokens": 1716.4,
+        "median_tokens": 522.5,
+        "pass_count_histogram_0_to_4": {
+          "0": 0,
+          "1": 0,
+          "2": 0,
+          "3": 2,
+          "4": 23
+        }
+      },
+      "candidate": {
+        "questions": 25,
+        "samples": 100,
+        "passed": 100,
+        "accuracy_pct": 100.0,
+        "cluster_stderr_pct": 0.0,
+        "mean_tokens": 1775.7,
+        "median_tokens": 512.5,
+        "pass_count_histogram_0_to_4": {
+          "0": 0,
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 25
+        }
+      },
+      "delta_accuracy_pp": 2.0,
+      "net_sample_wins": 2,
+      "discordant_wins_losses": [
+        2,
+        0
+      ]
+    },
+    "Chemistry (general)": {
+      "questions": 20,
+      "samples": 80,
+      "reference": {
+        "questions": 20,
+        "samples": 80,
+        "passed": 70,
+        "accuracy_pct": 87.5,
+        "cluster_stderr_pct": 6.41,
+        "mean_tokens": 3859.7,
+        "median_tokens": 1816.5,
+        "pass_count_histogram_0_to_4": {
+          "0": 1,
+          "1": 1,
+          "2": 1,
+          "3": 1,
+          "4": 16
+        }
+      },
+      "candidate": {
+        "questions": 20,
+        "samples": 80,
+        "passed": 71,
+        "accuracy_pct": 88.75,
+        "cluster_stderr_pct": 6.41,
+        "mean_tokens": 3553.8,
+        "median_tokens": 1506.0,
+        "pass_count_histogram_0_to_4": {
+          "0": 1,
+          "1": 1,
+          "2": 1,
+          "3": 0,
+          "4": 17
+        }
+      },
+      "delta_accuracy_pp": 1.25,
+      "net_sample_wins": 1,
+      "discordant_wins_losses": [
+        3,
+        2
+      ]
+    },
+    "Physics (general)": {
+      "questions": 19,
+      "samples": 76,
+      "reference": {
+        "questions": 19,
+        "samples": 76,
+        "passed": 70,
+        "accuracy_pct": 92.11,
+        "cluster_stderr_pct": 5.75,
+        "mean_tokens": 1223.6,
+        "median_tokens": 765.5,
+        "pass_count_histogram_0_to_4": {
+          "0": 1,
+          "1": 0,
+          "2": 1,
+          "3": 0,
+          "4": 17
+        }
+      },
+      "candidate": {
+        "questions": 19,
+        "samples": 76,
+        "passed": 69,
+        "accuracy_pct": 90.79,
+        "cluster_stderr_pct": 6.4,
+        "mean_tokens": 1020.5,
+        "median_tokens": 760.0,
+        "pass_count_histogram_0_to_4": {
+          "0": 1,
+          "1": 1,
+          "2": 0,
+          "3": 0,
+          "4": 17
+        }
+      },
+      "delta_accuracy_pp": -1.32,
+      "net_sample_wins": -1,
+      "discordant_wins_losses": [
+        0,
+        1
+      ]
+    },
+    "Molecular Biology": {
+      "questions": 15,
+      "samples": 60,
+      "reference": {
+        "questions": 15,
+        "samples": 60,
+        "passed": 47,
+        "accuracy_pct": 78.33,
+        "cluster_stderr_pct": 8.4,
+        "mean_tokens": 4002.6,
+        "median_tokens": 1147.5,
+        "pass_count_histogram_0_to_4": {
+          "0": 1,
+          "1": 1,
+          "2": 2,
+          "3": 2,
+          "4": 9
+        }
+      },
+      "candidate": {
+        "questions": 15,
+        "samples": 60,
+        "passed": 52,
+        "accuracy_pct": 86.67,
+        "cluster_stderr_pct": 6.84,
+        "mean_tokens": 3960.1,
+        "median_tokens": 1345.0,
+        "pass_count_histogram_0_to_4": {
+          "0": 1,
+          "1": 0,
+          "2": 0,
+          "3": 4,
+          "4": 10
+        }
+      },
+      "delta_accuracy_pp": 8.33,
+      "net_sample_wins": 5,
+      "discordant_wins_losses": [
+        6,
+        1
+      ]
+    },
+    "High-energy particle physics": {
+      "questions": 14,
+      "samples": 56,
+      "reference": {
+        "questions": 14,
+        "samples": 56,
+        "passed": 56,
+        "accuracy_pct": 100.0,
+        "cluster_stderr_pct": 0.0,
+        "mean_tokens": 1786.6,
+        "median_tokens": 500.5,
+        "pass_count_histogram_0_to_4": {
+          "0": 0,
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 14
+        }
+      },
+      "candidate": {
+        "questions": 14,
+        "samples": 56,
+        "passed": 56,
+        "accuracy_pct": 100.0,
+        "cluster_stderr_pct": 0.0,
+        "mean_tokens": 1608.8,
+        "median_tokens": 456.0,
+        "pass_count_histogram_0_to_4": {
+          "0": 0,
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 14
+        }
+      },
+      "delta_accuracy_pp": 0.0,
+      "net_sample_wins": 0,
+      "discordant_wins_losses": [
+        0,
+        0
+      ]
+    },
+    "Astrophysics": {
+      "questions": 13,
+      "samples": 52,
+      "reference": {
+        "questions": 13,
+        "samples": 52,
+        "passed": 49,
+        "accuracy_pct": 94.23,
+        "cluster_stderr_pct": 5.77,
+        "mean_tokens": 3499.9,
+        "median_tokens": 2290.5,
+        "pass_count_histogram_0_to_4": {
+          "0": 0,
+          "1": 1,
+          "2": 0,
+          "3": 0,
+          "4": 12
+        }
+      },
+      "candidate": {
+        "questions": 13,
+        "samples": 52,
+        "passed": 49,
+        "accuracy_pct": 94.23,
+        "cluster_stderr_pct": 5.77,
+        "mean_tokens": 3597.9,
+        "median_tokens": 2220.0,
+        "pass_count_histogram_0_to_4": {
+          "0": 0,
+          "1": 1,
+          "2": 0,
+          "3": 0,
+          "4": 12
+        }
+      },
+      "delta_accuracy_pp": 0.0,
+      "net_sample_wins": 0,
+      "discordant_wins_losses": [
+        1,
+        1
+      ]
+    },
+    "Relativistic Mechanics": {
+      "questions": 7,
+      "samples": 28,
+      "reference": {
+        "questions": 7,
+        "samples": 28,
+        "passed": 24,
+        "accuracy_pct": 85.71,
+        "cluster_stderr_pct": 14.29,
+        "mean_tokens": 1670.7,
+        "median_tokens": 558.5,
+        "pass_count_histogram_0_to_4": {
+          "0": 1,
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 6
+        }
+      },
+      "candidate": {
+        "questions": 7,
+        "samples": 28,
+        "passed": 23,
+        "accuracy_pct": 82.14,
+        "cluster_stderr_pct": 14.14,
+        "mean_tokens": 1631.7,
+        "median_tokens": 638.5,
+        "pass_count_histogram_0_to_4": {
+          "0": 1,
+          "1": 0,
+          "2": 0,
+          "3": 1,
+          "4": 5
+        }
+      },
+      "delta_accuracy_pp": -3.57,
+      "net_sample_wins": -1,
+      "discordant_wins_losses": [
+        0,
+        1
+      ]
+    },
+    "Electromagnetism and Photonics": {
+      "questions": 6,
+      "samples": 24,
+      "reference": {
+        "questions": 6,
+        "samples": 24,
+        "passed": 23,
+        "accuracy_pct": 95.83,
+        "cluster_stderr_pct": 4.17,
+        "mean_tokens": 718.8,
+        "median_tokens": 424.0,
+        "pass_count_histogram_0_to_4": {
+          "0": 0,
+          "1": 0,
+          "2": 0,
+          "3": 1,
+          "4": 5
+        }
+      },
+      "candidate": {
+        "questions": 6,
+        "samples": 24,
+        "passed": 24,
+        "accuracy_pct": 100.0,
+        "cluster_stderr_pct": 0.0,
+        "mean_tokens": 694.2,
+        "median_tokens": 483.0,
+        "pass_count_histogram_0_to_4": {
+          "0": 0,
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 6
+        }
+      },
+      "delta_accuracy_pp": 4.17,
+      "net_sample_wins": 1,
+      "discordant_wins_losses": [
+        1,
+        0
+      ]
+    },
+    "Genetics": {
+      "questions": 4,
+      "samples": 16,
+      "reference": {
+        "questions": 4,
+        "samples": 16,
+        "passed": 12,
+        "accuracy_pct": 75.0,
+        "cluster_stderr_pct": 25.0,
+        "mean_tokens": 2205.2,
+        "median_tokens": 1949.0,
+        "pass_count_histogram_0_to_4": {
+          "0": 1,
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 3
+        }
+      },
+      "candidate": {
+        "questions": 4,
+        "samples": 16,
+        "passed": 12,
+        "accuracy_pct": 75.0,
+        "cluster_stderr_pct": 25.0,
+        "mean_tokens": 2620.6,
+        "median_tokens": 2179.5,
+        "pass_count_histogram_0_to_4": {
+          "0": 1,
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 3
+        }
+      },
+      "delta_accuracy_pp": 0.0,
+      "net_sample_wins": 0,
+      "discordant_wins_losses": [
+        0,
+        0
+      ]
+    },
+    "Condensed Matter Physics": {
+      "questions": 1,
+      "samples": 4,
+      "reference": {
+        "questions": 1,
+        "samples": 4,
+        "passed": 4,
+        "accuracy_pct": 100.0,
+        "cluster_stderr_pct": 0.0,
+        "mean_tokens": 185.5,
+        "median_tokens": 189.0,
+        "pass_count_histogram_0_to_4": {
+          "0": 0,
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 1
+        }
+      },
+      "candidate": {
+        "questions": 1,
+        "samples": 4,
+        "passed": 4,
+        "accuracy_pct": 100.0,
+        "cluster_stderr_pct": 0.0,
+        "mean_tokens": 151.8,
+        "median_tokens": 153.0,
+        "pass_count_histogram_0_to_4": {
+          "0": 0,
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 1
+        }
+      },
+      "delta_accuracy_pp": 0.0,
+      "net_sample_wins": 0,
+      "discordant_wins_losses": [
+        0,
+        0
+      ]
+    },
+    "Inorganic Chemistry": {
+      "questions": 1,
+      "samples": 4,
+      "reference": {
+        "questions": 1,
+        "samples": 4,
+        "passed": 4,
+        "accuracy_pct": 100.0,
+        "cluster_stderr_pct": 0.0,
+        "mean_tokens": 1980.5,
+        "median_tokens": 1861.0,
+        "pass_count_histogram_0_to_4": {
+          "0": 0,
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 1
+        }
+      },
+      "candidate": {
+        "questions": 1,
+        "samples": 4,
+        "passed": 4,
+        "accuracy_pct": 100.0,
+        "cluster_stderr_pct": 0.0,
+        "mean_tokens": 2043.8,
+        "median_tokens": 1874.0,
+        "pass_count_histogram_0_to_4": {
+          "0": 0,
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 1
+        }
+      },
+      "delta_accuracy_pp": 0.0,
+      "net_sample_wins": 0,
+      "discordant_wins_losses": [
+        0,
+        0
+      ]
+    },
+    "Optics and Acoustics": {
+      "questions": 1,
+      "samples": 4,
+      "reference": {
+        "questions": 1,
+        "samples": 4,
+        "passed": 4,
+        "accuracy_pct": 100.0,
+        "cluster_stderr_pct": 0.0,
+        "mean_tokens": 756.0,
+        "median_tokens": 514.0,
+        "pass_count_histogram_0_to_4": {
+          "0": 0,
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 1
+        }
+      },
+      "candidate": {
+        "questions": 1,
+        "samples": 4,
+        "passed": 4,
+        "accuracy_pct": 100.0,
+        "cluster_stderr_pct": 0.0,
+        "mean_tokens": 695.5,
+        "median_tokens": 556.5,
+        "pass_count_histogram_0_to_4": {
+          "0": 0,
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 1
+        }
+      },
+      "delta_accuracy_pp": 0.0,
+      "net_sample_wins": 0,
+      "discordant_wins_losses": [
+        0,
+        0
+      ]
+    }
+  }
+}

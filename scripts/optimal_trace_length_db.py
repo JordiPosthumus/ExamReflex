@@ -8,8 +8,8 @@ this module records `<think>` lengths for BOTH passing and failing attempts, com
 Safe Reasoning Floor `L_floor(Q)`, and classifies Q into one of three regimes:
 
   1. `mastered_pure_reflex` (`24/24` pass, `0` failures):
-     Accuracy is 100% even in `Q1_shortest`. The right tail is pure benchmaxed
-     exam-reflex second-guessing -> select `#1` shortest (`0th` percentile),
+     Accuracy is 100% even in `Q1_shortest`. The right tail is redundant
+     over-verification second-guessing -> select `#1` shortest (`0th` percentile),
      requiring `max/selected >= 1.75x` and `>= 150` tokens (or `>= 40%`) saved vs median.
 
   2. `overthinking_spiral` (`10..23/24` pass, `fail_median > pass_median`,

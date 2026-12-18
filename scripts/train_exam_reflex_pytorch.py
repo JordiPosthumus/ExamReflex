@@ -1,9 +1,18 @@
 #!/usr/bin/env python3
-"""Self-Contained PyTorch / CUDA (DGX Spark GB10 Linux) `Boundary-30` From-Scratch LoRA Trainer.
+"""Multi-GPU Linux CUDA (`device_map="auto"`) `Boundary-30` Reference LoRA Trainer for `TinyERC1`.
 
-Implements the exact `TinyERC1` (`17.39M` control-equivalent / `17.10M` active LoRA parameters)
-late-layer single-pass recipe in pure PyTorch for NVIDIA GB10 / CUDA Linux nodes:
-  - Freezes `L0-29` (`Boundary-30` disk/RAM prefix cache) and trailing `L38-39` + `norm` + `lm_head`.
+Implements the exact `TinyERC1` (`17,104,896` active LoRA parameters across `80` matrices)
+late-layer single-pass recipe in pure PyTorch for multi-GPU Linux CUDA nodes:
+  - Note on Hardware & Provenance: `DeepSeek-V4.1-Flash-1214` is a `552B`-parameter MoE (`~1.1 TB`
+    in BF16). The shipped `checkpoints/tiny-erc1` weights (`sha256: 799ae05d...`) were trained via
+    `jasontitus/mlx-stq-trainer` (`MXFP4` quantized weights + precomputed `Boundary-20` stems on
+    `512 GiB` unified memory) and exported via `scripts/export_spark_ds41f_lora.py`. Running this
+    full-precision PyTorch reference trainer end-to-end requires a multi-GPU CUDA node (e.g.,
+    `8×H100` / `8×B200` via `device_map="auto"`) with sufficient aggregate VRAM/RAM to run `L0-29`
+    prefix caching and hold the `L30-39` MoE suffix (`~276 GB` in BF16). Serving the resulting
+    `17.10M` LoRA adapter runs natively on a `3`-node `128 GiB` DGX Spark `tp3-triangle` cluster
+    via `christopherowen/spark-ds41f`.
+  - Freezes `L0-29` (`Boundary-30` disk prefix cache) and trailing `L38-39` + `norm` + `lm_head`.
   - Attaches rank-`32` (`lora_alpha = 64.0`, `scale = 2.0`, `B = 0` identity init) LoRA adapters strictly
     to the 8 late decision layers `L30-37` across the 5 projections:
       * `wq_a`     (`q_a_proj`,            `5120 -> 1280`)
@@ -12,19 +21,19 @@ late-layer single-pass recipe in pure PyTorch for NVIDIA GB10 / CUDA Linux nodes
       * `wo_b`     (`o_proj`,              `8192 -> 5120`)
       * `shexp_w2` (`shared_experts.w2`,   `2304 -> 5120`)
   - Replays the exact deterministic `3 SUP : 1 RET` tranche-permuted batch schedule (`--tranche-sup-size 180`),
-    cosine (`clean720-1214`, `240` steps, `lr = 7.5e-6`, `seed = 20261217`) or WSD (`t360-1214`, `132` steps,
-    `seed = 20261214`) schedule, multi-turn `stop_ce_mask_below = 1` CE renormalization, and sparse Top-128
-    Teacher-KL (`lam_kl = 0.25`, `K2` independently normalized `128`-tok tail `[1.0]` + `192`-tok evenly-strided
-    interior `<think>` `[0.50]` on retention rows).
+    `240`-step Cosine schedule (`lr = 7.5e-6 -> 0.75e-6`, `seed = 20261217`), multi-turn
+    `stop_ce_mask_below = 1` CE renormalization, and sparse Top-128 Teacher-KL (`lam_kl = 0.25`, `K2`
+    independently normalized `128`-tok tail `[1.0]` + `192`-tok evenly-strided interior `<think>`
+    `[0.50]` on retention rows).
   - Exports directly to Christopher Owen's `spark-ds41f` native `adapter_model.safetensors` + `adapter_config.json`.
 
 Usage:
   python3 scripts/train_exam_reflex_pytorch.py --self-test
-  python3 scripts/train_exam_reflex_pytorch.py --preset clean720-1214 --dry-run
-  python3 scripts/train_exam_reflex_pytorch.py --preset clean720-1214 \
+  python3 scripts/train_exam_reflex_pytorch.py --preset tiny-erc1 --dry-run
+  python3 scripts/train_exam_reflex_pytorch.py --preset tiny-erc1 \
     --model-dir /path/to/DeepSeek-V4.1-Flash-1214 \
     --b30-cache ./b30_cache \
-    --out-dir ./runs/tiny-erc1-clean720-pytorch
+    --out-dir ./runs/tiny-erc1-pytorch
 """
 from __future__ import annotations
 
@@ -92,53 +101,32 @@ class PyTorchB30Config:
     export_dtype: str = "F32"
 
 
+_CLEAN720_B30_SPEC: dict[str, Any] = {
+    "train_path": REPO_ROOT / "data" / "clean720_1214_train.jsonl.gz",
+    "val_path": REPO_ROOT / "data" / "val_ruler_45_1214.jsonl.gz",
+    "cfg": PyTorchB30Config(
+        preset="tiny-erc1",
+        lr_schedule="cosine",
+        warmup_frac=0.05,
+        min_lr_ratio=0.10,
+        steps=240,
+        tranche_sup_size=180,
+        lam_kl=0.25,
+        kl_window=128,
+        kl_topk=128,
+        ret_think_kl_window=192,
+        ret_think_kl_weight=0.50,
+        stop_ce_mask_below=1,
+        val_every=60,
+        min_cooled_step=180,
+        final_tie_tol=0.00035,
+        seed=20261217,
+    ),
+}
+
 PYTORCH_PRESETS: dict[str, dict[str, Any]] = {
-    "clean720-1214": {
-        "train_path": REPO_ROOT / "data" / "clean720_1214_train.jsonl.gz",
-        "val_path": REPO_ROOT / "data" / "val_ruler_45_1214.jsonl.gz",
-        "cfg": PyTorchB30Config(
-            preset="clean720-1214",
-            lr_schedule="cosine",
-            warmup_frac=0.05,
-            min_lr_ratio=0.10,
-            steps=240,
-            tranche_sup_size=180,
-            lam_kl=0.25,
-            kl_window=128,
-            kl_topk=128,
-            ret_think_kl_window=192,
-            ret_think_kl_weight=0.50,
-            stop_ce_mask_below=1,
-            val_every=60,
-            min_cooled_step=180,
-            final_tie_tol=0.00035,
-            seed=20261217,
-        ),
-    },
-    "t360-1214": {
-        "train_path": REPO_ROOT / "data" / "t360_1214_train.jsonl.gz",
-        "val_path": REPO_ROOT / "data" / "val_ruler_45_1214.jsonl.gz",
-        "cfg": PyTorchB30Config(
-            preset="t360-1214",
-            lr_schedule="wsd",
-            warmup_frac=0.04,
-            min_lr_ratio=0.10,
-            wsd_warmup_steps=12,
-            wsd_cooldown_steps=12,
-            steps=132,
-            tranche_sup_size=180,
-            lam_kl=0.25,
-            kl_window=128,
-            kl_topk=128,
-            ret_think_kl_window=192,
-            ret_think_kl_weight=0.50,
-            stop_ce_mask_below=1,
-            val_every=6,
-            min_cooled_step=120,
-            final_tie_tol=0.0,
-            seed=20261214,
-        ),
-    },
+    "tiny-erc1": _CLEAN720_B30_SPEC,
+    "clean720-1214": _CLEAN720_B30_SPEC,
 }
 
 
@@ -563,14 +551,16 @@ def train_boundary30_from_cache(
     planner = DeterministicBatchPlanner(sup_rows, ret_rows, cfg)
 
     print(f"[pytorch-b30] Loading suffix L{cfg.boundary_layer}..{cfg.total_layers - 1} + head from {model_dir}...")
+    use_auto_map = device == "auto" or device.startswith("cuda")
     full_model = AutoModelForCausalLM.from_pretrained(
         str(model_dir),
         torch_dtype=torch.bfloat16,
         trust_remote_code=True,
-        device_map="cpu",
+        low_cpu_mem_usage=True,
+        device_map="auto" if use_auto_map else device,
     )
     backbone = getattr(full_model, "model", full_model)
-    # Drop frozen stem L0..29 + embeddings so only Boundary-30 suffix (20% of layers) moves to GPU!
+    # Drop frozen stem L0..29 + embeddings so only Boundary-30 suffix remains resident across GPUs!
     for idx_drop in range(cfg.boundary_layer):
         backbone.layers[idx_drop] = nn.Identity()
     if hasattr(backbone, "embed_tokens"):
@@ -579,7 +569,8 @@ def train_boundary30_from_cache(
     if torch.cuda.is_available():
         torch.cuda.empty_cache()
 
-    full_model.to(device)
+    if not use_auto_map:
+        full_model.to(device)
     registry = attach_b30_lora_adapters(backbone.layers, cfg)
     lora_params = list(registry.values())
     n_trainable = sum(p.numel() for p in lora_params)
@@ -587,17 +578,28 @@ def train_boundary30_from_cache(
 
     opt = torch.optim.AdamW(lora_params, lr=cfg.lora_lr, weight_decay=cfg.wd, betas=(0.9, 0.999), eps=1e-8)
     rotary_emb = getattr(backbone, "rotary_emb", None)
+    head_device = next(full_model.lm_head.parameters()).device
 
     def forward_from_b30(h30: torch.Tensor) -> torch.Tensor:
-        h = h30.unsqueeze(0).to(device=device, dtype=torch.bfloat16)
-        pos_ids = torch.arange(h.shape[1], device=device).unsqueeze(0)
+        first_dev = next(backbone.layers[cfg.boundary_layer].parameters()).device
+        h = h30.unsqueeze(0).to(device=first_dev, dtype=torch.bfloat16)
+        pos_ids = torch.arange(h.shape[1], device=first_dev).unsqueeze(0)
         pos_emb = rotary_emb(h, pos_ids) if rotary_emb is not None else None
         for l_idx in range(cfg.boundary_layer, cfg.total_layers):
             blk = backbone.layers[l_idx]
+            blk_dev = next(blk.parameters()).device
+            if h.device != blk_dev:
+                h = h.to(blk_dev)
+                pos_ids = pos_ids.to(blk_dev)
+                if isinstance(pos_emb, tuple):
+                    pos_emb = tuple(t.to(blk_dev) for t in pos_emb)
+                elif pos_emb is not None:
+                    pos_emb = pos_emb.to(blk_dev)
             out_blk = blk(h, position_ids=pos_ids, position_embeddings=pos_emb) if pos_emb is not None else blk(h, position_ids=pos_ids)
             h = out_blk[0] if isinstance(out_blk, tuple) else out_blk
-        h = backbone.norm(h)
-        return full_model.lm_head(h)[0]
+        norm_dev = next(backbone.norm.parameters()).device
+        h = backbone.norm(h.to(norm_dev))
+        return full_model.lm_head(h.to(head_device))[0]
 
     def eval_val_nll() -> float:
         full_model.eval()
@@ -610,10 +612,10 @@ def train_boundary30_from_cache(
                 obj = compute_row_objective(vr, cfg)
                 ls, n = obj["ls"], obj["n"]
                 pred = logits[ls - 1 : ls - 1 + n].to(torch.float32)
-                tgt = torch.tensor(vr["input_ids"][ls : ls + n], dtype=torch.long, device=device)
+                tgt = torch.tensor(vr["input_ids"][ls : ls + n], dtype=torch.long, device=pred.device)
                 lp = F.log_softmax(pred, dim=-1)
                 tok_nll = -lp.gather(dim=-1, index=tgt.unsqueeze(-1)).squeeze(-1)
-                ce_w = torch.from_numpy(obj["ce_w"]).to(device)
+                ce_w = torch.from_numpy(obj["ce_w"]).to(pred.device)
                 nlls.append(float(torch.sum(tok_nll * ce_w).cpu().item()))
         return float(np.mean(nlls)) if nlls else 0.0
 
@@ -635,8 +637,8 @@ def train_boundary30_from_cache(
             hx = row_hex_key(row["input_ids"])
             entry = torch.load(str(cache_dir / f"{hx}.pt"), map_location="cpu", weights_only=True)
             logits = forward_from_b30(entry["h30"])
-            t_idx = entry["topk_idx"].to(device)
-            t_lp = entry["topk_logp"].to(device)
+            t_idx = entry["topk_idx"].to(logits.device)
+            t_lp = entry["topk_logp"].to(logits.device)
             loss, info = row_ce_and_kl_loss(logits, row, cfg, t_idx, t_lp)
             (loss / float(len(batch))).backward()
             step_ce += info["ce"] / len(batch)
@@ -678,13 +680,13 @@ def train_boundary30_from_cache(
 
 
 def run_self_test() -> None:
-    cfg = PYTORCH_PRESETS["clean720-1214"]["cfg"]
+    cfg = PYTORCH_PRESETS["tiny-erc1"]["cfg"]
     assert active_lora_param_count(cfg.lora_rank, cfg.adapted_layers) == 17_104_896
 
-    # Verify LR schedules
+    # Verify LR schedules (Cosine & WSD)
     assert abs(schedule_lr_mult(11, cfg) - 1.0) < 1e-6  # step 11 is end of 12-step (5% of 240) warmup
     assert abs(schedule_lr_mult(239, cfg) - cfg.min_lr_ratio) < 1e-3
-    wsd_cfg = PYTORCH_PRESETS["t360-1214"]["cfg"]
+    wsd_cfg = PyTorchB30Config(lr_schedule="wsd", wsd_warmup_steps=12, wsd_cooldown_steps=12, steps=132, min_lr_ratio=0.10)
     assert abs(schedule_lr_mult(11, wsd_cfg) - 1.0) < 1e-6
     assert abs(schedule_lr_mult(119, wsd_cfg) - 1.0) < 1e-6
     assert abs(schedule_lr_mult(131, wsd_cfg) - wsd_cfg.min_lr_ratio) < 1e-6
@@ -852,8 +854,8 @@ def run_self_test() -> None:
         )
         verify_spark_native_bundle(out_dir)
 
-        # Verify 100% key, shape, rank, alpha, scale & layer parity against `checkpoints/tiny-erc1-clean720`
-        ref_dir = REPO_ROOT / "checkpoints" / "tiny-erc1-clean720"
+        # Verify 100% key, shape, rank, alpha, scale & layer parity against `checkpoints/tiny-erc1`
+        ref_dir = REPO_ROOT / "checkpoints" / "tiny-erc1"
         if ref_dir.is_dir():
             ref_cfg = json.loads((ref_dir / "adapter_config.json").read_text(encoding="utf-8"))
             for field in ("r", "rank", "lora_alpha", "lora_scale", "fan_in_fan_out", "adapter_layers", "target_modules"):
@@ -867,15 +869,15 @@ def run_self_test() -> None:
     backend_lbl = "PyTorch autograd" if has_torch else "NumPy fallback"
     print(
         f"[train_exam_reflex_pytorch] self-test PASSED ({backend_lbl}: 2 Boundary-30 3SUP:1RET + K2-KL steps & "
-        "exact 80-tensor parity vs checkpoints/tiny-erc1-clean720 verified)."
+        "exact 80-tensor parity vs checkpoints/tiny-erc1 verified)."
     )
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description="PyTorch / CUDA (DGX Spark GB10) Boundary-30 From-Scratch LoRA Trainer.")
+    ap = argparse.ArgumentParser(description="Multi-GPU Linux CUDA Boundary-30 Reference LoRA Trainer for TinyERC1.")
     ap.add_argument("--self-test", action="store_true", help="Run 2-step synthetic Boundary-30 autograd + export parity test")
     ap.add_argument("--dry-run", action="store_true", help="Print resolved Boundary-30 training & export plan and exit")
-    ap.add_argument("--preset", choices=tuple(PYTORCH_PRESETS.keys()), default="clean720-1214")
+    ap.add_argument("--preset", choices=tuple(PYTORCH_PRESETS.keys()), default="tiny-erc1")
     ap.add_argument("--stage", choices=("all", "cache-b30", "train"), default="all")
     ap.add_argument("--model-dir", type=Path, default=Path("./DeepSeek-V4.1-Flash-1214"))
     ap.add_argument("--b30-cache", type=Path, default=REPO_ROOT / "b30_cache")

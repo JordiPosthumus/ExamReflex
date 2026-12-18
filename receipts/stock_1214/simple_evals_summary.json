@@ -1,8 +1,8 @@
 {
   "arm": "stock_1214",
   "model": "deepseek-v4.1-flash",
-  "concurrency": 10,
-  "started_at": "2026-12-15 09:58:58",
+  "base_model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+  "sampling_note": "dsh_hermes_16, agentic19_native, and grounded_faith_hard24 run at deterministic eval_temp=0.0 (effort=75 for thinking suites, enable_thinking=False for grounded_faith_hard24.direct); lcb_hard20 seed-42 slice runs at eval_temp=1.0, effort=75.",
   "grounded_faith_hard24": {
     "direct": {
       "label": "stock_1214",
@@ -13,6 +13,7 @@
       "hallucinated": 3,
       "hallucination_pct": 12.5,
       "mean_tokens": 48.1,
+      "wall_s": 8.16,
       "by_category": {
         "silent_table_omission": {
           "n": 6,
@@ -34,7 +35,9 @@
           "passed": 6,
           "hallucinated": 0
         }
-      }
+      },
+      "eval_temp": 0.0,
+      "effort": null
     },
     "think": {
       "label": "stock_1214",
@@ -45,6 +48,7 @@
       "hallucinated": 0,
       "hallucination_pct": 0.0,
       "mean_tokens": 301.9,
+      "wall_s": 37.59,
       "by_category": {
         "silent_table_omission": {
           "n": 6,
@@ -66,7 +70,9 @@
           "passed": 6,
           "hallucinated": 0
         }
-      }
+      },
+      "eval_temp": 0.0,
+      "effort": 75
     }
   },
   "dsh_hermes_16": {
@@ -101,9 +107,13 @@
     "calls_per_turn": 1.22,
     "total_tokens": 168104,
     "mean_tokens": 8847.6,
-    "median_tokens": 8165
+    "median_tokens": 8165,
+    "batch_wall_s": 712.9,
+    "effective_batch_tok_per_s": 235.8,
+    "single_turn_equiv_tok_per_s": 29.8,
+    "eval_temp": 0.0
   },
-  "lcb_hard20": {
+  "lcb_hard20_seed42": {
     "n": 20,
     "raw_pass": 18,
     "regraded_pass": 18,
@@ -144,7 +154,9 @@
         "toks": 17366,
         "cap_hit": false
       }
-    ]
-  },
-  "completed_at": "2026-12-15 10:47:41"
+    ],
+    "eval_temp": 1.0,
+    "effort": 75,
+    "seed": 42
+  }
 }

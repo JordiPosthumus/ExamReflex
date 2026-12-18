@@ -8,12 +8,12 @@ Verifies:
      the exact SHA-256 digests recorded in `loop.json` or `adapter_config.json`.
   3. All standalone scripts pass `--self-test` (`filter_goldilocks.py`, `decontam_13gram.py`,
      `train_exam_reflex_lora.py`, `export_spark_ds41f_lora.py`, `train_exam_reflex_pytorch.py`,
-     `reproduce_from_scratch.py`, `score_gpqa_transferable_vs_arcane.py`, `eval_gpqa_diamond.py`,
+     `reproduce_from_scratch.py`, `score_gpqa_domains.py`, `eval_gpqa_diamond.py`,
      `optimal_trace_length_db.py`, `exam_reflex_generator.py`).
-  4. Shipped `1017` Goldilocks datasets pass `filter_goldilocks.py --audit` with 0 rejections,
-     and shipped `1214` datasets (`clean720_1214_train.jsonl.gz`, `t360_1214_train.jsonl.gz`,
-     `val_ruler_45_1214.jsonl.gz`, `erc1_1214_optimal_trace_length_db.jsonl`) match their
-     manifest SHA-256 digests and 6-suite 13-gram decontamination seals.
+  4. Shipped `1214` datasets (`clean720_1214_train.jsonl.gz`, `val_ruler_45_1214.jsonl.gz`,
+     `erc1_1214_optimal_trace_length_db.jsonl`) match their manifest SHA-256 digests and 6-suite
+     13-gram decontamination seals, and shipped `1017` appendix datasets pass
+     `filter_goldilocks.py --audit` with 0 rejections.
 """
 from __future__ import annotations
 
@@ -97,15 +97,11 @@ def main() -> None:
     n_files = scan_all_files()
     print(f"[hygiene] Scanned {n_files} text/JSON/gzip files: 0 forbidden PII, path, LAN, or timing leaks.")
 
-    for ckpt_name in ("simple-candidate-1", "tiny-erc1"):
-        ckpt_dir = REPO_ROOT / "checkpoints" / ckpt_name
-        verify_checkpoint_bundle(ckpt_dir)
-        print(f"[hygiene] Verified checkpoints/{ckpt_name} SHA-256 digests & clean safetensors headers.")
+    verify_spark_native_checkpoint(REPO_ROOT / "checkpoints" / "tiny-erc1")
+    print("[hygiene] Verified checkpoints/tiny-erc1 spark-ds41f native SHA-256 & 80-tensor header.")
 
-    for native_name in ("tiny-erc1-clean720", "tiny-erc1-t360"):
-        ckpt_dir = REPO_ROOT / "checkpoints" / native_name
-        verify_spark_native_checkpoint(ckpt_dir)
-        print(f"[hygiene] Verified checkpoints/{native_name} spark-ds41f native SHA-256 & 80-tensor header.")
+    verify_checkpoint_bundle(REPO_ROOT / "checkpoints" / "simple-candidate-1")
+    print("[hygiene] Verified checkpoints/simple-candidate-1 (1017 appendix) SHA-256 digests & clean safetensors headers.")
 
     for script in (
         "filter_goldilocks.py",
@@ -114,7 +110,7 @@ def main() -> None:
         "train_exam_reflex_lora.py",
         "train_exam_reflex_pytorch.py",
         "reproduce_from_scratch.py",
-        "score_gpqa_transferable_vs_arcane.py",
+        "score_gpqa_domains.py",
         "eval_gpqa_diamond.py",
         "optimal_trace_length_db.py",
         "exam_reflex_generator.py",

@@ -1,0 +1,792 @@
+{"epoch": 0, "q_idx": 0, "record_id": "rec06pnAkLOr2t2mp", "high_level_domain": "Physics", "subdomain": "Physics (general)", "correct": true, "completion_tokens": 284, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 1, "record_id": "rec0Arme2jcXQZnAW", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 1789, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 2, "record_id": "rec0wZvZgiz320KRs", "high_level_domain": "Physics", "subdomain": "Quantum Mechanics", "correct": true, "completion_tokens": 338, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 3, "record_id": "rec0yTRmO1o1xCA6H", "high_level_domain": "Physics", "subdomain": "Electromagnetism and Photonics", "correct": true, "completion_tokens": 793, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 4, "record_id": "rec1zl5LvaatzGhFt", "high_level_domain": "Physics", "subdomain": "Quantum Mechanics", "correct": true, "completion_tokens": 300, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 5, "record_id": "rec260hNUCEj109Dj", "high_level_domain": "Physics", "subdomain": "Quantum Mechanics", "correct": true, "completion_tokens": 455, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 6, "record_id": "rec2UlKqC6RFHdcro", "high_level_domain": "Physics", "subdomain": "High-energy particle physics", "correct": true, "completion_tokens": 452, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 7, "record_id": "rec2ZTsqazBZ3LTWZ", "high_level_domain": "Biology", "subdomain": "Genetics", "correct": true, "completion_tokens": 1702, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 8, "record_id": "rec2fsnzUuvNtUYK8", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 10274, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 9, "record_id": "rec4JrWy7Il8ho5vk", "high_level_domain": "Physics", "subdomain": "Astrophysics", "correct": true, "completion_tokens": 221, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 10, "record_id": "rec4L69T0Y1AS4AFS", "high_level_domain": "Biology", "subdomain": "Molecular Biology", "correct": true, "completion_tokens": 4278, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 11, "record_id": "rec4UqStf9WUVif1f", "high_level_domain": "Physics", "subdomain": "High-energy particle physics", "correct": true, "completion_tokens": 535, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 12, "record_id": "rec4r4KWNLrT7g2kR", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 8703, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 13, "record_id": "rec527dNeEtWJrYNl", "high_level_domain": "Biology", "subdomain": "Molecular Biology", "correct": true, "completion_tokens": 3922, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 14, "record_id": "rec5eA17Qr1ucNLUf", "high_level_domain": "Physics", "subdomain": "Physics (general)", "correct": true, "completion_tokens": 503, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 15, "record_id": "rec5rjeLsEq5Fg7Oj", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 10988, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 16, "record_id": "rec7C06XOB2h298ue", "high_level_domain": "Chemistry", "subdomain": "Chemistry (general)", "correct": true, "completion_tokens": 414, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 17, "record_id": "rec7qmSnbud4FHSqL", "high_level_domain": "Physics", "subdomain": "Physics (general)", "correct": false, "completion_tokens": 3177, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 18, "record_id": "rec8nshandHARTkrg", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 3853, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 19, "record_id": "rec8y3ZrBOcLgNEkE", "high_level_domain": "Physics", "subdomain": "Quantum Mechanics", "correct": true, "completion_tokens": 149, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 20, "record_id": "rec9GugrngvsQR99A", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 1255, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 21, "record_id": "rec9ubQihAh6g9bft", "high_level_domain": "Chemistry", "subdomain": "Chemistry (general)", "correct": true, "completion_tokens": 2738, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 22, "record_id": "recA1i5ZAh0Uzclxp", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 4754, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 23, "record_id": "recAAJoHMW45Lv5je", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 1572, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 24, "record_id": "recBGxVySx1pkrO1i", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 1241, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 25, "record_id": "recBXlqrZUCR897It", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 3030, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 26, "record_id": "recBtVK8rBVtIlXDq", "high_level_domain": "Biology", "subdomain": "Molecular Biology", "correct": true, "completion_tokens": 864, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 27, "record_id": "recCJJOeBGERaHYax", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 3285, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 28, "record_id": "recD8oX1KevFbl7bL", "high_level_domain": "Biology", "subdomain": "Genetics", "correct": true, "completion_tokens": 3080, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 29, "record_id": "recDDxpS9s8cwkqfq", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": false, "completion_tokens": 3700, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 30, "record_id": "recDj2Y2BbtV02Wv5", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": false, "completion_tokens": 8139, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 31, "record_id": "recDytVnNYZe2HuUU", "high_level_domain": "Physics", "subdomain": "High-energy particle physics", "correct": true, "completion_tokens": 13321, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 32, "record_id": "recEmTBhx2hgw6tPQ", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 18263, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 33, "record_id": "recFaL6j8UMhutXrc", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 4900, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 34, "record_id": "recG1ljJQcVy6CbSl", "high_level_domain": "Physics", "subdomain": "Physics (general)", "correct": true, "completion_tokens": 578, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 35, "record_id": "recGFKDUd8qgz81Zl", "high_level_domain": "Physics", "subdomain": "Astrophysics", "correct": true, "completion_tokens": 986, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 36, "record_id": "recGFNRVl1qBZGwyU", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 4003, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 37, "record_id": "recHVUd2DkoKfedJZ", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 1334, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 38, "record_id": "recI1ls9OXdxatHQn", "high_level_domain": "Physics", "subdomain": "Quantum Mechanics", "correct": true, "completion_tokens": 426, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 39, "record_id": "recIDiDKKrN61Auyr", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 161, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 40, "record_id": "recIIUynGGpsGEYuo", "high_level_domain": "Physics", "subdomain": "Relativistic Mechanics", "correct": true, "completion_tokens": 371, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 41, "record_id": "recIMcQfaQNa6vzsT", "high_level_domain": "Physics", "subdomain": "Astrophysics", "correct": true, "completion_tokens": 709, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 42, "record_id": "recINSFEYLCyyd08m", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 1817, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 43, "record_id": "recIOlKBsOeEcgkA1", "high_level_domain": "Biology", "subdomain": "Molecular Biology", "correct": true, "completion_tokens": 553, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 44, "record_id": "recIj8lR4tuDgrHou", "high_level_domain": "Physics", "subdomain": "Quantum Mechanics", "correct": true, "completion_tokens": 1106, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 45, "record_id": "recIlghoOw5VbY4Zh", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 2434, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 46, "record_id": "recJJcOHhFeSaRpl4", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 549, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 47, "record_id": "recJZ3QEfRKjYw9a7", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 4599, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 48, "record_id": "recK9F5aqdaybl8bb", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 14129, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 49, "record_id": "recKcjTwONILZqHAX", "high_level_domain": "Physics", "subdomain": "High-energy particle physics", "correct": true, "completion_tokens": 1173, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 50, "record_id": "recKm6LNWykGapmCr", "high_level_domain": "Physics", "subdomain": "Electromagnetism and Photonics", "correct": true, "completion_tokens": 982, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 51, "record_id": "recKv4hFyNpViUXnL", "high_level_domain": "Physics", "subdomain": "Astrophysics", "correct": true, "completion_tokens": 6673, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 52, "record_id": "recL9MFV5zmdlle5T", "high_level_domain": "Chemistry", "subdomain": "Chemistry (general)", "correct": true, "completion_tokens": 1822, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 53, "record_id": "recLAgwx9vbgB5EHk", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 2479, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 54, "record_id": "recLSzwBUS3olCjhl", "high_level_domain": "Chemistry", "subdomain": "Chemistry (general)", "correct": true, "completion_tokens": 953, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 55, "record_id": "recLrRirj7iXoB0rU", "high_level_domain": "Physics", "subdomain": "Quantum Mechanics", "correct": true, "completion_tokens": 3851, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 56, "record_id": "recN4DY9Q5V03glmQ", "high_level_domain": "Physics", "subdomain": "Quantum Mechanics", "correct": true, "completion_tokens": 7110, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 57, "record_id": "recNAiPUKOulQbKVP", "high_level_domain": "Physics", "subdomain": "High-energy particle physics", "correct": true, "completion_tokens": 216, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 58, "record_id": "recNFJjE5PPTqVJGv", "high_level_domain": "Chemistry", "subdomain": "Chemistry (general)", "correct": true, "completion_tokens": 504, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 59, "record_id": "recNu3MXkvWUzHZr9", "high_level_domain": "Physics", "subdomain": "Relativistic Mechanics", "correct": true, "completion_tokens": 999, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 60, "record_id": "recNuT2oSnO86bxOx", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 1704, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 61, "record_id": "recO3hvCWRGiG0odN", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 1262, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 62, "record_id": "recOYsaYs6RmtlTDy", "high_level_domain": "Physics", "subdomain": "Quantum Mechanics", "correct": true, "completion_tokens": 4542, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 63, "record_id": "recOkA2zsy4GSMD9R", "high_level_domain": "Chemistry", "subdomain": "Inorganic Chemistry", "correct": true, "completion_tokens": 2260, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 64, "record_id": "recOvqPKUtyy9ISA1", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 11896, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 65, "record_id": "recPL4ZPpVYxgMu57", "high_level_domain": "Physics", "subdomain": "High-energy particle physics", "correct": true, "completion_tokens": 215, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 66, "record_id": "recPSTGXK3P39yNYT", "high_level_domain": "Physics", "subdomain": "Quantum Mechanics", "correct": true, "completion_tokens": 211, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 67, "record_id": "recPzW1WqRnPs57D6", "high_level_domain": "Physics", "subdomain": "Quantum Mechanics", "correct": true, "completion_tokens": 1071, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 68, "record_id": "recQ8oxSY2aCwFRS8", "high_level_domain": "Physics", "subdomain": "High-energy particle physics", "correct": true, "completion_tokens": 2432, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 69, "record_id": "recQiWOxhkXRz9NVE", "high_level_domain": "Chemistry", "subdomain": "Chemistry (general)", "correct": false, "completion_tokens": 6313, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 70, "record_id": "recRTiyaRymerDJ4y", "high_level_domain": "Physics", "subdomain": "Physics (general)", "correct": true, "completion_tokens": 313, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 71, "record_id": "recRgabRzMaEoBRcM", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": false, "completion_tokens": 54148, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 72, "record_id": "recS48OsU6kVadBPW", "high_level_domain": "Physics", "subdomain": "Relativistic Mechanics", "correct": true, "completion_tokens": 362, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 73, "record_id": "recSBcGLPatKb3Ygu", "high_level_domain": "Physics", "subdomain": "Physics (general)", "correct": true, "completion_tokens": 382, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 74, "record_id": "recTs7qzfJs6kfLUK", "high_level_domain": "Biology", "subdomain": "Molecular Biology", "correct": true, "completion_tokens": 1456, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 75, "record_id": "recUBgVlkKzcRPDdK", "high_level_domain": "Biology", "subdomain": "Molecular Biology", "correct": true, "completion_tokens": 8459, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 76, "record_id": "recUOePh79cp4T2Bg", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": false, "completion_tokens": 14862, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 77, "record_id": "recV1nqYQvpII94oC", "high_level_domain": "Physics", "subdomain": "Electromagnetism and Photonics", "correct": true, "completion_tokens": 462, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 78, "record_id": "recVEXvhYxAhELVqB", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 2295, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 79, "record_id": "recVvpD8miVjmmyfe", "high_level_domain": "Biology", "subdomain": "Molecular Biology", "correct": true, "completion_tokens": 6453, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 80, "record_id": "recWPMm91mGDLXONm", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 719, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 81, "record_id": "recWxGU8Q4YReJ1tb", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 20066, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 82, "record_id": "recWzUUYBN0NuXO2k", "high_level_domain": "Chemistry", "subdomain": "Chemistry (general)", "correct": true, "completion_tokens": 571, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 83, "record_id": "recXsuOHRBLcyenF2", "high_level_domain": "Physics", "subdomain": "Physics (general)", "correct": true, "completion_tokens": 211, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 84, "record_id": "recXvQ6gWAmyakrpD", "high_level_domain": "Physics", "subdomain": "Astrophysics", "correct": true, "completion_tokens": 2804, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 85, "record_id": "recYA3LPsCvF1fTMI", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 4318, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 86, "record_id": "recYOzCsevNz61Lyn", "high_level_domain": "Chemistry", "subdomain": "Chemistry (general)", "correct": true, "completion_tokens": 645, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 87, "record_id": "recYt8xx80OTyDsL0", "high_level_domain": "Biology", "subdomain": "Molecular Biology", "correct": true, "completion_tokens": 416, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 88, "record_id": "recZ13cwgDQf9jRd9", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 18319, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 89, "record_id": "recZSGUkn56v9kEp1", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 8217, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 90, "record_id": "recZWeueB7lSPR6wN", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 15981, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 91, "record_id": "recZbxrocrxh9YENH", "high_level_domain": "Chemistry", "subdomain": "Chemistry (general)", "correct": true, "completion_tokens": 1165, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 92, "record_id": "recZdZxsN0AxDx0pB", "high_level_domain": "Biology", "subdomain": "Molecular Biology", "correct": true, "completion_tokens": 543, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 93, "record_id": "recZt4x514UQNnsgy", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 8550, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 94, "record_id": "reca44yABeO2fx7UB", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 15311, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 95, "record_id": "recaXdGn3FAIkxLGM", "high_level_domain": "Physics", "subdomain": "Physics (general)", "correct": true, "completion_tokens": 1210, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 96, "record_id": "recafnH3RRnMBXEb1", "high_level_domain": "Biology", "subdomain": "Molecular Biology", "correct": true, "completion_tokens": 275, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 97, "record_id": "recakFKZioXUuldcd", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 4096, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 98, "record_id": "recb2M22zaD3tL6Qc", "high_level_domain": "Chemistry", "subdomain": "Chemistry (general)", "correct": true, "completion_tokens": 2362, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 99, "record_id": "recb4cGsC6BJUCU3V", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 6013, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 100, "record_id": "reccOKzFNmyqeJ6ry", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 3172, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 101, "record_id": "reccVFW11Elovnf8T", "high_level_domain": "Biology", "subdomain": "Molecular Biology", "correct": true, "completion_tokens": 5388, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 102, "record_id": "recclFbsjbaiVVnnV", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": false, "completion_tokens": 9845, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 103, "record_id": "recdya6FuYraBU5Rh", "high_level_domain": "Physics", "subdomain": "Physics (general)", "correct": true, "completion_tokens": 1360, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 104, "record_id": "receYQxnUBvxPcvbQ", "high_level_domain": "Physics", "subdomain": "Astrophysics", "correct": true, "completion_tokens": 4080, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 105, "record_id": "receo3UUzRvWCqyfA", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 399, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 106, "record_id": "recf6ayQmL1SxKbvW", "high_level_domain": "Biology", "subdomain": "Molecular Biology", "correct": false, "completion_tokens": 255, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 107, "record_id": "recgI6tUQ7RLJRWGx", "high_level_domain": "Physics", "subdomain": "Quantum Mechanics", "correct": true, "completion_tokens": 296, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 108, "record_id": "recgM7o1tcc7tP778", "high_level_domain": "Physics", "subdomain": "Quantum Mechanics", "correct": true, "completion_tokens": 5560, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 109, "record_id": "recgXxEgllSGEpELP", "high_level_domain": "Physics", "subdomain": "Astrophysics", "correct": true, "completion_tokens": 2747, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 110, "record_id": "rechKl68Uc6H7vU0N", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 16124, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 111, "record_id": "rechgQucGlrnt8KRV", "high_level_domain": "Physics", "subdomain": "Quantum Mechanics", "correct": true, "completion_tokens": 652, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 112, "record_id": "rechtUKxC6G67H7Pr", "high_level_domain": "Chemistry", "subdomain": "Chemistry (general)", "correct": true, "completion_tokens": 353, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 113, "record_id": "recihePFulRgNKsIn", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 1750, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 114, "record_id": "reciuppdQde4FGX1z", "high_level_domain": "Physics", "subdomain": "Physics (general)", "correct": true, "completion_tokens": 728, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 115, "record_id": "recjJ54TXc04enRkZ", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 10377, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 116, "record_id": "recjgMJaMxz4ESDF2", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 506, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 117, "record_id": "reck1zKeCssmN82Ga", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 493, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 118, "record_id": "reck4G4xxv3YnpbtQ", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 10177, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 119, "record_id": "reckYqR92oJkqJXkE", "high_level_domain": "Physics", "subdomain": "Physics (general)", "correct": true, "completion_tokens": 252, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 120, "record_id": "reckl6PkaEMWM50yZ", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 4334, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 121, "record_id": "recl1UtgTVKishAq4", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 8834, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 122, "record_id": "recmI7EiLv72PxmYK", "high_level_domain": "Physics", "subdomain": "Relativistic Mechanics", "correct": true, "completion_tokens": 793, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 123, "record_id": "recmkvk6EFAmqyMxR", "high_level_domain": "Physics", "subdomain": "Relativistic Mechanics", "correct": true, "completion_tokens": 391, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 124, "record_id": "recmwwQJnx7ll7bqL", "high_level_domain": "Physics", "subdomain": "Quantum Mechanics", "correct": true, "completion_tokens": 279, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 125, "record_id": "recn3NhOhqAPLda16", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 2372, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 126, "record_id": "recnGEpF1srQpaqWq", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 3075, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 127, "record_id": "recnTTKdBzfuoZ7w7", "high_level_domain": "Biology", "subdomain": "Molecular Biology", "correct": true, "completion_tokens": 7683, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 128, "record_id": "recnawZPumSCLMVgp", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 3035, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 129, "record_id": "recnjViFrqlZNL3fY", "high_level_domain": "Physics", "subdomain": "Physics (general)", "correct": true, "completion_tokens": 1368, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 130, "record_id": "reco8WSc71p8zAv4q", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 12646, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 131, "record_id": "recooG6bivTUJpDBz", "high_level_domain": "Chemistry", "subdomain": "Chemistry (general)", "correct": true, "completion_tokens": 3464, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 132, "record_id": "recoy9ZLBsc7HIRBy", "high_level_domain": "Chemistry", "subdomain": "Chemistry (general)", "correct": true, "completion_tokens": 1728, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 133, "record_id": "recpJmTOXx6T48nDJ", "high_level_domain": "Chemistry", "subdomain": "Chemistry (general)", "correct": true, "completion_tokens": 4683, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 134, "record_id": "recpki12iG9RUGrz9", "high_level_domain": "Physics", "subdomain": "High-energy particle physics", "correct": true, "completion_tokens": 401, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 135, "record_id": "recqFDvYKKRmbnoUb", "high_level_domain": "Physics", "subdomain": "Electromagnetism and Photonics", "correct": true, "completion_tokens": 280, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 136, "record_id": "recqGD3fxPCI59vPQ", "high_level_domain": "Physics", "subdomain": "High-energy particle physics", "correct": true, "completion_tokens": 4409, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 137, "record_id": "recqLRu4BcJvlSANc", "high_level_domain": "Chemistry", "subdomain": "Chemistry (general)", "correct": true, "completion_tokens": 1771, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 138, "record_id": "recr3VHM4zYf6dMFY", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 2043, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 139, "record_id": "recrHBEJJoDTV05JR", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 4179, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 140, "record_id": "recrNbtgTNoabJJi6", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 3497, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 141, "record_id": "recrs0kUo7Ua1xhKO", "high_level_domain": "Physics", "subdomain": "Quantum Mechanics", "correct": true, "completion_tokens": 108, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 142, "record_id": "recs3PLPUEMiqg4P8", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 3158, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 143, "record_id": "rect4iLrSfUwkNTno", "high_level_domain": "Physics", "subdomain": "High-energy particle physics", "correct": true, "completion_tokens": 413, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 144, "record_id": "rectXfsCM1dj4Kv2c", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 1327, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 145, "record_id": "rectlyG9pCAAuWhoB", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": false, "completion_tokens": 25801, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 146, "record_id": "recuYEkVjdVUwA3c0", "high_level_domain": "Physics", "subdomain": "High-energy particle physics", "correct": true, "completion_tokens": 455, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 147, "record_id": "recuyeuT5rQ6qDt8F", "high_level_domain": "Chemistry", "subdomain": "Chemistry (general)", "correct": false, "completion_tokens": 15071, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 148, "record_id": "recv7GsQg3f0fvB1f", "high_level_domain": "Chemistry", "subdomain": "Chemistry (general)", "correct": true, "completion_tokens": 255, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 149, "record_id": "recvZlMbpPz0yLDle", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 2508, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 150, "record_id": "recvlnu8BuLmXZhSX", "high_level_domain": "Physics", "subdomain": "Quantum Mechanics", "correct": true, "completion_tokens": 421, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 151, "record_id": "recw4rROcnHKNZhtK", "high_level_domain": "Biology", "subdomain": "Molecular Biology", "correct": true, "completion_tokens": 3281, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 152, "record_id": "recxTy0x7M6T9ikc0", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 2187, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 153, "record_id": "recxsX66ktJ1Lwt4f", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 384, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 154, "record_id": "recyPffUDqC2k7ZZO", "high_level_domain": "Physics", "subdomain": "Quantum Mechanics", "correct": true, "completion_tokens": 332, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 155, "record_id": "recyl3usDqb7ruXJx", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 2057, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 156, "record_id": "recypVp2NmPlBKVTp", "high_level_domain": "Biology", "subdomain": "Molecular Biology", "correct": true, "completion_tokens": 134, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 157, "record_id": "reczQ4I0VpENdMtIj", "high_level_domain": "Biology", "subdomain": "Genetics", "correct": true, "completion_tokens": 2244, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 158, "record_id": "reczUoM8JsxU6pYxr", "high_level_domain": "Physics", "subdomain": "Astrophysics", "correct": true, "completion_tokens": 3038, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 159, "record_id": "reczjcMtrB1YGS2fO", "high_level_domain": "Physics", "subdomain": "Optics and Acoustics", "correct": true, "completion_tokens": 1182, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 160, "record_id": "reczzzihL7btBH7RO", "high_level_domain": "Physics", "subdomain": "Relativistic Mechanics", "correct": false, "completion_tokens": 2687, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 161, "record_id": "rec0VuKUjt1SZ7NYv", "high_level_domain": "Physics", "subdomain": "Relativistic Mechanics", "correct": true, "completion_tokens": 7057, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 162, "record_id": "rec1oj2DveQWl9Rpw", "high_level_domain": "Chemistry", "subdomain": "Chemistry (general)", "correct": false, "completion_tokens": 12590, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 163, "record_id": "rec32C1ZEapBnCC0E", "high_level_domain": "Physics", "subdomain": "Astrophysics", "correct": true, "completion_tokens": 904, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 164, "record_id": "rec47oNPXudlTIk4y", "high_level_domain": "Chemistry", "subdomain": "Chemistry (general)", "correct": true, "completion_tokens": 1475, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 165, "record_id": "rec6sE2CRtD4drtHg", "high_level_domain": "Physics", "subdomain": "High-energy particle physics", "correct": true, "completion_tokens": 5810, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 166, "record_id": "rec9W28HgpEUeUN8k", "high_level_domain": "Physics", "subdomain": "Quantum Mechanics", "correct": true, "completion_tokens": 6956, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 167, "record_id": "recAYkd96NNuNl1Ei", "high_level_domain": "Biology", "subdomain": "Genetics", "correct": false, "completion_tokens": 218, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 168, "record_id": "recBhnXrUyTJ6WHIR", "high_level_domain": "Physics", "subdomain": "Quantum Mechanics", "correct": true, "completion_tokens": 1886, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 169, "record_id": "recE2ihVfqEK4R9d0", "high_level_domain": "Physics", "subdomain": "Quantum Mechanics", "correct": true, "completion_tokens": 377, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 170, "record_id": "recGee5m84dg5FZkc", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 3760, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 171, "record_id": "recINGR1z01Fh1Z3A", "high_level_domain": "Physics", "subdomain": "Physics (general)", "correct": true, "completion_tokens": 426, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 172, "record_id": "recJpyGtGIsxulevT", "high_level_domain": "Physics", "subdomain": "Quantum Mechanics", "correct": true, "completion_tokens": 550, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 173, "record_id": "recLB0EkQ54bYVhnd", "high_level_domain": "Physics", "subdomain": "Physics (general)", "correct": true, "completion_tokens": 773, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 174, "record_id": "recMicVBcqy1xM1jq", "high_level_domain": "Physics", "subdomain": "Electromagnetism and Photonics", "correct": true, "completion_tokens": 1117, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 175, "record_id": "recPIzpnuYpB4yvmp", "high_level_domain": "Physics", "subdomain": "Quantum Mechanics", "correct": true, "completion_tokens": 1031, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 176, "record_id": "recRZjaElf8ft7xTq", "high_level_domain": "Physics", "subdomain": "Physics (general)", "correct": true, "completion_tokens": 1647, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 177, "record_id": "recReg13iV2HwJTaA", "high_level_domain": "Physics", "subdomain": "High-energy particle physics", "correct": true, "completion_tokens": 201, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 178, "record_id": "recRhwQwHijW0gCLo", "high_level_domain": "Physics", "subdomain": "Quantum Mechanics", "correct": true, "completion_tokens": 1344, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 179, "record_id": "recUc29lMDBEvurYo", "high_level_domain": "Physics", "subdomain": "Physics (general)", "correct": true, "completion_tokens": 3181, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 180, "record_id": "recVE8cUNHpHZIAvL", "high_level_domain": "Physics", "subdomain": "Astrophysics", "correct": true, "completion_tokens": 8300, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 181, "record_id": "recWXwn9v4IG9ZrM6", "high_level_domain": "Physics", "subdomain": "Condensed Matter Physics", "correct": true, "completion_tokens": 146, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 182, "record_id": "recXsYa3i2UhGF5fe", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 5019, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 183, "record_id": "recYCMJWH7IpcdqwE", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 9679, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 184, "record_id": "recatj4YXzbOaq3Ar", "high_level_domain": "Physics", "subdomain": "Quantum Mechanics", "correct": true, "completion_tokens": 110, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 185, "record_id": "recb80OwMgNnceA9t", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 11808, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 186, "record_id": "reccVBrYdwsB84fGy", "high_level_domain": "Physics", "subdomain": "Astrophysics", "correct": false, "completion_tokens": 16179, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 187, "record_id": "recfTlTMjZBuOducT", "high_level_domain": "Physics", "subdomain": "Physics (general)", "correct": true, "completion_tokens": 915, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 188, "record_id": "recgC4GJ8wUemlUQD", "high_level_domain": "Physics", "subdomain": "High-energy particle physics", "correct": true, "completion_tokens": 237, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 189, "record_id": "recixxJmdux0d8LZQ", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 2837, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 190, "record_id": "reckEnrOPFT9Ru7tW", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 705, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 191, "record_id": "recoiTJPGUmzAkief", "high_level_domain": "Physics", "subdomain": "Electromagnetism and Photonics", "correct": true, "completion_tokens": 323, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 192, "record_id": "recwW1A85nfyQpReG", "high_level_domain": "Physics", "subdomain": "Astrophysics", "correct": true, "completion_tokens": 396, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 193, "record_id": "recwlwlcPvXVNPmvl", "high_level_domain": "Physics", "subdomain": "Physics (general)", "correct": true, "completion_tokens": 225, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 194, "record_id": "recyrk6XBVwugG5u8", "high_level_domain": "Physics", "subdomain": "Astrophysics", "correct": true, "completion_tokens": 3144, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 195, "record_id": "recywRj5a8EEjj2Ib", "high_level_domain": "Physics", "subdomain": "Physics (general)", "correct": true, "completion_tokens": 351, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 196, "record_id": "recz3MfYHPRhsEQkW", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 2598, "finish_reason": "stop"}
+{"epoch": 0, "q_idx": 197, "record_id": "reczkBiPPNrNN49Hp", "high_level_domain": "Chemistry", "subdomain": "Chemistry (general)", "correct": true, "completion_tokens": 680, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 0, "record_id": "rec06pnAkLOr2t2mp", "high_level_domain": "Physics", "subdomain": "Physics (general)", "correct": true, "completion_tokens": 311, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 1, "record_id": "rec0Arme2jcXQZnAW", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 1326, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 2, "record_id": "rec0wZvZgiz320KRs", "high_level_domain": "Physics", "subdomain": "Quantum Mechanics", "correct": true, "completion_tokens": 315, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 3, "record_id": "rec0yTRmO1o1xCA6H", "high_level_domain": "Physics", "subdomain": "Electromagnetism and Photonics", "correct": true, "completion_tokens": 1625, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 4, "record_id": "rec1zl5LvaatzGhFt", "high_level_domain": "Physics", "subdomain": "Quantum Mechanics", "correct": true, "completion_tokens": 221, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 5, "record_id": "rec260hNUCEj109Dj", "high_level_domain": "Physics", "subdomain": "Quantum Mechanics", "correct": true, "completion_tokens": 460, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 6, "record_id": "rec2UlKqC6RFHdcro", "high_level_domain": "Physics", "subdomain": "High-energy particle physics", "correct": true, "completion_tokens": 5041, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 7, "record_id": "rec2ZTsqazBZ3LTWZ", "high_level_domain": "Biology", "subdomain": "Genetics", "correct": true, "completion_tokens": 9205, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 8, "record_id": "rec2fsnzUuvNtUYK8", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 8011, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 9, "record_id": "rec4JrWy7Il8ho5vk", "high_level_domain": "Physics", "subdomain": "Astrophysics", "correct": true, "completion_tokens": 247, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 10, "record_id": "rec4L69T0Y1AS4AFS", "high_level_domain": "Biology", "subdomain": "Molecular Biology", "correct": true, "completion_tokens": 4959, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 11, "record_id": "rec4UqStf9WUVif1f", "high_level_domain": "Physics", "subdomain": "High-energy particle physics", "correct": true, "completion_tokens": 609, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 12, "record_id": "rec4r4KWNLrT7g2kR", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 9993, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 13, "record_id": "rec527dNeEtWJrYNl", "high_level_domain": "Biology", "subdomain": "Molecular Biology", "correct": true, "completion_tokens": 3467, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 14, "record_id": "rec5eA17Qr1ucNLUf", "high_level_domain": "Physics", "subdomain": "Physics (general)", "correct": true, "completion_tokens": 1739, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 15, "record_id": "rec5rjeLsEq5Fg7Oj", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 14635, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 16, "record_id": "rec7C06XOB2h298ue", "high_level_domain": "Chemistry", "subdomain": "Chemistry (general)", "correct": true, "completion_tokens": 296, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 17, "record_id": "rec7qmSnbud4FHSqL", "high_level_domain": "Physics", "subdomain": "Physics (general)", "correct": false, "completion_tokens": 4523, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 18, "record_id": "rec8nshandHARTkrg", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 5816, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 19, "record_id": "rec8y3ZrBOcLgNEkE", "high_level_domain": "Physics", "subdomain": "Quantum Mechanics", "correct": true, "completion_tokens": 206, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 20, "record_id": "rec9GugrngvsQR99A", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 1989, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 21, "record_id": "rec9ubQihAh6g9bft", "high_level_domain": "Chemistry", "subdomain": "Chemistry (general)", "correct": true, "completion_tokens": 2921, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 22, "record_id": "recA1i5ZAh0Uzclxp", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 5916, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 23, "record_id": "recAAJoHMW45Lv5je", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 3134, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 24, "record_id": "recBGxVySx1pkrO1i", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 605, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 25, "record_id": "recBXlqrZUCR897It", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 3160, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 26, "record_id": "recBtVK8rBVtIlXDq", "high_level_domain": "Biology", "subdomain": "Molecular Biology", "correct": true, "completion_tokens": 341, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 27, "record_id": "recCJJOeBGERaHYax", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 8009, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 28, "record_id": "recD8oX1KevFbl7bL", "high_level_domain": "Biology", "subdomain": "Genetics", "correct": true, "completion_tokens": 3988, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 29, "record_id": "recDDxpS9s8cwkqfq", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": false, "completion_tokens": 1974, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 30, "record_id": "recDj2Y2BbtV02Wv5", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 8368, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 31, "record_id": "recDytVnNYZe2HuUU", "high_level_domain": "Physics", "subdomain": "High-energy particle physics", "correct": true, "completion_tokens": 5981, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 32, "record_id": "recEmTBhx2hgw6tPQ", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": false, "completion_tokens": 12843, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 33, "record_id": "recFaL6j8UMhutXrc", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 8900, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 34, "record_id": "recG1ljJQcVy6CbSl", "high_level_domain": "Physics", "subdomain": "Physics (general)", "correct": true, "completion_tokens": 918, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 35, "record_id": "recGFKDUd8qgz81Zl", "high_level_domain": "Physics", "subdomain": "Astrophysics", "correct": true, "completion_tokens": 426, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 36, "record_id": "recGFNRVl1qBZGwyU", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 3770, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 37, "record_id": "recHVUd2DkoKfedJZ", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 1771, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 38, "record_id": "recI1ls9OXdxatHQn", "high_level_domain": "Physics", "subdomain": "Quantum Mechanics", "correct": true, "completion_tokens": 565, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 39, "record_id": "recIDiDKKrN61Auyr", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 131, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 40, "record_id": "recIIUynGGpsGEYuo", "high_level_domain": "Physics", "subdomain": "Relativistic Mechanics", "correct": true, "completion_tokens": 317, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 41, "record_id": "recIMcQfaQNa6vzsT", "high_level_domain": "Physics", "subdomain": "Astrophysics", "correct": true, "completion_tokens": 520, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 42, "record_id": "recINSFEYLCyyd08m", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 1901, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 43, "record_id": "recIOlKBsOeEcgkA1", "high_level_domain": "Biology", "subdomain": "Molecular Biology", "correct": true, "completion_tokens": 294, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 44, "record_id": "recIj8lR4tuDgrHou", "high_level_domain": "Physics", "subdomain": "Quantum Mechanics", "correct": true, "completion_tokens": 1042, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 45, "record_id": "recIlghoOw5VbY4Zh", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 4797, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 46, "record_id": "recJJcOHhFeSaRpl4", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 316, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 47, "record_id": "recJZ3QEfRKjYw9a7", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 5236, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 48, "record_id": "recK9F5aqdaybl8bb", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 13290, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 49, "record_id": "recKcjTwONILZqHAX", "high_level_domain": "Physics", "subdomain": "High-energy particle physics", "correct": true, "completion_tokens": 2546, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 50, "record_id": "recKm6LNWykGapmCr", "high_level_domain": "Physics", "subdomain": "Electromagnetism and Photonics", "correct": true, "completion_tokens": 678, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 51, "record_id": "recKv4hFyNpViUXnL", "high_level_domain": "Physics", "subdomain": "Astrophysics", "correct": true, "completion_tokens": 3803, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 52, "record_id": "recL9MFV5zmdlle5T", "high_level_domain": "Chemistry", "subdomain": "Chemistry (general)", "correct": true, "completion_tokens": 1156, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 53, "record_id": "recLAgwx9vbgB5EHk", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 1292, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 54, "record_id": "recLSzwBUS3olCjhl", "high_level_domain": "Chemistry", "subdomain": "Chemistry (general)", "correct": true, "completion_tokens": 499, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 55, "record_id": "recLrRirj7iXoB0rU", "high_level_domain": "Physics", "subdomain": "Quantum Mechanics", "correct": true, "completion_tokens": 5348, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 56, "record_id": "recN4DY9Q5V03glmQ", "high_level_domain": "Physics", "subdomain": "Quantum Mechanics", "correct": true, "completion_tokens": 13594, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 57, "record_id": "recNAiPUKOulQbKVP", "high_level_domain": "Physics", "subdomain": "High-energy particle physics", "correct": true, "completion_tokens": 304, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 58, "record_id": "recNFJjE5PPTqVJGv", "high_level_domain": "Chemistry", "subdomain": "Chemistry (general)", "correct": true, "completion_tokens": 567, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 59, "record_id": "recNu3MXkvWUzHZr9", "high_level_domain": "Physics", "subdomain": "Relativistic Mechanics", "correct": true, "completion_tokens": 694, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 60, "record_id": "recNuT2oSnO86bxOx", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 2185, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 61, "record_id": "recO3hvCWRGiG0odN", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 1550, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 62, "record_id": "recOYsaYs6RmtlTDy", "high_level_domain": "Physics", "subdomain": "Quantum Mechanics", "correct": true, "completion_tokens": 4028, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 63, "record_id": "recOkA2zsy4GSMD9R", "high_level_domain": "Chemistry", "subdomain": "Inorganic Chemistry", "correct": true, "completion_tokens": 1482, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 64, "record_id": "recOvqPKUtyy9ISA1", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 8492, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 65, "record_id": "recPL4ZPpVYxgMu57", "high_level_domain": "Physics", "subdomain": "High-energy particle physics", "correct": true, "completion_tokens": 171, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 66, "record_id": "recPSTGXK3P39yNYT", "high_level_domain": "Physics", "subdomain": "Quantum Mechanics", "correct": true, "completion_tokens": 383, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 67, "record_id": "recPzW1WqRnPs57D6", "high_level_domain": "Physics", "subdomain": "Quantum Mechanics", "correct": true, "completion_tokens": 1143, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 68, "record_id": "recQ8oxSY2aCwFRS8", "high_level_domain": "Physics", "subdomain": "High-energy particle physics", "correct": true, "completion_tokens": 1861, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 69, "record_id": "recQiWOxhkXRz9NVE", "high_level_domain": "Chemistry", "subdomain": "Chemistry (general)", "correct": false, "completion_tokens": 6588, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 70, "record_id": "recRTiyaRymerDJ4y", "high_level_domain": "Physics", "subdomain": "Physics (general)", "correct": true, "completion_tokens": 259, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 71, "record_id": "recRgabRzMaEoBRcM", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": false, "completion_tokens": 54559, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 72, "record_id": "recS48OsU6kVadBPW", "high_level_domain": "Physics", "subdomain": "Relativistic Mechanics", "correct": true, "completion_tokens": 328, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 73, "record_id": "recSBcGLPatKb3Ygu", "high_level_domain": "Physics", "subdomain": "Physics (general)", "correct": true, "completion_tokens": 288, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 74, "record_id": "recTs7qzfJs6kfLUK", "high_level_domain": "Biology", "subdomain": "Molecular Biology", "correct": true, "completion_tokens": 1234, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 75, "record_id": "recUBgVlkKzcRPDdK", "high_level_domain": "Biology", "subdomain": "Molecular Biology", "correct": true, "completion_tokens": 10466, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 76, "record_id": "recUOePh79cp4T2Bg", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": false, "completion_tokens": 16737, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 77, "record_id": "recV1nqYQvpII94oC", "high_level_domain": "Physics", "subdomain": "Electromagnetism and Photonics", "correct": true, "completion_tokens": 293, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 78, "record_id": "recVEXvhYxAhELVqB", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 3159, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 79, "record_id": "recVvpD8miVjmmyfe", "high_level_domain": "Biology", "subdomain": "Molecular Biology", "correct": true, "completion_tokens": 9452, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 80, "record_id": "recWPMm91mGDLXONm", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 1338, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 81, "record_id": "recWxGU8Q4YReJ1tb", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 29002, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 82, "record_id": "recWzUUYBN0NuXO2k", "high_level_domain": "Chemistry", "subdomain": "Chemistry (general)", "correct": true, "completion_tokens": 574, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 83, "record_id": "recXsuOHRBLcyenF2", "high_level_domain": "Physics", "subdomain": "Physics (general)", "correct": true, "completion_tokens": 317, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 84, "record_id": "recXvQ6gWAmyakrpD", "high_level_domain": "Physics", "subdomain": "Astrophysics", "correct": true, "completion_tokens": 2215, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 85, "record_id": "recYA3LPsCvF1fTMI", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 4129, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 86, "record_id": "recYOzCsevNz61Lyn", "high_level_domain": "Chemistry", "subdomain": "Chemistry (general)", "correct": true, "completion_tokens": 1107, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 87, "record_id": "recYt8xx80OTyDsL0", "high_level_domain": "Biology", "subdomain": "Molecular Biology", "correct": true, "completion_tokens": 248, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 88, "record_id": "recZ13cwgDQf9jRd9", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": false, "completion_tokens": 17178, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 89, "record_id": "recZSGUkn56v9kEp1", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 4296, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 90, "record_id": "recZWeueB7lSPR6wN", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": false, "completion_tokens": 11271, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 91, "record_id": "recZbxrocrxh9YENH", "high_level_domain": "Chemistry", "subdomain": "Chemistry (general)", "correct": true, "completion_tokens": 2149, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 92, "record_id": "recZdZxsN0AxDx0pB", "high_level_domain": "Biology", "subdomain": "Molecular Biology", "correct": true, "completion_tokens": 1109, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 93, "record_id": "recZt4x514UQNnsgy", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 7548, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 94, "record_id": "reca44yABeO2fx7UB", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 9888, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 95, "record_id": "recaXdGn3FAIkxLGM", "high_level_domain": "Physics", "subdomain": "Physics (general)", "correct": true, "completion_tokens": 1410, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 96, "record_id": "recafnH3RRnMBXEb1", "high_level_domain": "Biology", "subdomain": "Molecular Biology", "correct": true, "completion_tokens": 200, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 97, "record_id": "recakFKZioXUuldcd", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 3493, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 98, "record_id": "recb2M22zaD3tL6Qc", "high_level_domain": "Chemistry", "subdomain": "Chemistry (general)", "correct": true, "completion_tokens": 2973, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 99, "record_id": "recb4cGsC6BJUCU3V", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 2600, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 100, "record_id": "reccOKzFNmyqeJ6ry", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 5277, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 101, "record_id": "reccVFW11Elovnf8T", "high_level_domain": "Biology", "subdomain": "Molecular Biology", "correct": true, "completion_tokens": 9707, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 102, "record_id": "recclFbsjbaiVVnnV", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": false, "completion_tokens": 3245, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 103, "record_id": "recdya6FuYraBU5Rh", "high_level_domain": "Physics", "subdomain": "Physics (general)", "correct": true, "completion_tokens": 1387, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 104, "record_id": "receYQxnUBvxPcvbQ", "high_level_domain": "Physics", "subdomain": "Astrophysics", "correct": true, "completion_tokens": 2743, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 105, "record_id": "receo3UUzRvWCqyfA", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 440, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 106, "record_id": "recf6ayQmL1SxKbvW", "high_level_domain": "Biology", "subdomain": "Molecular Biology", "correct": false, "completion_tokens": 220, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 107, "record_id": "recgI6tUQ7RLJRWGx", "high_level_domain": "Physics", "subdomain": "Quantum Mechanics", "correct": true, "completion_tokens": 252, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 108, "record_id": "recgM7o1tcc7tP778", "high_level_domain": "Physics", "subdomain": "Quantum Mechanics", "correct": true, "completion_tokens": 6670, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 109, "record_id": "recgXxEgllSGEpELP", "high_level_domain": "Physics", "subdomain": "Astrophysics", "correct": true, "completion_tokens": 1779, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 110, "record_id": "rechKl68Uc6H7vU0N", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 4057, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 111, "record_id": "rechgQucGlrnt8KRV", "high_level_domain": "Physics", "subdomain": "Quantum Mechanics", "correct": true, "completion_tokens": 709, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 112, "record_id": "rechtUKxC6G67H7Pr", "high_level_domain": "Chemistry", "subdomain": "Chemistry (general)", "correct": true, "completion_tokens": 331, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 113, "record_id": "recihePFulRgNKsIn", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 1853, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 114, "record_id": "reciuppdQde4FGX1z", "high_level_domain": "Physics", "subdomain": "Physics (general)", "correct": true, "completion_tokens": 954, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 115, "record_id": "recjJ54TXc04enRkZ", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 11140, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 116, "record_id": "recjgMJaMxz4ESDF2", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 456, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 117, "record_id": "reck1zKeCssmN82Ga", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 2605, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 118, "record_id": "reck4G4xxv3YnpbtQ", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 9800, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 119, "record_id": "reckYqR92oJkqJXkE", "high_level_domain": "Physics", "subdomain": "Physics (general)", "correct": true, "completion_tokens": 259, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 120, "record_id": "reckl6PkaEMWM50yZ", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 5568, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 121, "record_id": "recl1UtgTVKishAq4", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 6653, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 122, "record_id": "recmI7EiLv72PxmYK", "high_level_domain": "Physics", "subdomain": "Relativistic Mechanics", "correct": true, "completion_tokens": 583, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 123, "record_id": "recmkvk6EFAmqyMxR", "high_level_domain": "Physics", "subdomain": "Relativistic Mechanics", "correct": true, "completion_tokens": 345, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 124, "record_id": "recmwwQJnx7ll7bqL", "high_level_domain": "Physics", "subdomain": "Quantum Mechanics", "correct": true, "completion_tokens": 393, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 125, "record_id": "recn3NhOhqAPLda16", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 1518, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 126, "record_id": "recnGEpF1srQpaqWq", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 2674, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 127, "record_id": "recnTTKdBzfuoZ7w7", "high_level_domain": "Biology", "subdomain": "Molecular Biology", "correct": true, "completion_tokens": 11138, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 128, "record_id": "recnawZPumSCLMVgp", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 2337, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 129, "record_id": "recnjViFrqlZNL3fY", "high_level_domain": "Physics", "subdomain": "Physics (general)", "correct": false, "completion_tokens": 1956, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 130, "record_id": "reco8WSc71p8zAv4q", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 14471, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 131, "record_id": "recooG6bivTUJpDBz", "high_level_domain": "Chemistry", "subdomain": "Chemistry (general)", "correct": true, "completion_tokens": 4469, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 132, "record_id": "recoy9ZLBsc7HIRBy", "high_level_domain": "Chemistry", "subdomain": "Chemistry (general)", "correct": true, "completion_tokens": 1308, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 133, "record_id": "recpJmTOXx6T48nDJ", "high_level_domain": "Chemistry", "subdomain": "Chemistry (general)", "correct": true, "completion_tokens": 4818, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 134, "record_id": "recpki12iG9RUGrz9", "high_level_domain": "Physics", "subdomain": "High-energy particle physics", "correct": true, "completion_tokens": 396, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 135, "record_id": "recqFDvYKKRmbnoUb", "high_level_domain": "Physics", "subdomain": "Electromagnetism and Photonics", "correct": true, "completion_tokens": 320, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 136, "record_id": "recqGD3fxPCI59vPQ", "high_level_domain": "Physics", "subdomain": "High-energy particle physics", "correct": true, "completion_tokens": 6402, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 137, "record_id": "recqLRu4BcJvlSANc", "high_level_domain": "Chemistry", "subdomain": "Chemistry (general)", "correct": true, "completion_tokens": 371, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 138, "record_id": "recr3VHM4zYf6dMFY", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 1582, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 139, "record_id": "recrHBEJJoDTV05JR", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 1958, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 140, "record_id": "recrNbtgTNoabJJi6", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 3702, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 141, "record_id": "recrs0kUo7Ua1xhKO", "high_level_domain": "Physics", "subdomain": "Quantum Mechanics", "correct": true, "completion_tokens": 72, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 142, "record_id": "recs3PLPUEMiqg4P8", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 3336, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 143, "record_id": "rect4iLrSfUwkNTno", "high_level_domain": "Physics", "subdomain": "High-energy particle physics", "correct": true, "completion_tokens": 367, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 144, "record_id": "rectXfsCM1dj4Kv2c", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 1018, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 145, "record_id": "rectlyG9pCAAuWhoB", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": false, "completion_tokens": 22512, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 146, "record_id": "recuYEkVjdVUwA3c0", "high_level_domain": "Physics", "subdomain": "High-energy particle physics", "correct": true, "completion_tokens": 619, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 147, "record_id": "recuyeuT5rQ6qDt8F", "high_level_domain": "Chemistry", "subdomain": "Chemistry (general)", "correct": true, "completion_tokens": 19624, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 148, "record_id": "recv7GsQg3f0fvB1f", "high_level_domain": "Chemistry", "subdomain": "Chemistry (general)", "correct": true, "completion_tokens": 280, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 149, "record_id": "recvZlMbpPz0yLDle", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 2399, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 150, "record_id": "recvlnu8BuLmXZhSX", "high_level_domain": "Physics", "subdomain": "Quantum Mechanics", "correct": true, "completion_tokens": 473, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 151, "record_id": "recw4rROcnHKNZhtK", "high_level_domain": "Biology", "subdomain": "Molecular Biology", "correct": true, "completion_tokens": 1594, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 152, "record_id": "recxTy0x7M6T9ikc0", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 3410, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 153, "record_id": "recxsX66ktJ1Lwt4f", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 300, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 154, "record_id": "recyPffUDqC2k7ZZO", "high_level_domain": "Physics", "subdomain": "Quantum Mechanics", "correct": true, "completion_tokens": 305, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 155, "record_id": "recyl3usDqb7ruXJx", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 1478, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 156, "record_id": "recypVp2NmPlBKVTp", "high_level_domain": "Biology", "subdomain": "Molecular Biology", "correct": true, "completion_tokens": 198, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 157, "record_id": "reczQ4I0VpENdMtIj", "high_level_domain": "Biology", "subdomain": "Genetics", "correct": true, "completion_tokens": 979, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 158, "record_id": "reczUoM8JsxU6pYxr", "high_level_domain": "Physics", "subdomain": "Astrophysics", "correct": true, "completion_tokens": 1619, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 159, "record_id": "reczjcMtrB1YGS2fO", "high_level_domain": "Physics", "subdomain": "Optics and Acoustics", "correct": true, "completion_tokens": 529, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 160, "record_id": "reczzzihL7btBH7RO", "high_level_domain": "Physics", "subdomain": "Relativistic Mechanics", "correct": false, "completion_tokens": 8992, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 161, "record_id": "rec0VuKUjt1SZ7NYv", "high_level_domain": "Physics", "subdomain": "Relativistic Mechanics", "correct": true, "completion_tokens": 2913, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 162, "record_id": "rec1oj2DveQWl9Rpw", "high_level_domain": "Chemistry", "subdomain": "Chemistry (general)", "correct": false, "completion_tokens": 13023, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 163, "record_id": "rec32C1ZEapBnCC0E", "high_level_domain": "Physics", "subdomain": "Astrophysics", "correct": true, "completion_tokens": 905, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 164, "record_id": "rec47oNPXudlTIk4y", "high_level_domain": "Chemistry", "subdomain": "Chemistry (general)", "correct": true, "completion_tokens": 2549, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 165, "record_id": "rec6sE2CRtD4drtHg", "high_level_domain": "Physics", "subdomain": "High-energy particle physics", "correct": true, "completion_tokens": 425, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 166, "record_id": "rec9W28HgpEUeUN8k", "high_level_domain": "Physics", "subdomain": "Quantum Mechanics", "correct": true, "completion_tokens": 4329, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 167, "record_id": "recAYkd96NNuNl1Ei", "high_level_domain": "Biology", "subdomain": "Genetics", "correct": false, "completion_tokens": 251, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 168, "record_id": "recBhnXrUyTJ6WHIR", "high_level_domain": "Physics", "subdomain": "Quantum Mechanics", "correct": true, "completion_tokens": 10093, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 169, "record_id": "recE2ihVfqEK4R9d0", "high_level_domain": "Physics", "subdomain": "Quantum Mechanics", "correct": true, "completion_tokens": 360, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 170, "record_id": "recGee5m84dg5FZkc", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 3397, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 171, "record_id": "recINGR1z01Fh1Z3A", "high_level_domain": "Physics", "subdomain": "Physics (general)", "correct": true, "completion_tokens": 532, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 172, "record_id": "recJpyGtGIsxulevT", "high_level_domain": "Physics", "subdomain": "Quantum Mechanics", "correct": true, "completion_tokens": 1320, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 173, "record_id": "recLB0EkQ54bYVhnd", "high_level_domain": "Physics", "subdomain": "Physics (general)", "correct": true, "completion_tokens": 1235, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 174, "record_id": "recMicVBcqy1xM1jq", "high_level_domain": "Physics", "subdomain": "Electromagnetism and Photonics", "correct": true, "completion_tokens": 1281, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 175, "record_id": "recPIzpnuYpB4yvmp", "high_level_domain": "Physics", "subdomain": "Quantum Mechanics", "correct": true, "completion_tokens": 728, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 176, "record_id": "recRZjaElf8ft7xTq", "high_level_domain": "Physics", "subdomain": "Physics (general)", "correct": true, "completion_tokens": 1707, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 177, "record_id": "recReg13iV2HwJTaA", "high_level_domain": "Physics", "subdomain": "High-energy particle physics", "correct": true, "completion_tokens": 282, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 178, "record_id": "recRhwQwHijW0gCLo", "high_level_domain": "Physics", "subdomain": "Quantum Mechanics", "correct": true, "completion_tokens": 1315, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 179, "record_id": "recUc29lMDBEvurYo", "high_level_domain": "Physics", "subdomain": "Physics (general)", "correct": true, "completion_tokens": 2138, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 180, "record_id": "recVE8cUNHpHZIAvL", "high_level_domain": "Physics", "subdomain": "Astrophysics", "correct": true, "completion_tokens": 3211, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 181, "record_id": "recWXwn9v4IG9ZrM6", "high_level_domain": "Physics", "subdomain": "Condensed Matter Physics", "correct": true, "completion_tokens": 160, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 182, "record_id": "recXsYa3i2UhGF5fe", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 2439, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 183, "record_id": "recYCMJWH7IpcdqwE", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 11235, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 184, "record_id": "recatj4YXzbOaq3Ar", "high_level_domain": "Physics", "subdomain": "Quantum Mechanics", "correct": true, "completion_tokens": 124, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 185, "record_id": "recb80OwMgNnceA9t", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 11252, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 186, "record_id": "reccVBrYdwsB84fGy", "high_level_domain": "Physics", "subdomain": "Astrophysics", "correct": false, "completion_tokens": 16631, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 187, "record_id": "recfTlTMjZBuOducT", "high_level_domain": "Physics", "subdomain": "Physics (general)", "correct": true, "completion_tokens": 908, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 188, "record_id": "recgC4GJ8wUemlUQD", "high_level_domain": "Physics", "subdomain": "High-energy particle physics", "correct": true, "completion_tokens": 230, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 189, "record_id": "recixxJmdux0d8LZQ", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 7168, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 190, "record_id": "reckEnrOPFT9Ru7tW", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 1293, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 191, "record_id": "recoiTJPGUmzAkief", "high_level_domain": "Physics", "subdomain": "Electromagnetism and Photonics", "correct": true, "completion_tokens": 300, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 192, "record_id": "recwW1A85nfyQpReG", "high_level_domain": "Physics", "subdomain": "Astrophysics", "correct": true, "completion_tokens": 330, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 193, "record_id": "recwlwlcPvXVNPmvl", "high_level_domain": "Physics", "subdomain": "Physics (general)", "correct": true, "completion_tokens": 260, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 194, "record_id": "recyrk6XBVwugG5u8", "high_level_domain": "Physics", "subdomain": "Astrophysics", "correct": true, "completion_tokens": 3687, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 195, "record_id": "recywRj5a8EEjj2Ib", "high_level_domain": "Physics", "subdomain": "Physics (general)", "correct": true, "completion_tokens": 265, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 196, "record_id": "recz3MfYHPRhsEQkW", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 1697, "finish_reason": "stop"}
+{"epoch": 1, "q_idx": 197, "record_id": "reczkBiPPNrNN49Hp", "high_level_domain": "Chemistry", "subdomain": "Chemistry (general)", "correct": true, "completion_tokens": 1494, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 0, "record_id": "rec06pnAkLOr2t2mp", "high_level_domain": "Physics", "subdomain": "Physics (general)", "correct": true, "completion_tokens": 387, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 1, "record_id": "rec0Arme2jcXQZnAW", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 852, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 2, "record_id": "rec0wZvZgiz320KRs", "high_level_domain": "Physics", "subdomain": "Quantum Mechanics", "correct": true, "completion_tokens": 336, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 3, "record_id": "rec0yTRmO1o1xCA6H", "high_level_domain": "Physics", "subdomain": "Electromagnetism and Photonics", "correct": true, "completion_tokens": 579, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 4, "record_id": "rec1zl5LvaatzGhFt", "high_level_domain": "Physics", "subdomain": "Quantum Mechanics", "correct": true, "completion_tokens": 205, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 5, "record_id": "rec260hNUCEj109Dj", "high_level_domain": "Physics", "subdomain": "Quantum Mechanics", "correct": true, "completion_tokens": 419, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 6, "record_id": "rec2UlKqC6RFHdcro", "high_level_domain": "Physics", "subdomain": "High-energy particle physics", "correct": true, "completion_tokens": 575, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 7, "record_id": "rec2ZTsqazBZ3LTWZ", "high_level_domain": "Biology", "subdomain": "Genetics", "correct": true, "completion_tokens": 4377, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 8, "record_id": "rec2fsnzUuvNtUYK8", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 14818, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 9, "record_id": "rec4JrWy7Il8ho5vk", "high_level_domain": "Physics", "subdomain": "Astrophysics", "correct": true, "completion_tokens": 302, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 10, "record_id": "rec4L69T0Y1AS4AFS", "high_level_domain": "Biology", "subdomain": "Molecular Biology", "correct": false, "completion_tokens": 5962, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 11, "record_id": "rec4UqStf9WUVif1f", "high_level_domain": "Physics", "subdomain": "High-energy particle physics", "correct": true, "completion_tokens": 631, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 12, "record_id": "rec4r4KWNLrT7g2kR", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 9152, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 13, "record_id": "rec527dNeEtWJrYNl", "high_level_domain": "Biology", "subdomain": "Molecular Biology", "correct": true, "completion_tokens": 5050, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 14, "record_id": "rec5eA17Qr1ucNLUf", "high_level_domain": "Physics", "subdomain": "Physics (general)", "correct": true, "completion_tokens": 561, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 15, "record_id": "rec5rjeLsEq5Fg7Oj", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 10424, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 16, "record_id": "rec7C06XOB2h298ue", "high_level_domain": "Chemistry", "subdomain": "Chemistry (general)", "correct": true, "completion_tokens": 384, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 17, "record_id": "rec7qmSnbud4FHSqL", "high_level_domain": "Physics", "subdomain": "Physics (general)", "correct": false, "completion_tokens": 3536, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 18, "record_id": "rec8nshandHARTkrg", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 3834, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 19, "record_id": "rec8y3ZrBOcLgNEkE", "high_level_domain": "Physics", "subdomain": "Quantum Mechanics", "correct": true, "completion_tokens": 150, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 20, "record_id": "rec9GugrngvsQR99A", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 430, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 21, "record_id": "rec9ubQihAh6g9bft", "high_level_domain": "Chemistry", "subdomain": "Chemistry (general)", "correct": true, "completion_tokens": 1250, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 22, "record_id": "recA1i5ZAh0Uzclxp", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 1914, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 23, "record_id": "recAAJoHMW45Lv5je", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 3106, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 24, "record_id": "recBGxVySx1pkrO1i", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 675, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 25, "record_id": "recBXlqrZUCR897It", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 7442, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 26, "record_id": "recBtVK8rBVtIlXDq", "high_level_domain": "Biology", "subdomain": "Molecular Biology", "correct": true, "completion_tokens": 355, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 27, "record_id": "recCJJOeBGERaHYax", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 6305, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 28, "record_id": "recD8oX1KevFbl7bL", "high_level_domain": "Biology", "subdomain": "Genetics", "correct": true, "completion_tokens": 2411, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 29, "record_id": "recDDxpS9s8cwkqfq", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": false, "completion_tokens": 2804, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 30, "record_id": "recDj2Y2BbtV02Wv5", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": false, "completion_tokens": 5961, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 31, "record_id": "recDytVnNYZe2HuUU", "high_level_domain": "Physics", "subdomain": "High-energy particle physics", "correct": true, "completion_tokens": 2806, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 32, "record_id": "recEmTBhx2hgw6tPQ", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": false, "completion_tokens": 10301, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 33, "record_id": "recFaL6j8UMhutXrc", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 5839, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 34, "record_id": "recG1ljJQcVy6CbSl", "high_level_domain": "Physics", "subdomain": "Physics (general)", "correct": true, "completion_tokens": 494, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 35, "record_id": "recGFKDUd8qgz81Zl", "high_level_domain": "Physics", "subdomain": "Astrophysics", "correct": true, "completion_tokens": 463, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 36, "record_id": "recGFNRVl1qBZGwyU", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 2231, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 37, "record_id": "recHVUd2DkoKfedJZ", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 2138, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 38, "record_id": "recI1ls9OXdxatHQn", "high_level_domain": "Physics", "subdomain": "Quantum Mechanics", "correct": true, "completion_tokens": 454, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 39, "record_id": "recIDiDKKrN61Auyr", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 139, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 40, "record_id": "recIIUynGGpsGEYuo", "high_level_domain": "Physics", "subdomain": "Relativistic Mechanics", "correct": true, "completion_tokens": 198, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 41, "record_id": "recIMcQfaQNa6vzsT", "high_level_domain": "Physics", "subdomain": "Astrophysics", "correct": true, "completion_tokens": 602, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 42, "record_id": "recINSFEYLCyyd08m", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 3089, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 43, "record_id": "recIOlKBsOeEcgkA1", "high_level_domain": "Biology", "subdomain": "Molecular Biology", "correct": true, "completion_tokens": 290, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 44, "record_id": "recIj8lR4tuDgrHou", "high_level_domain": "Physics", "subdomain": "Quantum Mechanics", "correct": true, "completion_tokens": 986, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 45, "record_id": "recIlghoOw5VbY4Zh", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 3317, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 46, "record_id": "recJJcOHhFeSaRpl4", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 719, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 47, "record_id": "recJZ3QEfRKjYw9a7", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 6113, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 48, "record_id": "recK9F5aqdaybl8bb", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 27112, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 49, "record_id": "recKcjTwONILZqHAX", "high_level_domain": "Physics", "subdomain": "High-energy particle physics", "correct": true, "completion_tokens": 1491, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 50, "record_id": "recKm6LNWykGapmCr", "high_level_domain": "Physics", "subdomain": "Electromagnetism and Photonics", "correct": true, "completion_tokens": 490, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 51, "record_id": "recKv4hFyNpViUXnL", "high_level_domain": "Physics", "subdomain": "Astrophysics", "correct": true, "completion_tokens": 5992, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 52, "record_id": "recL9MFV5zmdlle5T", "high_level_domain": "Chemistry", "subdomain": "Chemistry (general)", "correct": true, "completion_tokens": 1889, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 53, "record_id": "recLAgwx9vbgB5EHk", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 1281, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 54, "record_id": "recLSzwBUS3olCjhl", "high_level_domain": "Chemistry", "subdomain": "Chemistry (general)", "correct": true, "completion_tokens": 422, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 55, "record_id": "recLrRirj7iXoB0rU", "high_level_domain": "Physics", "subdomain": "Quantum Mechanics", "correct": true, "completion_tokens": 4123, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 56, "record_id": "recN4DY9Q5V03glmQ", "high_level_domain": "Physics", "subdomain": "Quantum Mechanics", "correct": true, "completion_tokens": 5375, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 57, "record_id": "recNAiPUKOulQbKVP", "high_level_domain": "Physics", "subdomain": "High-energy particle physics", "correct": true, "completion_tokens": 292, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 58, "record_id": "recNFJjE5PPTqVJGv", "high_level_domain": "Chemistry", "subdomain": "Chemistry (general)", "correct": true, "completion_tokens": 569, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 59, "record_id": "recNu3MXkvWUzHZr9", "high_level_domain": "Physics", "subdomain": "Relativistic Mechanics", "correct": true, "completion_tokens": 978, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 60, "record_id": "recNuT2oSnO86bxOx", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 2389, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 61, "record_id": "recO3hvCWRGiG0odN", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 1677, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 62, "record_id": "recOYsaYs6RmtlTDy", "high_level_domain": "Physics", "subdomain": "Quantum Mechanics", "correct": true, "completion_tokens": 4523, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 63, "record_id": "recOkA2zsy4GSMD9R", "high_level_domain": "Chemistry", "subdomain": "Inorganic Chemistry", "correct": true, "completion_tokens": 1488, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 64, "record_id": "recOvqPKUtyy9ISA1", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 5257, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 65, "record_id": "recPL4ZPpVYxgMu57", "high_level_domain": "Physics", "subdomain": "High-energy particle physics", "correct": true, "completion_tokens": 302, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 66, "record_id": "recPSTGXK3P39yNYT", "high_level_domain": "Physics", "subdomain": "Quantum Mechanics", "correct": true, "completion_tokens": 332, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 67, "record_id": "recPzW1WqRnPs57D6", "high_level_domain": "Physics", "subdomain": "Quantum Mechanics", "correct": true, "completion_tokens": 751, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 68, "record_id": "recQ8oxSY2aCwFRS8", "high_level_domain": "Physics", "subdomain": "High-energy particle physics", "correct": true, "completion_tokens": 1737, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 69, "record_id": "recQiWOxhkXRz9NVE", "high_level_domain": "Chemistry", "subdomain": "Chemistry (general)", "correct": false, "completion_tokens": 7831, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 70, "record_id": "recRTiyaRymerDJ4y", "high_level_domain": "Physics", "subdomain": "Physics (general)", "correct": true, "completion_tokens": 334, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 71, "record_id": "recRgabRzMaEoBRcM", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 48062, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 72, "record_id": "recS48OsU6kVadBPW", "high_level_domain": "Physics", "subdomain": "Relativistic Mechanics", "correct": true, "completion_tokens": 353, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 73, "record_id": "recSBcGLPatKb3Ygu", "high_level_domain": "Physics", "subdomain": "Physics (general)", "correct": true, "completion_tokens": 416, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 74, "record_id": "recTs7qzfJs6kfLUK", "high_level_domain": "Biology", "subdomain": "Molecular Biology", "correct": true, "completion_tokens": 1896, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 75, "record_id": "recUBgVlkKzcRPDdK", "high_level_domain": "Biology", "subdomain": "Molecular Biology", "correct": false, "completion_tokens": 5334, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 76, "record_id": "recUOePh79cp4T2Bg", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": false, "completion_tokens": 14646, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 77, "record_id": "recV1nqYQvpII94oC", "high_level_domain": "Physics", "subdomain": "Electromagnetism and Photonics", "correct": true, "completion_tokens": 476, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 78, "record_id": "recVEXvhYxAhELVqB", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 3222, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 79, "record_id": "recVvpD8miVjmmyfe", "high_level_domain": "Biology", "subdomain": "Molecular Biology", "correct": true, "completion_tokens": 6164, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 80, "record_id": "recWPMm91mGDLXONm", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 2523, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 81, "record_id": "recWxGU8Q4YReJ1tb", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 19601, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 82, "record_id": "recWzUUYBN0NuXO2k", "high_level_domain": "Chemistry", "subdomain": "Chemistry (general)", "correct": true, "completion_tokens": 484, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 83, "record_id": "recXsuOHRBLcyenF2", "high_level_domain": "Physics", "subdomain": "Physics (general)", "correct": true, "completion_tokens": 266, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 84, "record_id": "recXvQ6gWAmyakrpD", "high_level_domain": "Physics", "subdomain": "Astrophysics", "correct": true, "completion_tokens": 2381, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 85, "record_id": "recYA3LPsCvF1fTMI", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 2578, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 86, "record_id": "recYOzCsevNz61Lyn", "high_level_domain": "Chemistry", "subdomain": "Chemistry (general)", "correct": true, "completion_tokens": 1449, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 87, "record_id": "recYt8xx80OTyDsL0", "high_level_domain": "Biology", "subdomain": "Molecular Biology", "correct": true, "completion_tokens": 387, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 88, "record_id": "recZ13cwgDQf9jRd9", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 24617, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 89, "record_id": "recZSGUkn56v9kEp1", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 4093, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 90, "record_id": "recZWeueB7lSPR6wN", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": false, "completion_tokens": 19692, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 91, "record_id": "recZbxrocrxh9YENH", "high_level_domain": "Chemistry", "subdomain": "Chemistry (general)", "correct": true, "completion_tokens": 2496, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 92, "record_id": "recZdZxsN0AxDx0pB", "high_level_domain": "Biology", "subdomain": "Molecular Biology", "correct": true, "completion_tokens": 1078, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 93, "record_id": "recZt4x514UQNnsgy", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 6007, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 94, "record_id": "reca44yABeO2fx7UB", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 10751, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 95, "record_id": "recaXdGn3FAIkxLGM", "high_level_domain": "Physics", "subdomain": "Physics (general)", "correct": true, "completion_tokens": 790, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 96, "record_id": "recafnH3RRnMBXEb1", "high_level_domain": "Biology", "subdomain": "Molecular Biology", "correct": true, "completion_tokens": 235, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 97, "record_id": "recakFKZioXUuldcd", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 2574, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 98, "record_id": "recb2M22zaD3tL6Qc", "high_level_domain": "Chemistry", "subdomain": "Chemistry (general)", "correct": true, "completion_tokens": 2229, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 99, "record_id": "recb4cGsC6BJUCU3V", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 5922, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 100, "record_id": "reccOKzFNmyqeJ6ry", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 2188, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 101, "record_id": "reccVFW11Elovnf8T", "high_level_domain": "Biology", "subdomain": "Molecular Biology", "correct": true, "completion_tokens": 7039, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 102, "record_id": "recclFbsjbaiVVnnV", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 9651, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 103, "record_id": "recdya6FuYraBU5Rh", "high_level_domain": "Physics", "subdomain": "Physics (general)", "correct": true, "completion_tokens": 1036, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 104, "record_id": "receYQxnUBvxPcvbQ", "high_level_domain": "Physics", "subdomain": "Astrophysics", "correct": true, "completion_tokens": 2688, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 105, "record_id": "receo3UUzRvWCqyfA", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 1180, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 106, "record_id": "recf6ayQmL1SxKbvW", "high_level_domain": "Biology", "subdomain": "Molecular Biology", "correct": false, "completion_tokens": 218, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 107, "record_id": "recgI6tUQ7RLJRWGx", "high_level_domain": "Physics", "subdomain": "Quantum Mechanics", "correct": true, "completion_tokens": 325, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 108, "record_id": "recgM7o1tcc7tP778", "high_level_domain": "Physics", "subdomain": "Quantum Mechanics", "correct": true, "completion_tokens": 4691, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 109, "record_id": "recgXxEgllSGEpELP", "high_level_domain": "Physics", "subdomain": "Astrophysics", "correct": true, "completion_tokens": 1446, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 110, "record_id": "rechKl68Uc6H7vU0N", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 1070, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 111, "record_id": "rechgQucGlrnt8KRV", "high_level_domain": "Physics", "subdomain": "Quantum Mechanics", "correct": true, "completion_tokens": 648, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 112, "record_id": "rechtUKxC6G67H7Pr", "high_level_domain": "Chemistry", "subdomain": "Chemistry (general)", "correct": true, "completion_tokens": 568, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 113, "record_id": "recihePFulRgNKsIn", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 2178, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 114, "record_id": "reciuppdQde4FGX1z", "high_level_domain": "Physics", "subdomain": "Physics (general)", "correct": true, "completion_tokens": 852, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 115, "record_id": "recjJ54TXc04enRkZ", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 7691, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 116, "record_id": "recjgMJaMxz4ESDF2", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 639, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 117, "record_id": "reck1zKeCssmN82Ga", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 2731, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 118, "record_id": "reck4G4xxv3YnpbtQ", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 6649, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 119, "record_id": "reckYqR92oJkqJXkE", "high_level_domain": "Physics", "subdomain": "Physics (general)", "correct": true, "completion_tokens": 159, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 120, "record_id": "reckl6PkaEMWM50yZ", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 3751, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 121, "record_id": "recl1UtgTVKishAq4", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 4533, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 122, "record_id": "recmI7EiLv72PxmYK", "high_level_domain": "Physics", "subdomain": "Relativistic Mechanics", "correct": true, "completion_tokens": 735, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 123, "record_id": "recmkvk6EFAmqyMxR", "high_level_domain": "Physics", "subdomain": "Relativistic Mechanics", "correct": false, "completion_tokens": 463, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 124, "record_id": "recmwwQJnx7ll7bqL", "high_level_domain": "Physics", "subdomain": "Quantum Mechanics", "correct": true, "completion_tokens": 284, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 125, "record_id": "recn3NhOhqAPLda16", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 2521, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 126, "record_id": "recnGEpF1srQpaqWq", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 2440, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 127, "record_id": "recnTTKdBzfuoZ7w7", "high_level_domain": "Biology", "subdomain": "Molecular Biology", "correct": true, "completion_tokens": 8385, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 128, "record_id": "recnawZPumSCLMVgp", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 3704, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 129, "record_id": "recnjViFrqlZNL3fY", "high_level_domain": "Physics", "subdomain": "Physics (general)", "correct": false, "completion_tokens": 1840, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 130, "record_id": "reco8WSc71p8zAv4q", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 13085, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 131, "record_id": "recooG6bivTUJpDBz", "high_level_domain": "Chemistry", "subdomain": "Chemistry (general)", "correct": true, "completion_tokens": 3084, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 132, "record_id": "recoy9ZLBsc7HIRBy", "high_level_domain": "Chemistry", "subdomain": "Chemistry (general)", "correct": true, "completion_tokens": 1731, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 133, "record_id": "recpJmTOXx6T48nDJ", "high_level_domain": "Chemistry", "subdomain": "Chemistry (general)", "correct": true, "completion_tokens": 3101, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 134, "record_id": "recpki12iG9RUGrz9", "high_level_domain": "Physics", "subdomain": "High-energy particle physics", "correct": true, "completion_tokens": 436, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 135, "record_id": "recqFDvYKKRmbnoUb", "high_level_domain": "Physics", "subdomain": "Electromagnetism and Photonics", "correct": true, "completion_tokens": 297, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 136, "record_id": "recqGD3fxPCI59vPQ", "high_level_domain": "Physics", "subdomain": "High-energy particle physics", "correct": true, "completion_tokens": 9273, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 137, "record_id": "recqLRu4BcJvlSANc", "high_level_domain": "Chemistry", "subdomain": "Chemistry (general)", "correct": true, "completion_tokens": 225, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 138, "record_id": "recr3VHM4zYf6dMFY", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 11041, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 139, "record_id": "recrHBEJJoDTV05JR", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 2699, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 140, "record_id": "recrNbtgTNoabJJi6", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 1744, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 141, "record_id": "recrs0kUo7Ua1xhKO", "high_level_domain": "Physics", "subdomain": "Quantum Mechanics", "correct": true, "completion_tokens": 109, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 142, "record_id": "recs3PLPUEMiqg4P8", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 3722, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 143, "record_id": "rect4iLrSfUwkNTno", "high_level_domain": "Physics", "subdomain": "High-energy particle physics", "correct": true, "completion_tokens": 586, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 144, "record_id": "rectXfsCM1dj4Kv2c", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 1284, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 145, "record_id": "rectlyG9pCAAuWhoB", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": false, "completion_tokens": 28890, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 146, "record_id": "recuYEkVjdVUwA3c0", "high_level_domain": "Physics", "subdomain": "High-energy particle physics", "correct": true, "completion_tokens": 446, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 147, "record_id": "recuyeuT5rQ6qDt8F", "high_level_domain": "Chemistry", "subdomain": "Chemistry (general)", "correct": false, "completion_tokens": 22555, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 148, "record_id": "recv7GsQg3f0fvB1f", "high_level_domain": "Chemistry", "subdomain": "Chemistry (general)", "correct": true, "completion_tokens": 285, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 149, "record_id": "recvZlMbpPz0yLDle", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 4491, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 150, "record_id": "recvlnu8BuLmXZhSX", "high_level_domain": "Physics", "subdomain": "Quantum Mechanics", "correct": true, "completion_tokens": 426, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 151, "record_id": "recw4rROcnHKNZhtK", "high_level_domain": "Biology", "subdomain": "Molecular Biology", "correct": false, "completion_tokens": 1926, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 152, "record_id": "recxTy0x7M6T9ikc0", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 2968, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 153, "record_id": "recxsX66ktJ1Lwt4f", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 393, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 154, "record_id": "recyPffUDqC2k7ZZO", "high_level_domain": "Physics", "subdomain": "Quantum Mechanics", "correct": true, "completion_tokens": 326, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 155, "record_id": "recyl3usDqb7ruXJx", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 1941, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 156, "record_id": "recypVp2NmPlBKVTp", "high_level_domain": "Biology", "subdomain": "Molecular Biology", "correct": true, "completion_tokens": 140, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 157, "record_id": "reczQ4I0VpENdMtIj", "high_level_domain": "Biology", "subdomain": "Genetics", "correct": true, "completion_tokens": 1730, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 158, "record_id": "reczUoM8JsxU6pYxr", "high_level_domain": "Physics", "subdomain": "Astrophysics", "correct": true, "completion_tokens": 3888, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 159, "record_id": "reczjcMtrB1YGS2fO", "high_level_domain": "Physics", "subdomain": "Optics and Acoustics", "correct": true, "completion_tokens": 584, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 160, "record_id": "reczzzihL7btBH7RO", "high_level_domain": "Physics", "subdomain": "Relativistic Mechanics", "correct": false, "completion_tokens": 4894, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 161, "record_id": "rec0VuKUjt1SZ7NYv", "high_level_domain": "Physics", "subdomain": "Relativistic Mechanics", "correct": true, "completion_tokens": 1869, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 162, "record_id": "rec1oj2DveQWl9Rpw", "high_level_domain": "Chemistry", "subdomain": "Chemistry (general)", "correct": true, "completion_tokens": 18630, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 163, "record_id": "rec32C1ZEapBnCC0E", "high_level_domain": "Physics", "subdomain": "Astrophysics", "correct": true, "completion_tokens": 846, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 164, "record_id": "rec47oNPXudlTIk4y", "high_level_domain": "Chemistry", "subdomain": "Chemistry (general)", "correct": true, "completion_tokens": 2610, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 165, "record_id": "rec6sE2CRtD4drtHg", "high_level_domain": "Physics", "subdomain": "High-energy particle physics", "correct": true, "completion_tokens": 318, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 166, "record_id": "rec9W28HgpEUeUN8k", "high_level_domain": "Physics", "subdomain": "Quantum Mechanics", "correct": true, "completion_tokens": 2736, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 167, "record_id": "recAYkd96NNuNl1Ei", "high_level_domain": "Biology", "subdomain": "Genetics", "correct": false, "completion_tokens": 252, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 168, "record_id": "recBhnXrUyTJ6WHIR", "high_level_domain": "Physics", "subdomain": "Quantum Mechanics", "correct": true, "completion_tokens": 9678, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 169, "record_id": "recE2ihVfqEK4R9d0", "high_level_domain": "Physics", "subdomain": "Quantum Mechanics", "correct": true, "completion_tokens": 427, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 170, "record_id": "recGee5m84dg5FZkc", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 10853, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 171, "record_id": "recINGR1z01Fh1Z3A", "high_level_domain": "Physics", "subdomain": "Physics (general)", "correct": true, "completion_tokens": 540, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 172, "record_id": "recJpyGtGIsxulevT", "high_level_domain": "Physics", "subdomain": "Quantum Mechanics", "correct": true, "completion_tokens": 688, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 173, "record_id": "recLB0EkQ54bYVhnd", "high_level_domain": "Physics", "subdomain": "Physics (general)", "correct": true, "completion_tokens": 830, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 174, "record_id": "recMicVBcqy1xM1jq", "high_level_domain": "Physics", "subdomain": "Electromagnetism and Photonics", "correct": true, "completion_tokens": 821, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 175, "record_id": "recPIzpnuYpB4yvmp", "high_level_domain": "Physics", "subdomain": "Quantum Mechanics", "correct": true, "completion_tokens": 616, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 176, "record_id": "recRZjaElf8ft7xTq", "high_level_domain": "Physics", "subdomain": "Physics (general)", "correct": true, "completion_tokens": 2349, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 177, "record_id": "recReg13iV2HwJTaA", "high_level_domain": "Physics", "subdomain": "High-energy particle physics", "correct": true, "completion_tokens": 218, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 178, "record_id": "recRhwQwHijW0gCLo", "high_level_domain": "Physics", "subdomain": "Quantum Mechanics", "correct": true, "completion_tokens": 1500, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 179, "record_id": "recUc29lMDBEvurYo", "high_level_domain": "Physics", "subdomain": "Physics (general)", "correct": true, "completion_tokens": 1812, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 180, "record_id": "recVE8cUNHpHZIAvL", "high_level_domain": "Physics", "subdomain": "Astrophysics", "correct": true, "completion_tokens": 5946, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 181, "record_id": "recWXwn9v4IG9ZrM6", "high_level_domain": "Physics", "subdomain": "Condensed Matter Physics", "correct": true, "completion_tokens": 199, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 182, "record_id": "recXsYa3i2UhGF5fe", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 3510, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 183, "record_id": "recYCMJWH7IpcdqwE", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 4846, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 184, "record_id": "recatj4YXzbOaq3Ar", "high_level_domain": "Physics", "subdomain": "Quantum Mechanics", "correct": true, "completion_tokens": 125, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 185, "record_id": "recb80OwMgNnceA9t", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 17482, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 186, "record_id": "reccVBrYdwsB84fGy", "high_level_domain": "Physics", "subdomain": "Astrophysics", "correct": true, "completion_tokens": 20347, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 187, "record_id": "recfTlTMjZBuOducT", "high_level_domain": "Physics", "subdomain": "Physics (general)", "correct": true, "completion_tokens": 786, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 188, "record_id": "recgC4GJ8wUemlUQD", "high_level_domain": "Physics", "subdomain": "High-energy particle physics", "correct": true, "completion_tokens": 176, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 189, "record_id": "recixxJmdux0d8LZQ", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 1091, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 190, "record_id": "reckEnrOPFT9Ru7tW", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 1252, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 191, "record_id": "recoiTJPGUmzAkief", "high_level_domain": "Physics", "subdomain": "Electromagnetism and Photonics", "correct": true, "completion_tokens": 414, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 192, "record_id": "recwW1A85nfyQpReG", "high_level_domain": "Physics", "subdomain": "Astrophysics", "correct": true, "completion_tokens": 319, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 193, "record_id": "recwlwlcPvXVNPmvl", "high_level_domain": "Physics", "subdomain": "Physics (general)", "correct": true, "completion_tokens": 206, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 194, "record_id": "recyrk6XBVwugG5u8", "high_level_domain": "Physics", "subdomain": "Astrophysics", "correct": true, "completion_tokens": 4240, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 195, "record_id": "recywRj5a8EEjj2Ib", "high_level_domain": "Physics", "subdomain": "Physics (general)", "correct": true, "completion_tokens": 303, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 196, "record_id": "recz3MfYHPRhsEQkW", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 1109, "finish_reason": "stop"}
+{"epoch": 2, "q_idx": 197, "record_id": "reczkBiPPNrNN49Hp", "high_level_domain": "Chemistry", "subdomain": "Chemistry (general)", "correct": true, "completion_tokens": 625, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 0, "record_id": "rec06pnAkLOr2t2mp", "high_level_domain": "Physics", "subdomain": "Physics (general)", "correct": true, "completion_tokens": 292, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 1, "record_id": "rec0Arme2jcXQZnAW", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 1787, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 2, "record_id": "rec0wZvZgiz320KRs", "high_level_domain": "Physics", "subdomain": "Quantum Mechanics", "correct": true, "completion_tokens": 319, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 3, "record_id": "rec0yTRmO1o1xCA6H", "high_level_domain": "Physics", "subdomain": "Electromagnetism and Photonics", "correct": true, "completion_tokens": 1070, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 4, "record_id": "rec1zl5LvaatzGhFt", "high_level_domain": "Physics", "subdomain": "Quantum Mechanics", "correct": true, "completion_tokens": 252, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 5, "record_id": "rec260hNUCEj109Dj", "high_level_domain": "Physics", "subdomain": "Quantum Mechanics", "correct": true, "completion_tokens": 531, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 6, "record_id": "rec2UlKqC6RFHdcro", "high_level_domain": "Physics", "subdomain": "High-energy particle physics", "correct": true, "completion_tokens": 509, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 7, "record_id": "rec2ZTsqazBZ3LTWZ", "high_level_domain": "Biology", "subdomain": "Genetics", "correct": true, "completion_tokens": 5634, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 8, "record_id": "rec2fsnzUuvNtUYK8", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 12600, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 9, "record_id": "rec4JrWy7Il8ho5vk", "high_level_domain": "Physics", "subdomain": "Astrophysics", "correct": true, "completion_tokens": 223, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 10, "record_id": "rec4L69T0Y1AS4AFS", "high_level_domain": "Biology", "subdomain": "Molecular Biology", "correct": true, "completion_tokens": 4966, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 11, "record_id": "rec4UqStf9WUVif1f", "high_level_domain": "Physics", "subdomain": "High-energy particle physics", "correct": true, "completion_tokens": 456, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 12, "record_id": "rec4r4KWNLrT7g2kR", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 10271, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 13, "record_id": "rec527dNeEtWJrYNl", "high_level_domain": "Biology", "subdomain": "Molecular Biology", "correct": false, "completion_tokens": 4983, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 14, "record_id": "rec5eA17Qr1ucNLUf", "high_level_domain": "Physics", "subdomain": "Physics (general)", "correct": true, "completion_tokens": 472, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 15, "record_id": "rec5rjeLsEq5Fg7Oj", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 11470, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 16, "record_id": "rec7C06XOB2h298ue", "high_level_domain": "Chemistry", "subdomain": "Chemistry (general)", "correct": true, "completion_tokens": 264, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 17, "record_id": "rec7qmSnbud4FHSqL", "high_level_domain": "Physics", "subdomain": "Physics (general)", "correct": false, "completion_tokens": 2315, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 18, "record_id": "rec8nshandHARTkrg", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 3513, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 19, "record_id": "rec8y3ZrBOcLgNEkE", "high_level_domain": "Physics", "subdomain": "Quantum Mechanics", "correct": true, "completion_tokens": 158, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 20, "record_id": "rec9GugrngvsQR99A", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 1558, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 21, "record_id": "rec9ubQihAh6g9bft", "high_level_domain": "Chemistry", "subdomain": "Chemistry (general)", "correct": true, "completion_tokens": 7240, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 22, "record_id": "recA1i5ZAh0Uzclxp", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 6384, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 23, "record_id": "recAAJoHMW45Lv5je", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 1575, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 24, "record_id": "recBGxVySx1pkrO1i", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 849, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 25, "record_id": "recBXlqrZUCR897It", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 1843, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 26, "record_id": "recBtVK8rBVtIlXDq", "high_level_domain": "Biology", "subdomain": "Molecular Biology", "correct": true, "completion_tokens": 514, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 27, "record_id": "recCJJOeBGERaHYax", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 10145, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 28, "record_id": "recD8oX1KevFbl7bL", "high_level_domain": "Biology", "subdomain": "Genetics", "correct": true, "completion_tokens": 3338, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 29, "record_id": "recDDxpS9s8cwkqfq", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": false, "completion_tokens": 2900, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 30, "record_id": "recDj2Y2BbtV02Wv5", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": false, "completion_tokens": 3530, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 31, "record_id": "recDytVnNYZe2HuUU", "high_level_domain": "Physics", "subdomain": "High-energy particle physics", "correct": true, "completion_tokens": 6254, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 32, "record_id": "recEmTBhx2hgw6tPQ", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 12222, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 33, "record_id": "recFaL6j8UMhutXrc", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 7140, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 34, "record_id": "recG1ljJQcVy6CbSl", "high_level_domain": "Physics", "subdomain": "Physics (general)", "correct": true, "completion_tokens": 747, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 35, "record_id": "recGFKDUd8qgz81Zl", "high_level_domain": "Physics", "subdomain": "Astrophysics", "correct": true, "completion_tokens": 626, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 36, "record_id": "recGFNRVl1qBZGwyU", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 3678, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 37, "record_id": "recHVUd2DkoKfedJZ", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 2349, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 38, "record_id": "recI1ls9OXdxatHQn", "high_level_domain": "Physics", "subdomain": "Quantum Mechanics", "correct": true, "completion_tokens": 494, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 39, "record_id": "recIDiDKKrN61Auyr", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 181, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 40, "record_id": "recIIUynGGpsGEYuo", "high_level_domain": "Physics", "subdomain": "Relativistic Mechanics", "correct": true, "completion_tokens": 353, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 41, "record_id": "recIMcQfaQNa6vzsT", "high_level_domain": "Physics", "subdomain": "Astrophysics", "correct": true, "completion_tokens": 449, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 42, "record_id": "recINSFEYLCyyd08m", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 2043, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 43, "record_id": "recIOlKBsOeEcgkA1", "high_level_domain": "Biology", "subdomain": "Molecular Biology", "correct": true, "completion_tokens": 363, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 44, "record_id": "recIj8lR4tuDgrHou", "high_level_domain": "Physics", "subdomain": "Quantum Mechanics", "correct": true, "completion_tokens": 651, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 45, "record_id": "recIlghoOw5VbY4Zh", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 4917, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 46, "record_id": "recJJcOHhFeSaRpl4", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 867, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 47, "record_id": "recJZ3QEfRKjYw9a7", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 5974, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 48, "record_id": "recK9F5aqdaybl8bb", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 10918, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 49, "record_id": "recKcjTwONILZqHAX", "high_level_domain": "Physics", "subdomain": "High-energy particle physics", "correct": true, "completion_tokens": 1450, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 50, "record_id": "recKm6LNWykGapmCr", "high_level_domain": "Physics", "subdomain": "Electromagnetism and Photonics", "correct": true, "completion_tokens": 399, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 51, "record_id": "recKv4hFyNpViUXnL", "high_level_domain": "Physics", "subdomain": "Astrophysics", "correct": true, "completion_tokens": 2786, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 52, "record_id": "recL9MFV5zmdlle5T", "high_level_domain": "Chemistry", "subdomain": "Chemistry (general)", "correct": true, "completion_tokens": 1518, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 53, "record_id": "recLAgwx9vbgB5EHk", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 4439, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 54, "record_id": "recLSzwBUS3olCjhl", "high_level_domain": "Chemistry", "subdomain": "Chemistry (general)", "correct": true, "completion_tokens": 359, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 55, "record_id": "recLrRirj7iXoB0rU", "high_level_domain": "Physics", "subdomain": "Quantum Mechanics", "correct": true, "completion_tokens": 1379, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 56, "record_id": "recN4DY9Q5V03glmQ", "high_level_domain": "Physics", "subdomain": "Quantum Mechanics", "correct": true, "completion_tokens": 8362, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 57, "record_id": "recNAiPUKOulQbKVP", "high_level_domain": "Physics", "subdomain": "High-energy particle physics", "correct": true, "completion_tokens": 195, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 58, "record_id": "recNFJjE5PPTqVJGv", "high_level_domain": "Chemistry", "subdomain": "Chemistry (general)", "correct": true, "completion_tokens": 422, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 59, "record_id": "recNu3MXkvWUzHZr9", "high_level_domain": "Physics", "subdomain": "Relativistic Mechanics", "correct": true, "completion_tokens": 1082, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 60, "record_id": "recNuT2oSnO86bxOx", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 1725, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 61, "record_id": "recO3hvCWRGiG0odN", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 1536, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 62, "record_id": "recOYsaYs6RmtlTDy", "high_level_domain": "Physics", "subdomain": "Quantum Mechanics", "correct": true, "completion_tokens": 5868, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 63, "record_id": "recOkA2zsy4GSMD9R", "high_level_domain": "Chemistry", "subdomain": "Inorganic Chemistry", "correct": true, "completion_tokens": 2945, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 64, "record_id": "recOvqPKUtyy9ISA1", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 7337, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 65, "record_id": "recPL4ZPpVYxgMu57", "high_level_domain": "Physics", "subdomain": "High-energy particle physics", "correct": true, "completion_tokens": 456, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 66, "record_id": "recPSTGXK3P39yNYT", "high_level_domain": "Physics", "subdomain": "Quantum Mechanics", "correct": true, "completion_tokens": 242, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 67, "record_id": "recPzW1WqRnPs57D6", "high_level_domain": "Physics", "subdomain": "Quantum Mechanics", "correct": true, "completion_tokens": 1034, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 68, "record_id": "recQ8oxSY2aCwFRS8", "high_level_domain": "Physics", "subdomain": "High-energy particle physics", "correct": true, "completion_tokens": 680, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 69, "record_id": "recQiWOxhkXRz9NVE", "high_level_domain": "Chemistry", "subdomain": "Chemistry (general)", "correct": false, "completion_tokens": 7075, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 70, "record_id": "recRTiyaRymerDJ4y", "high_level_domain": "Physics", "subdomain": "Physics (general)", "correct": true, "completion_tokens": 279, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 71, "record_id": "recRgabRzMaEoBRcM", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 37583, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 72, "record_id": "recS48OsU6kVadBPW", "high_level_domain": "Physics", "subdomain": "Relativistic Mechanics", "correct": true, "completion_tokens": 288, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 73, "record_id": "recSBcGLPatKb3Ygu", "high_level_domain": "Physics", "subdomain": "Physics (general)", "correct": true, "completion_tokens": 401, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 74, "record_id": "recTs7qzfJs6kfLUK", "high_level_domain": "Biology", "subdomain": "Molecular Biology", "correct": true, "completion_tokens": 458, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 75, "record_id": "recUBgVlkKzcRPDdK", "high_level_domain": "Biology", "subdomain": "Molecular Biology", "correct": true, "completion_tokens": 4682, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 76, "record_id": "recUOePh79cp4T2Bg", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": false, "completion_tokens": 1474, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 77, "record_id": "recV1nqYQvpII94oC", "high_level_domain": "Physics", "subdomain": "Electromagnetism and Photonics", "correct": true, "completion_tokens": 802, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 78, "record_id": "recVEXvhYxAhELVqB", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 5382, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 79, "record_id": "recVvpD8miVjmmyfe", "high_level_domain": "Biology", "subdomain": "Molecular Biology", "correct": true, "completion_tokens": 59031, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 80, "record_id": "recWPMm91mGDLXONm", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 1050, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 81, "record_id": "recWxGU8Q4YReJ1tb", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 13175, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 82, "record_id": "recWzUUYBN0NuXO2k", "high_level_domain": "Chemistry", "subdomain": "Chemistry (general)", "correct": true, "completion_tokens": 557, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 83, "record_id": "recXsuOHRBLcyenF2", "high_level_domain": "Physics", "subdomain": "Physics (general)", "correct": true, "completion_tokens": 2049, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 84, "record_id": "recXvQ6gWAmyakrpD", "high_level_domain": "Physics", "subdomain": "Astrophysics", "correct": true, "completion_tokens": 2001, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 85, "record_id": "recYA3LPsCvF1fTMI", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 3980, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 86, "record_id": "recYOzCsevNz61Lyn", "high_level_domain": "Chemistry", "subdomain": "Chemistry (general)", "correct": true, "completion_tokens": 3585, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 87, "record_id": "recYt8xx80OTyDsL0", "high_level_domain": "Biology", "subdomain": "Molecular Biology", "correct": true, "completion_tokens": 239, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 88, "record_id": "recZ13cwgDQf9jRd9", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": false, "completion_tokens": 22748, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 89, "record_id": "recZSGUkn56v9kEp1", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 3861, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 90, "record_id": "recZWeueB7lSPR6wN", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": false, "completion_tokens": 14589, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 91, "record_id": "recZbxrocrxh9YENH", "high_level_domain": "Chemistry", "subdomain": "Chemistry (general)", "correct": true, "completion_tokens": 2270, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 92, "record_id": "recZdZxsN0AxDx0pB", "high_level_domain": "Biology", "subdomain": "Molecular Biology", "correct": true, "completion_tokens": 1090, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 93, "record_id": "recZt4x514UQNnsgy", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 7839, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 94, "record_id": "reca44yABeO2fx7UB", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 12495, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 95, "record_id": "recaXdGn3FAIkxLGM", "high_level_domain": "Physics", "subdomain": "Physics (general)", "correct": true, "completion_tokens": 885, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 96, "record_id": "recafnH3RRnMBXEb1", "high_level_domain": "Biology", "subdomain": "Molecular Biology", "correct": true, "completion_tokens": 218, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 97, "record_id": "recakFKZioXUuldcd", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 6866, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 98, "record_id": "recb2M22zaD3tL6Qc", "high_level_domain": "Chemistry", "subdomain": "Chemistry (general)", "correct": true, "completion_tokens": 1692, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 99, "record_id": "recb4cGsC6BJUCU3V", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 1377, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 100, "record_id": "reccOKzFNmyqeJ6ry", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 1831, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 101, "record_id": "reccVFW11Elovnf8T", "high_level_domain": "Biology", "subdomain": "Molecular Biology", "correct": true, "completion_tokens": 3109, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 102, "record_id": "recclFbsjbaiVVnnV", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": false, "completion_tokens": 9611, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 103, "record_id": "recdya6FuYraBU5Rh", "high_level_domain": "Physics", "subdomain": "Physics (general)", "correct": true, "completion_tokens": 1821, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 104, "record_id": "receYQxnUBvxPcvbQ", "high_level_domain": "Physics", "subdomain": "Astrophysics", "correct": true, "completion_tokens": 1923, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 105, "record_id": "receo3UUzRvWCqyfA", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 478, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 106, "record_id": "recf6ayQmL1SxKbvW", "high_level_domain": "Biology", "subdomain": "Molecular Biology", "correct": false, "completion_tokens": 310, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 107, "record_id": "recgI6tUQ7RLJRWGx", "high_level_domain": "Physics", "subdomain": "Quantum Mechanics", "correct": true, "completion_tokens": 257, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 108, "record_id": "recgM7o1tcc7tP778", "high_level_domain": "Physics", "subdomain": "Quantum Mechanics", "correct": true, "completion_tokens": 5500, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 109, "record_id": "recgXxEgllSGEpELP", "high_level_domain": "Physics", "subdomain": "Astrophysics", "correct": true, "completion_tokens": 3600, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 110, "record_id": "rechKl68Uc6H7vU0N", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 2232, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 111, "record_id": "rechgQucGlrnt8KRV", "high_level_domain": "Physics", "subdomain": "Quantum Mechanics", "correct": true, "completion_tokens": 612, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 112, "record_id": "rechtUKxC6G67H7Pr", "high_level_domain": "Chemistry", "subdomain": "Chemistry (general)", "correct": true, "completion_tokens": 465, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 113, "record_id": "recihePFulRgNKsIn", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 985, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 114, "record_id": "reciuppdQde4FGX1z", "high_level_domain": "Physics", "subdomain": "Physics (general)", "correct": true, "completion_tokens": 616, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 115, "record_id": "recjJ54TXc04enRkZ", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 9206, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 116, "record_id": "recjgMJaMxz4ESDF2", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 503, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 117, "record_id": "reck1zKeCssmN82Ga", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 3593, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 118, "record_id": "reck4G4xxv3YnpbtQ", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 6714, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 119, "record_id": "reckYqR92oJkqJXkE", "high_level_domain": "Physics", "subdomain": "Physics (general)", "correct": true, "completion_tokens": 253, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 120, "record_id": "reckl6PkaEMWM50yZ", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 3365, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 121, "record_id": "recl1UtgTVKishAq4", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 7008, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 122, "record_id": "recmI7EiLv72PxmYK", "high_level_domain": "Physics", "subdomain": "Relativistic Mechanics", "correct": true, "completion_tokens": 527, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 123, "record_id": "recmkvk6EFAmqyMxR", "high_level_domain": "Physics", "subdomain": "Relativistic Mechanics", "correct": true, "completion_tokens": 333, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 124, "record_id": "recmwwQJnx7ll7bqL", "high_level_domain": "Physics", "subdomain": "Quantum Mechanics", "correct": true, "completion_tokens": 288, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 125, "record_id": "recn3NhOhqAPLda16", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 1082, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 126, "record_id": "recnGEpF1srQpaqWq", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 2754, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 127, "record_id": "recnTTKdBzfuoZ7w7", "high_level_domain": "Biology", "subdomain": "Molecular Biology", "correct": true, "completion_tokens": 8843, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 128, "record_id": "recnawZPumSCLMVgp", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 2765, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 129, "record_id": "recnjViFrqlZNL3fY", "high_level_domain": "Physics", "subdomain": "Physics (general)", "correct": false, "completion_tokens": 1769, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 130, "record_id": "reco8WSc71p8zAv4q", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 18031, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 131, "record_id": "recooG6bivTUJpDBz", "high_level_domain": "Chemistry", "subdomain": "Chemistry (general)", "correct": true, "completion_tokens": 5120, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 132, "record_id": "recoy9ZLBsc7HIRBy", "high_level_domain": "Chemistry", "subdomain": "Chemistry (general)", "correct": true, "completion_tokens": 1483, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 133, "record_id": "recpJmTOXx6T48nDJ", "high_level_domain": "Chemistry", "subdomain": "Chemistry (general)", "correct": true, "completion_tokens": 5718, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 134, "record_id": "recpki12iG9RUGrz9", "high_level_domain": "Physics", "subdomain": "High-energy particle physics", "correct": true, "completion_tokens": 395, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 135, "record_id": "recqFDvYKKRmbnoUb", "high_level_domain": "Physics", "subdomain": "Electromagnetism and Photonics", "correct": true, "completion_tokens": 268, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 136, "record_id": "recqGD3fxPCI59vPQ", "high_level_domain": "Physics", "subdomain": "High-energy particle physics", "correct": true, "completion_tokens": 2710, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 137, "record_id": "recqLRu4BcJvlSANc", "high_level_domain": "Chemistry", "subdomain": "Chemistry (general)", "correct": true, "completion_tokens": 285, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 138, "record_id": "recr3VHM4zYf6dMFY", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 5221, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 139, "record_id": "recrHBEJJoDTV05JR", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 3138, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 140, "record_id": "recrNbtgTNoabJJi6", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 2754, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 141, "record_id": "recrs0kUo7Ua1xhKO", "high_level_domain": "Physics", "subdomain": "Quantum Mechanics", "correct": true, "completion_tokens": 87, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 142, "record_id": "recs3PLPUEMiqg4P8", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 2318, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 143, "record_id": "rect4iLrSfUwkNTno", "high_level_domain": "Physics", "subdomain": "High-energy particle physics", "correct": true, "completion_tokens": 643, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 144, "record_id": "rectXfsCM1dj4Kv2c", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 1472, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 145, "record_id": "rectlyG9pCAAuWhoB", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": false, "completion_tokens": 28982, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 146, "record_id": "recuYEkVjdVUwA3c0", "high_level_domain": "Physics", "subdomain": "High-energy particle physics", "correct": true, "completion_tokens": 691, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 147, "record_id": "recuyeuT5rQ6qDt8F", "high_level_domain": "Chemistry", "subdomain": "Chemistry (general)", "correct": false, "completion_tokens": 12155, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 148, "record_id": "recv7GsQg3f0fvB1f", "high_level_domain": "Chemistry", "subdomain": "Chemistry (general)", "correct": true, "completion_tokens": 511, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 149, "record_id": "recvZlMbpPz0yLDle", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 3225, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 150, "record_id": "recvlnu8BuLmXZhSX", "high_level_domain": "Physics", "subdomain": "Quantum Mechanics", "correct": true, "completion_tokens": 458, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 151, "record_id": "recw4rROcnHKNZhtK", "high_level_domain": "Biology", "subdomain": "Molecular Biology", "correct": true, "completion_tokens": 5596, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 152, "record_id": "recxTy0x7M6T9ikc0", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 2881, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 153, "record_id": "recxsX66ktJ1Lwt4f", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 446, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 154, "record_id": "recyPffUDqC2k7ZZO", "high_level_domain": "Physics", "subdomain": "Quantum Mechanics", "correct": true, "completion_tokens": 304, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 155, "record_id": "recyl3usDqb7ruXJx", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 3525, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 156, "record_id": "recypVp2NmPlBKVTp", "high_level_domain": "Biology", "subdomain": "Molecular Biology", "correct": true, "completion_tokens": 158, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 157, "record_id": "reczQ4I0VpENdMtIj", "high_level_domain": "Biology", "subdomain": "Genetics", "correct": true, "completion_tokens": 2115, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 158, "record_id": "reczUoM8JsxU6pYxr", "high_level_domain": "Physics", "subdomain": "Astrophysics", "correct": true, "completion_tokens": 2225, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 159, "record_id": "reczjcMtrB1YGS2fO", "high_level_domain": "Physics", "subdomain": "Optics and Acoustics", "correct": true, "completion_tokens": 487, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 160, "record_id": "reczzzihL7btBH7RO", "high_level_domain": "Physics", "subdomain": "Relativistic Mechanics", "correct": false, "completion_tokens": 4181, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 161, "record_id": "rec0VuKUjt1SZ7NYv", "high_level_domain": "Physics", "subdomain": "Relativistic Mechanics", "correct": true, "completion_tokens": 2601, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 162, "record_id": "rec1oj2DveQWl9Rpw", "high_level_domain": "Chemistry", "subdomain": "Chemistry (general)", "correct": true, "completion_tokens": 27825, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 163, "record_id": "rec32C1ZEapBnCC0E", "high_level_domain": "Physics", "subdomain": "Astrophysics", "correct": true, "completion_tokens": 664, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 164, "record_id": "rec47oNPXudlTIk4y", "high_level_domain": "Chemistry", "subdomain": "Chemistry (general)", "correct": true, "completion_tokens": 6122, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 165, "record_id": "rec6sE2CRtD4drtHg", "high_level_domain": "Physics", "subdomain": "High-energy particle physics", "correct": true, "completion_tokens": 402, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 166, "record_id": "rec9W28HgpEUeUN8k", "high_level_domain": "Physics", "subdomain": "Quantum Mechanics", "correct": true, "completion_tokens": 2529, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 167, "record_id": "recAYkd96NNuNl1Ei", "high_level_domain": "Biology", "subdomain": "Genetics", "correct": false, "completion_tokens": 406, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 168, "record_id": "recBhnXrUyTJ6WHIR", "high_level_domain": "Physics", "subdomain": "Quantum Mechanics", "correct": true, "completion_tokens": 10680, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 169, "record_id": "recE2ihVfqEK4R9d0", "high_level_domain": "Physics", "subdomain": "Quantum Mechanics", "correct": true, "completion_tokens": 366, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 170, "record_id": "recGee5m84dg5FZkc", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 5351, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 171, "record_id": "recINGR1z01Fh1Z3A", "high_level_domain": "Physics", "subdomain": "Physics (general)", "correct": true, "completion_tokens": 887, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 172, "record_id": "recJpyGtGIsxulevT", "high_level_domain": "Physics", "subdomain": "Quantum Mechanics", "correct": true, "completion_tokens": 768, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 173, "record_id": "recLB0EkQ54bYVhnd", "high_level_domain": "Physics", "subdomain": "Physics (general)", "correct": true, "completion_tokens": 1207, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 174, "record_id": "recMicVBcqy1xM1jq", "high_level_domain": "Physics", "subdomain": "Electromagnetism and Photonics", "correct": true, "completion_tokens": 2223, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 175, "record_id": "recPIzpnuYpB4yvmp", "high_level_domain": "Physics", "subdomain": "Quantum Mechanics", "correct": true, "completion_tokens": 698, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 176, "record_id": "recRZjaElf8ft7xTq", "high_level_domain": "Physics", "subdomain": "Physics (general)", "correct": true, "completion_tokens": 2615, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 177, "record_id": "recReg13iV2HwJTaA", "high_level_domain": "Physics", "subdomain": "High-energy particle physics", "correct": true, "completion_tokens": 298, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 178, "record_id": "recRhwQwHijW0gCLo", "high_level_domain": "Physics", "subdomain": "Quantum Mechanics", "correct": true, "completion_tokens": 1465, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 179, "record_id": "recUc29lMDBEvurYo", "high_level_domain": "Physics", "subdomain": "Physics (general)", "correct": true, "completion_tokens": 2519, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 180, "record_id": "recVE8cUNHpHZIAvL", "high_level_domain": "Physics", "subdomain": "Astrophysics", "correct": true, "completion_tokens": 5658, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 181, "record_id": "recWXwn9v4IG9ZrM6", "high_level_domain": "Physics", "subdomain": "Condensed Matter Physics", "correct": true, "completion_tokens": 102, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 182, "record_id": "recXsYa3i2UhGF5fe", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 4593, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 183, "record_id": "recYCMJWH7IpcdqwE", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 3634, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 184, "record_id": "recatj4YXzbOaq3Ar", "high_level_domain": "Physics", "subdomain": "Quantum Mechanics", "correct": true, "completion_tokens": 123, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 185, "record_id": "recb80OwMgNnceA9t", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 10091, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 186, "record_id": "reccVBrYdwsB84fGy", "high_level_domain": "Physics", "subdomain": "Astrophysics", "correct": false, "completion_tokens": 26244, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 187, "record_id": "recfTlTMjZBuOducT", "high_level_domain": "Physics", "subdomain": "Physics (general)", "correct": true, "completion_tokens": 1059, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 188, "record_id": "recgC4GJ8wUemlUQD", "high_level_domain": "Physics", "subdomain": "High-energy particle physics", "correct": true, "completion_tokens": 162, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 189, "record_id": "recixxJmdux0d8LZQ", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 1803, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 190, "record_id": "reckEnrOPFT9Ru7tW", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 1355, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 191, "record_id": "recoiTJPGUmzAkief", "high_level_domain": "Physics", "subdomain": "Electromagnetism and Photonics", "correct": true, "completion_tokens": 368, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 192, "record_id": "recwW1A85nfyQpReG", "high_level_domain": "Physics", "subdomain": "Astrophysics", "correct": true, "completion_tokens": 278, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 193, "record_id": "recwlwlcPvXVNPmvl", "high_level_domain": "Physics", "subdomain": "Physics (general)", "correct": true, "completion_tokens": 242, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 194, "record_id": "recyrk6XBVwugG5u8", "high_level_domain": "Physics", "subdomain": "Astrophysics", "correct": true, "completion_tokens": 2659, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 195, "record_id": "recywRj5a8EEjj2Ib", "high_level_domain": "Physics", "subdomain": "Physics (general)", "correct": true, "completion_tokens": 381, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 196, "record_id": "recz3MfYHPRhsEQkW", "high_level_domain": "Chemistry", "subdomain": "Organic Chemistry", "correct": true, "completion_tokens": 853, "finish_reason": "stop"}
+{"epoch": 3, "q_idx": 197, "record_id": "reczkBiPPNrNN49Hp", "high_level_domain": "Chemistry", "subdomain": "Chemistry (general)", "correct": true, "completion_tokens": 569, "finish_reason": "stop"}

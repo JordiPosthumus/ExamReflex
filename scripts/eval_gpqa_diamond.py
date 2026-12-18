@@ -4,8 +4,8 @@
 Evaluates any local `sushi` (Apple Silicon Mac) or `vLLM` (CUDA) OpenAI-compatible `/v1/chat/completions`
 endpoint at `effort = 75` (`reasoning_effort = "high"`), `temperature = 1.0`, `top_p = 1.0`, `max_tokens = 65536`,
 using a fixed deterministic per-(question, epoch) option permutation (`seed = 20261206 + q_idx * 1009 + ep * 37`)
-and resumable `samples.jsonl` checkpointing, then automatically prints the `GPQA Transferable` vs. `GPQA Arcane`
-breakdown.
+and resumable `samples.jsonl` checkpointing, then automatically prints Rein et al.'s official
+`High-level domain` (`Physics`, `Chemistry`, `Biology`) and `Subdomain` breakdown.
 
 Usage:
   python3 scripts/eval_gpqa_diamond.py --server http://127.0.0.1:8000 --arm my_sc_1pass --concurrency 8
@@ -28,7 +28,7 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 GPQA_URL = "https://openaipublic.blob.core.windows.net/simple-evals/gpqa_diamond.csv"
 CACHE_CSV = REPO_ROOT / "bench_cache" / "gpqa_diamond.csv"
 
-import score_gpqa_transferable_vs_arcane as Scorer  # noqa: E402
+import score_gpqa_domains as Scorer  # noqa: E402
 
 QUERY_TEMPLATE = (
     "Answer the following multiple choice question. The last line of your response should be of the "
@@ -213,9 +213,9 @@ async def run_eval(
 
         await asyncio.gather(*(_worker(it) for it in todo))
 
-    mf_items = Scorer.load_and_verify_manifest()
-    report = Scorer.score_outcomes(samples_p, mf_items)
-    (out_dir / "transferable_vs_arcane_summary.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    mf_items = Scorer.load_metadata()
+    report = Scorer.score_single(samples_p, mf_items)
+    (out_dir / "domain_summary.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(report, indent=2))
 
 
@@ -227,7 +227,7 @@ def run_self_test() -> None:
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description="Evaluate GPQA Diamond (Transferable vs. Arcane) against an OpenAI endpoint.")
+    ap = argparse.ArgumentParser(description="Evaluate GPQA Diamond (official Rein et al. domains) against an OpenAI endpoint.")
     ap.add_argument("--self-test", action="store_true")
     ap.add_argument("--server", default="http://127.0.0.1:8000")
     ap.add_argument("--model", default="")
