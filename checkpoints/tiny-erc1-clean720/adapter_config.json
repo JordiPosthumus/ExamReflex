@@ -1,0 +1,32 @@
+{
+  "r": 32,
+  "rank": 32,
+  "lora_alpha": 64.0,
+  "lora_scale": 2.0,
+  "fan_in_fan_out": false,
+  "adapter_layers": [
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37
+  ],
+  "target_modules": [
+    "shexp_w2",
+    "wkv",
+    "wo_b",
+    "wq_a",
+    "wq_b"
+  ],
+  "adapter_sha256": "799ae05da3b626ad55a54be191968a31d9652f2a49daaa9d89803d37bde334f3",
+  "source_export": "erc1-clean720-tiny",
+  "training": {
+    "source": "runs/erc1_1214_clean720_unbraked_cosine_tiny/ckpt/step-000240/loop",
+    "loop_sha256": "a349da59422756fa5d4303496fbf14647cafde4e24e977ec835d026cd8c7c6f5",
+    "step": 240,
+    "zeroed": false
+  }
+}

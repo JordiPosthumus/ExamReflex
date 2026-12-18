@@ -2,8 +2,11 @@ __pycache__/
 *.py[cod]
 .DS_Store
 .venv/
+.pytest_cache/
 runs/
 b20_entries/
+b30_cache/
 stq-model/
 bench_cache/
 *.tmp
+

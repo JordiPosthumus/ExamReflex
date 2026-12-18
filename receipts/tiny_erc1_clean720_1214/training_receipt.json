@@ -1,0 +1,25 @@
+{
+  "preset": "clean720-1214",
+  "cum_sup": 720,
+  "ret_direct": 120,
+  "ret_think": 120,
+  "total_steps": 240,
+  "lr_schedule": "cosine",
+  "selected_step": 240,
+  "stock_step0_nll": 0.403775,
+  "val_nlls": {
+    "0": 0.403775,
+    "60": 0.402504,
+    "120": 0.401256,
+    "180": 0.40071,
+    "240": 0.400454
+  },
+  "best_val_ruler_45_nll": 0.400454,
+  "trained_at": "2026-12-18 04:39:26",
+  "checkpoint": "checkpoints/tiny-erc1-clean720",
+  "adapter_sha256": "799ae05da3b626ad55a54be191968a31d9652f2a49daaa9d89803d37bde334f3",
+  "base_model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+  "active_lora_params": 17104896,
+  "params": 17391616,
+  "layers": "L30-37 (single-pass control, r=32, scale=2.0, L0-29 & L38-39 frozen)"
+}

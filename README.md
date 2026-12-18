@@ -8,7 +8,7 @@ Open-source weights, datasets, pre-registered `GPQA Transferable` vs. `GPQA Arca
 > 1. **Stage 1 — Recurrent-Depth Loop SFT & Stage-2 DPO (`AC-5` → `AC-7.1`):** [`dsv41-loop-train`](https://github.com/JordiPosthumus/dsv41-loop-train) & [`spark-ds41f-loop-data`](https://github.com/JordiPosthumus/spark-ds41f-loop-data) — our initial recurrent-depth loop adapters and datasets building on Jason Titus's `mlx-stq-trainer` and Christopher Owen's `spark-ds41f` PR #1357.
 > 2. **Stage 2 — Causal Single-Pass Falsification & `GPQA` Exam-Reflex Split (`SC1` / `SC2`, *below*):** Proving a pure single-pass `17.39M`-parameter `L30–37` LoRA (`80%` frozen, zero loop, zero DPO) matches or beats the `31M–63M` looped stacks.
 > 3. **Stage 3 — The 24-Rollout Optimal Trace-Length Database (`SC5`, *Phase II below*):** Replacing global shortest-of-N selection with empirical per-task `PASS`-vs-`FAIL` reasoning floors (`mastered_pure_reflex`, `overthinking_spiral`, `underthinking_floor`), plus `SC5-Dawn-Pilot` (`39`-row single-pass sanity check: `16/19` `Agentic19`, `16/16` `DSH + Hermes` @ `-14.8%` tokens, `17/20` `LCB v6 Hard-20` with `5/5` LeetCode Hard).
-> 4. **Stage 4 — `TinyERC1` on `DeepSeek-V4.1-Flash-1214` (*Phase III below*):** Rebasing onto `DeepSeek-V4.1-Flash-1214` (`338` 24-rollout distributions) with our 5-Bar Left-Edge + 4-Pass Safe Plateau selector. Even at `20%` of target dataset scale (`180` rows, `72` steps), **`TinyERC1`** (`checkpoints/tiny-erc1`, `17.39M` single-pass `L30–37` LoRA) lifts `Agentic19` from **`16/19` (`84.2%`) → `18/19` (`94.7%`)** while cutting median tokens **`-35.5%`** (`-17.6%` mean), holds `24/24` on `GroundedFaith-Hard24` (`-5.0%` tokens) & `21/24` Direct (`0.0%` drift) & `16/16` `DSH + Hermes 16`, and hits `17/20` on `LCB v6 Hard-20` (`5/5` LeetCode Hard, `-26.5%` median tokens, `20.9k–25.5k` deep-search solves intact), paving the way for full `900`-row **`TinyERC1`**, **`NanoERC1`** (`8.70M`), and **`PicoERC1`** (`4.35M`).
+> 4. **Stage 4 — `TinyERC1` on `DeepSeek-V4.1-Flash-1214` & Native `spark-ds41f` `"ultra"` Bundle (*Phase III below*):** Rebasing onto `DeepSeek-V4.1-Flash-1214` across **`1,091` 24-rollout distributions** (`data/erc1_1214_optimal_trace_length_db.jsonl`) with our 5-Bar Left-Edge + 4-Pass Safe Plateau selector, single-pass stratified Cosine training (`720` SUP + `240` Stock RET), and `K2` interior `<think>` + tail Teacher-KL retention anchoring. Ships the official flat native `spark-ds41f` `"ultra"` checkpoint (`checkpoints/tiny-erc1-clean720`, plus archived developmental WSD ablations `checkpoints/tiny-erc1` and `checkpoints/tiny-erc1-t360`) alongside a **1-command from-scratch reproduction kit** for both **DGX Spark GB10 CUDA (`PyTorch Boundary-30`)** and **Apple Silicon (`MLX Boundary-20`)**.
 
 ---
 
@@ -79,21 +79,34 @@ python3 scripts/exam_reflex_generator.py --self-test
 
 ---
 
-## Phase III (`ERC1` on `1214`): `TinyERC1` Pilot & The `NanoERC1` / `PicoERC1` Pipeline
+## Phase III (`TinyERC1` / `"Ultra"` on `1214`): Native `spark-ds41f` Adapter & `1,091`-Task Database
 
-When `deepseek-ai/DeepSeek-V4.1-Flash-1214` arrived, `338` fresh 24-rollout distributions (`data/erc1_1214_optimal_trace_length_db.jsonl`) revealed a sharp split relative to `1017`: single-turn code and math compressed cleanly (`-55.3%` and `-24.6%` median `<think>`), whereas multi-file repositories dropped their shortest-pass floor by `-67.9%` (`710t → 228t` via native `0`-token tool reflexes) while leaving their right-hand overthinking tail intact — **doubling intra-question spread from `7.26×` to `17.99×` (`80.15×` at p90)**.
+Scaling onto `deepseek-ai/DeepSeek-V4.1-Flash-1214` across **`1,091` 24-rollout distributions** (`data/erc1_1214_optimal_trace_length_db.jsonl`, `913` accepted SFT tasks across `mt_multifile_repos`, `mt_tool_workflows`, `mt_solidcraft_cad`, `st_comp_code`, `st_comp_math`, and `st_classic_lit`, `-55.5%` median `<think>` compression, `4.91×` median spread) revealed two critical laws:
+- **Closed-loop vs. open-loop target selection:** Closed-loop multi-turn tool & CAD tasks benefit from shortest eligible plateau selection (`<= 4,500t` per turn, `0` tool errors), whereas open-loop single-turn competitive code & olympiad math preserve internal counterexample falsification when selected at `p30` (`30th` percentile of clean passes) and paired with `K2` independently normalized tail (`128`-tok, weight `1.0`) + evenly-strided interior `<think>` (`192`-tok, weight `0.50`) Teacher-KL retention rows (`--lam-kl 0.25`).
+- **Why we retrained cleanly from scratch (`TinyERC1` = `Clean-720`):** Our initial streaming `WSD` (`Warmup–Stable–Decay`) experiments (`T180`, `T360`, and an over-stepped `T540` at `||BA||_F = 0.345`) taught us that chronological streaming tranches skew difficulty across training steps and that the downstream displacement sweet spot sits at `||BA||_F ≈ 0.26–0.28`. Retraining **`TinyERC1`** cleanly from zero in a single stratified `240`-step Cosine pass (`720` Latin-square stratified SUP + `240` Stock `1214` RET = `960` rows, `seed = 20261217`, landing on `||BA||_F = 0.2802` and held-out `val_ruler_45` `ΔNLL = -0.00333`) matched `T360` to the decimal place on 475 matched `GPQA Diamond` rollouts (`92.63%` vs. `92.63%`, `10W / 10L`) while delivering full 1-command from-scratch reproducibility.
 
-Using our two-rule trace selector (**Rule 1:** 5-bar left-edge green → `#1` shortest clean pass; **Rule 2:** left-edge failure → interior of first `>= 4`-pass safe plateau), we trained **`TinyERC1`** (`checkpoints/tiny-erc1`, `17,391,616` params, `L30–37` `r = 32` single-pass LoRA, `72` WSD+cooldown steps on our first `180` 24-rollout winners + `60` Direct retention rows):
+**`TinyERC1`** (`checkpoints/tiny-erc1-clean720`, Hugging Face [`JordiHugging/DeepSeek-V4.1-Flash-1214-TinyERC1`](https://huggingface.co/JordiHugging/DeepSeek-V4.1-Flash-1214-TinyERC1) @ `90d5ec3fccc37538a81ef84ca7a8e293e1696e21`, `adapter_sha256: 799ae05da3b626ad55a54be191968a31d9652f2a49daaa9d89803d37bde334f3`) uses the **`17.39M` control-equivalent (`17.10M` active LoRA)** single-pass `L30–37` architecture (`r = 32`, `lora_alpha = 64.0`, `scale = 2.0`, `L0–29` & `L38–39` `100%` frozen) and loads directly into **[`christopherowen/spark-ds41f`](https://github.com/christopherowen/spark-ds41f)** (`candidate-86` `"deepseek-v4.1-flash-ultra"` & `candidate-85+` native TileLang `"lora"` block, `0-ULP` Stock isolation, `~1.00×` per-token decode parity):
 
-| Held-Out Suite (`effort = high`) | Stock `DeepSeek-V4.1-Flash-1214` | **`TinyERC1` (`17.39M`, `T180` Pilot)** | Stock `1214` Avg *(Med)* Tokens | **`TinyERC1` Avg *(Med)* Tokens** | Delta & Outcome |
-|---|---:|---:|---:|---:|---|
-| **`Agentic19` Multi-File Repo Bugfix** | `16 / 19` (`84.2%`) | **`18 / 19` (`94.7%`, `19/19` clean)** | `8,848` *(`8,165`)* | **`7,291` *(`5,266`)* ** | **`+10.5 pp` · `-17.6%` avg / `-35.5%` med tok · `0` tool errors** |
-| **`DSH + Hermes 16` Tool Workflows** | `16 / 16` (`100.0%`) | **`16 / 16` (`100.0%`)** | `1,358` | `1,408` | `+3.7%` avg tok (`100%` pass, `0` causal-batch errors) |
-| **`GroundedFaith-Hard24` (`Think`)** | `24 / 24` (`100.0%`) | **`24 / 24` (`100.0%`)** | `302` | **`287`** | **`-5.0%` avg tok · `0` hallucinations** |
-| **`GroundedFaith-Hard24` (`Direct`)** | `21 / 24` (`87.5%`) | **`21 / 24` (`87.5%`)** | `48` | **`48`** | **`0.0%` drift** (Direct mode bit-level stable) |
-| **`LiveCodeBench v6` `hard20_disjoint`** | `18 / 20` (`90.0%`) | **`17 / 20` (`85.0%`, `5/5` LC Hard)** | `7,846` *(`5,079`)* | `9,441` *(`3,731`)* | **`-26.5%` med tok · `0` caps · `20.9k` & `25.5k` deep search intact** |
+| Evaluation Suite (`effort = 75`) | Stock `DeepSeek-V4.1-Flash-1214` | **`TinyERC1` (`checkpoints/tiny-erc1-clean720`)** | *Early WSD Ablations (`T180` / `T360`)* | Outcome (`TinyERC1` vs. Stock `1214`) |
+|---|---:|---:|---:|---:|
+| **`GPQA Diamond` 4-Epoch Paired** *(`792 / 792` Qs, `T=1.0`)* | `89.65% ± 1.83%` (`3,852t` mean) | **`92.05% ± 1.71%` (`3,772t` mean)** | *`T360`: `92.63%` @ `475/792` (tied `440` vs `440`)* | **`+2.40 pp` (`p = 0.0043`, `30W / 11L`, `175` vs `162` `4/4` Qs)** |
+| **`LiveCodeBench v6` `hard20_disjoint`** *(`4` seeds `= 80` Qs, `64k`, `T=1.0`)* | `18 / 20` (`5,079t` med, Seed 42) | **`68 / 80` (`85.0%`, `4,469.5t` med, `20/20` LC Hard)** | *`T180`: `17/20` · `T360`: `18/20` (`6,156t` med)* | **`100%` LeetCode Hard (`5/5` × 4 seeds) · `-12.0%` med tok · `16/20` `4/4`** |
+| **`Agentic19` Multi-File Repo Bugfix** *(Med Tok)* | `16 / 19` (`8,165t` med, `1` tool err) | **`16 / 19` (`5,489t` med, `0` tool err)** | *`T180`: `18/19` · `T360`: `17/19` (`5,092t` med)* | **`-32.8%` med / `-19.9%` mean tok · `100%` valid tools** |
+| **`DSH + Hermes 16` Tool Workflows** *(Mean Tok)* | `16 / 16` (`1,358t` mean) | **`16 / 16` (`1,032t` mean)** | *`T180`: `16/16` · `T360`: `16/16` (`1,018t`)* | **`100%` pass · `-24.0%` tokens · `0.81×` completion time** |
+| **`GroundedFaith-Hard24` (`Think`)** *(Mean Tok)* | `24 / 24` (`302t` mean) | **`24 / 24` (`245t` mean)** | *`T180`: `24/24` · `T360`: `24/24` (`242t`)* | **`0` hallucinations · `-18.9%` tokens · `0.71×` completion time** |
+| **`GroundedFaith-Hard24` (`Direct`)** *(Mean Tok)* | `21 / 24` (`48.1t` mean) | **`21 / 24` (`48.0t` mean)** | *`T180`: `21/24` · `T360`: `21/24` (`47.9t`)* | **`0.0%` Direct-mode drift** |
 
-**Next in the `ERC1` Pipeline:** Scaling from `180 → 900` 24-rollout tasks across all 5 cross-pollinating domains (`mt_multifile_repos`, `mt_tool_workflows`, `mt_solidcraft_cad`, `st_comp_code`, `st_comp_math`) with `<= 32k` deep-search single-turn retention anchors, followed by **`NanoERC1`** (`8.70M`, `r = 16`, `L30–37`) and **`PicoERC1`** (`4.35M`, `r = 8`, `L30–37`).
+### 4-Epoch Paired `GPQA Diamond` Breakdown (`792 / 792` Samples @ `effort = 75`, `temp = 1.0`)
+
+Across `4` complete independent epochs (`198 questions × 4 = 792` paired samples with identical per-(question, epoch) option permutations and `0` science questions in training), **`TinyERC1` lifts `GPQA Diamond` by `+2.40 pp` (`95% CI: [+1.14, +3.79] pp`, exact two-sided McNemar `p = 0.0043`, `30` wins vs. `11` losses)**:
+
+| Official `GPQA Diamond` Cohort (`4` Epochs) | Rollouts (`4 × Q`) | Stock `1214` | **`TinyERC1` (`Clean-720`)** | Delta vs. Stock `1214` | Mean / Median Tokens (`TinyERC1` vs. Stock) |
+|---|---:|---:|---:|---:|---:|
+| **`GPQA-Transferable` (9 First-Principles Subdomains)** | **`384` (`4 × 96`)** | `354 / 384` (`92.19%`) | **`356 / 384` (`92.71%`)** | **`+0.52 pp`** | `2,172t` / `788t` *(vs. `2,236t` / `717t`)* |
+| ↳ *Quantum Mechanics Alone* | `100` (`4 × 25`) | `98 / 100` (`98.00%`) | **`100 / 100` (`100.00%`)** | **`+2.00 pp` (`100%`)** | **`512.5t` med** *(vs. `522.5t` med)* |
+| **`GPQA-Arcane` (4 Pathway / Nomenclature Subdomains)** | **`408` (`4 × 102`)** | `356 / 408` (`87.25%`) | **`373 / 408` (`91.42%`)** | **`+4.17 pp` (`+17` wins)** | `5,278t` / `2,922.5t` *(vs. `5,374t` / `2,997t`)* |
+| ↳ *Organic Chemistry Alone* | `292` (`4 × 73`) | `253 / 292` (`86.64%`) | **`265 / 292` (`90.75%`)** | **`+4.11 pp` (`+12` wins)** | `6,252t` / `3,503.5t` *(vs. `6,344t` / `3,499t`)* |
+| **All `GPQA Diamond` (`4` Complete Epochs)** | **`792` (`4 × 198`)** | `710 / 792` (`89.65%`) | **`729 / 792` (`92.05%`)** | **`+2.40 pp` (`p = 0.0043`)** | **`3,772t` mean (`-2.1%`) · `175` vs. `162` `4/4` Qs** |
 
 ---
 
@@ -102,10 +115,15 @@ Using our two-rule trace selector (**Rule 1:** 5-bar left-edge green → `#1` sh
 ```text
 ExamReflex/
 ├── checkpoints/
-│   ├── simple-candidate-1/                      # Verified SC1 17.39M 1-Pass LoRA for 1017 (L30-37, r=32)
-│   └── tiny-erc1/                               # Verified TinyERC1 17.39M 1-Pass LoRA for 1214 (T180 Pilot)
+│   ├── tiny-erc1-clean720/                      # Native spark-ds41f L30-37 r=32 LoRA (240-step Cosine, sha256: 799ae05d...)
+│   ├── tiny-erc1-t360/                          # Native spark-ds41f L30-37 r=32 LoRA (132-step WSD, sha256: a1827fb4...)
+│   ├── tiny-erc1/                               # Split sushi/MLX 1-Pass LoRA for 1214 (T180 Pilot)
+│   └── simple-candidate-1/                      # Split sushi/MLX 1-Pass LoRA for 1017 (SC1)
 ├── data/
-│   ├── erc1_1214_optimal_trace_length_db.jsonl  # 338-task 24-rollout 1214 Optimal Trace-Length Database
+│   ├── clean720_1214_train.jsonl.gz             # Clean-720 1214 training set (720 stratified SUP + 240 Stock 1214 RET)
+│   ├── t360_1214_train.jsonl.gz                 # T360 1214 WSD training set (360 SUP + 120 Stock 1214 RET)
+│   ├── val_ruler_45_1214.jsonl.gz               # Immutable 45-task held-out validation ruler for 1214
+│   ├── erc1_1214_optimal_trace_length_db.jsonl  # 1,091-task 24-rollout 1214 Optimal Trace-Length Database
 │   ├── tiny_erc1_t180_train.jsonl.gz            # TinyERC1 T180 training set (180 24-try winners + 60 Direct RET)
 │   ├── tiny_erc1_t180_conversations.jsonl.gz    # 180 human-readable OpenAI messages+tools TinyERC1 traces
 │   ├── optimal_trace_length_db_v1_seed.jsonl    # 66-task 24-rollout 1017 Q1..Q4 Optimal Trace-Length DB seed
@@ -114,40 +132,135 @@ ExamReflex/
 │   ├── sc1_goldilocks300_train.jsonl.gz         # SC1 training set (300 Goldilocks + 96 Stock retention rows)
 │   ├── sc2_pure_stock_train.jsonl.gz            # SC2 100% Pure-Stock @ temp=1.0 training set (304 Goldilocks + 96 ret)
 │   ├── sc2_multiturn_conversations.jsonl.gz     # 59 human-readable OpenAI messages+tools Pure-Stock Goldilocks traces
-│   └── manifests/                               # Dataset provenance & two-sided filter rejection counts
+│   └── manifests/
+│       ├── clean720_1214_manifest.json          # Clean-720 SHA-256 digests, stratification & 6-suite 13-gram seal
+│       ├── t360_1214_manifest.json              # T360 SHA-256 digests, tranche provenance & 6-suite 13-gram seal
+│       ├── sc1_goldilocks300_manifest.json      # SC1 provenance & filter rejection counts
+│       └── sc2_pure_stock_manifest.json         # SC2 Pure-Stock provenance & filter rejection counts
 ├── receipts/
 │   ├── stock_1214/                              # Unmodified DeepSeek-V4.1-Flash-1214 Simple Evals scorecard
+│   ├── tiny_erc1_clean720_1214/                 # Clean-720 val_ruler_45 loss curve & SHA-256 training receipt
+│   ├── tiny_erc1_t360_1214/                     # T360 WSD trunk + cooldown val_ruler_45 training receipt
 │   ├── tiny_erc1_1214/                          # TinyERC1 (T180 Pilot) Simple Evals & 72-step training receipts
+│   ├── stock_t1/                                # Unmodified 1017 GPQA Diamond outcomes
 │   └── sc1_1pass/                               # SC1 scorecard, 288-step MLX loss curve & 198-Q GPQA outcomes
 └── scripts/
+    ├── reproduce_from_scratch.py                # 1-command end-to-end driver (SHA-256 + 13-gram + CUDA/MLX + verify)
+    ├── train_exam_reflex_pytorch.py             # Self-contained PyTorch / CUDA (DGX Spark GB10) Boundary-30 trainer
+    ├── train_exam_reflex_lora.py                # Apple Silicon MLX Boundary-20 single-pass trainer + native exporter
+    ├── export_spark_ds41f_lora.py               # Split core/coda or PyTorch LoRA -> spark-ds41f flat bundle converter
     ├── optimal_trace_length_db.py               # 24-rollout Q1..Q4 quartile, L_floor(Q) & 3-regime optimal selector
     ├── exam_reflex_generator.py                 # Uncapped-turn staged 24-try Pure-Stock generator & DB builder
-    ├── filter_goldilocks.py                     # Step 2: Two-sided Goldilocks band & multi-turn empty-think guard
-    ├── decontam_13gram.py                       # Step 3: Exact 13-gram benchmark decontamination filter
-    ├── train_exam_reflex_lora.py                # Step 4: 1-command single-pass L30-37 r=32 trainer & exporter
-    ├── score_gpqa_transferable_vs_arcane.py     # Step 5: Deterministic 9-vs-4 Subdomain partitioner & bootstrap scorer
+    ├── filter_goldilocks.py                     # Two-sided Goldilocks band & multi-turn empty-think guard
+    ├── decontam_13gram.py                       # Exact 13-gram benchmark decontamination filter & verifier
+    ├── score_gpqa_transferable_vs_arcane.py     # Deterministic 9-vs-4 Subdomain partitioner & bootstrap scorer
     ├── eval_gpqa_diamond.py                     # Live OpenAI-endpoint GPQA Diamond evaluator (effort=high, temp=1.0)
-    └── verify_repo_hygiene.py                   # Automated SHA-256, dataset audit, hygiene & self-test runner
+    └── verify_repo_hygiene.py                   # Automated SHA-256, dataset audit, hygiene & 10-script self-test suite
 ```
 
 ---
 
-## Quickstart: Audit Everything in 5 Seconds (Zero Dependencies)
+## Quickstart: Audit Everything in 5 Seconds
 
-Using only the Python 3.10+ standard library, verify all checkpoint SHA-256 digests, audit all shipped datasets, run every script's built-in unit tests, and recompute `SC1`'s `GPQA Transferable` vs. `GPQA Arcane` table directly from the 198 per-question outcomes:
+Verify all 4 checkpoint bundles, audit all `1214` and `1017` dataset SHA-256 digests and 6-suite 13-gram decontamination seals, run all 10 scripts' built-in `--self-test` suites (including a 2-step synthetic `Boundary-30` autograd + `spark-ds41f` export parity test), and recompute the `GPQA Transferable` vs. `GPQA Arcane` bootstrap tables:
 
 ```bash
 git clone https://github.com/JordiPosthumus/ExamReflex.git
 cd ExamReflex
 
-# 1. Run full SHA-256, dataset audit & self-test suite:
+# 1. Run full repository hygiene, safetensors SHA-256, dataset audit & 10-script self-test suite:
 python3 scripts/verify_repo_hygiene.py
 
-# 2. Recompute paired Stock & SC1 GPQA Transferable (96 Q) vs. GPQA Arcane (102 Q) bootstrap tables:
+# 2. Verify Clean-720 & T360 manifests, train/val disjointness & shipped spark-ds41f bundles:
+python3 scripts/reproduce_from_scratch.py --verify-only --preset clean720-1214
+python3 scripts/reproduce_from_scratch.py --verify-only --preset t360-1214
+
+# 3. Recompute paired Stock & SC1 GPQA Transferable (96 Q) vs. GPQA Arcane (102 Q) bootstrap tables:
 python3 scripts/score_gpqa_transferable_vs_arcane.py \
   --outcomes receipts/stock_t1/gpqa_diamond_outcomes.jsonl \
              receipts/sc1_1pass/gpqa_diamond_outcomes.jsonl
 ```
+
+---
+
+## 1-Command Reproduction From Scratch (DGX Spark CUDA & Apple Silicon MLX)
+
+**`TinyERC1`** (`--preset clean720-1214`, default recommended `"ultra"` preset; archived WSD ablation also reproducible via `--preset t360-1214`) can be reproduced end-to-end from the shipped MIT-licensed `DeepSeek-V4.1-Flash-1214` dataset in **one command**, emitting a verified `spark-ds41f` native bundle (`adapter_model.safetensors` + `adapter_config.json`, 80 tensors across `blocks.{30..37}`).
+
+### Shipped `DeepSeek-V4.1-Flash-1214` Datasets & Manifests (`MIT` License)
+
+| Dataset / Manifest File | Rows & Composition | Uncompressed `.jsonl` SHA-256 | 6-Suite `13`-Gram Gate |
+|---|---|---|---:|
+| `data/clean720_1214_train.jsonl.gz` (`clean720_1214_manifest.json`) | **`960` rows:** `720` Latin-square stratified 24-rollout SUP + `240` Stock `1214` RET (`120` Direct + `120` `effort=75` `<think>`) | `8c08a0dc2458780a...` | **`0` collisions** (`960 / 960` clean) |
+| `data/t360_1214_train.jsonl.gz` (`t360_1214_manifest.json`) | **`480` rows:** `360` WSD Tranche 1+2 24-rollout SUP + `120` Stock `1214` RET (`82` Direct + `38` `effort=75` `<think>`) | `c75c1c461cfa3ad1...` *(T1 `6587b1bb...` + T2 `f8792441...`)* | **`0` collisions** (`480 / 480` clean) |
+| `data/val_ruler_45_1214.jsonl.gz` | **`45` rows:** Immutable held-out validation ruler (`0` task or sequence overlap with train) | `758a072a5d178363...` | **`0` collisions** (`45 / 45` clean) |
+| `data/erc1_1214_optimal_trace_length_db.jsonl` | **`1,091` tasks:** Full 24-rollout `Q1..Q4` accuracy-by-length quartiles & `L_floor(Q)` regime database | `a6a333c7b0571797...` | Verified clean |
+
+*(Verified with `0` 13-gram collisions against `Agentic19` [19], `DSH + Hermes 16` [16], `GPQA Diamond` [198], `HumanEval+` [164], `LiveCodeBench v6` [69], and `MBPP+` [500].)*
+
+### Option A — DGX Spark GB10 / Linux CUDA (`PyTorch Boundary-30` From-Scratch Trainer)
+
+`scripts/train_exam_reflex_pytorch.py` caches frozen `L0–29` `Boundary-30` hidden states + stock `T=1` top-`128` teacher log-probs once, evicts `L0–29` from GPU memory, trains only `L30–37` (`L38–39` frozen, `r = 32`, `alpha = 64.0`, `scale = 2.0`, `3 SUP : 1 RET`, `lr = 7.5e-6`, `K2` interior `<think>` `192`-tok @ `0.50` + `128`-tok tail Teacher-KL @ `0.25`), and writes `adapter_model.safetensors` + `adapter_config.json` directly:
+
+```bash
+# Preview the exact Boundary-30 training & export plan (zero GPU required):
+python3 scripts/reproduce_from_scratch.py \
+  --preset clean720-1214 \
+  --backend pytorch-cuda \
+  --dry-run
+
+# Run full 1-command from-scratch reproduction on DGX Spark / CUDA Linux:
+python3 scripts/reproduce_from_scratch.py \
+  --preset clean720-1214 \
+  --backend pytorch-cuda \
+  --model-dir /path/to/DeepSeek-V4.1-Flash-1214 \
+  --b30-cache ./b30_cache \
+  --out-dir ./runs/tiny-erc1-clean720-spark
+
+# (Or reproduce the 132-step WSD T360 checkpoint with --preset t360-1214)
+```
+
+### Option B — Apple Silicon Mac (`mlx-stq-trainer` `Boundary-20` Single-Pass `--control`)
+
+Using [`jasontitus/mlx-stq-trainer`](https://github.com/jasontitus/mlx-stq-trainer) with precomputed `Boundary-20` stems (`--entries`), `scripts/reproduce_from_scratch.py --backend mlx` runs `loop_sft_train.py --control` with the exact audited `Clean-720` (`240`-step cosine, `seed = 20261217`) or `T360` (`132`-step WSD, `seed = 20261214`) settings, selects the best cooled `val_ruler_45` checkpoint, and converts `core/coda` directly into `spark-ds41f`'s flat bundle:
+
+```bash
+# Preview the exact mlx-stq-trainer command & post-train spark-ds41f export:
+python3 scripts/reproduce_from_scratch.py \
+  --preset clean720-1214 \
+  --backend mlx \
+  --trainer-dir ../mlx-stq-trainer \
+  --pack /path/to/stq-model \
+  --entries /path/to/b20_entries \
+  --dry-run
+
+# Run 1-command MLX training + cooled checkpoint selection + spark-ds41f native export:
+python3 scripts/reproduce_from_scratch.py \
+  --preset clean720-1214 \
+  --backend mlx \
+  --trainer-dir ../mlx-stq-trainer \
+  --pack /path/to/stq-model \
+  --entries /path/to/b20_entries \
+  --out-dir ./runs/tiny-erc1-clean720-spark
+```
+
+### Serving on `christopherowen/spark-ds41f` (`"deepseek-v4.1-flash-ultra"` & `candidate-85+`)
+
+Use the pinned Hugging Face `"lora"` block (fetched and SHA-256 verified automatically by `bin/spark doctor --download`), or point `"path"` directly at `checkpoints/tiny-erc1-clean720` or your reproduced `--out-dir`:
+
+```json
+"lora": {
+  "served_model_name": "deepseek-v4.1-flash-ultra",
+  "repo": "JordiHugging/DeepSeek-V4.1-Flash-1214-TinyERC1",
+  "revision": "90d5ec3fccc37538a81ef84ca7a8e293e1696e21",
+  "sha256": "799ae05da3b626ad55a54be191968a31d9652f2a49daaa9d89803d37bde334f3"
+}
+```
+
+*(Or for a local checkout: `"lora": { "served_model_name": "deepseek-v4.1-flash-ultra", "path": "{home}/ExamReflex/checkpoints/tiny-erc1-clean720" }`.)*
+
+- **Concurrent Tri-Mode Serving (`0-ULP` Stock Isolation):** `vLLM` serves unmodified `deepseek-v4.1-flash`, `deepseek-v4.1-flash-weightless` (GLP), and `deepseek-v4.1-flash-ultra` (`TinyERC1`) side-by-side in the same mixed batch (`<= 0.10 GiB` extra memory, `~1.00×` per-token throughput parity).
+- **Standalone Format Converter & Bundle Validator:** Convert any split `core/coda` export or PyTorch LoRA checkpoint (`F32` or `BF16`) with `python3 scripts/export_spark_ds41f_lora.py <src> <dst>` or validate an existing bundle with `python3 scripts/export_spark_ds41f_lora.py --verify checkpoints/tiny-erc1-clean720`.
 
 ---
 

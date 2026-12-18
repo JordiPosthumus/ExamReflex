@@ -1,0 +1,32 @@
+{
+  "r": 32,
+  "rank": 32,
+  "lora_alpha": 64.0,
+  "lora_scale": 2.0,
+  "fan_in_fan_out": false,
+  "adapter_layers": [
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37
+  ],
+  "target_modules": [
+    "shexp_w2",
+    "wkv",
+    "wo_b",
+    "wq_a",
+    "wq_b"
+  ],
+  "adapter_sha256": "a1827fb4f38571fa2aea2f17b4bde935a8e6cb3e5ac6fbe98ca86e89337868b2",
+  "source_export": "erc1-t360-tiny",
+  "training": {
+    "source": "runs/erc1_1214_wsd_cd_t360_tiny/ckpt/step-000126/loop",
+    "loop_sha256": "46388e599b87668682980dbd50868ad297f1a4a14bdf88e4e3428947c6f73fa7",
+    "step": 126,
+    "zeroed": false
+  }
+}

@@ -5,11 +5,15 @@ Verifies:
   1. Zero private filesystem paths, LAN IPs, private hostnames, secrets, or embargoed
      raw hardware timing strings across every tracked/unignored file & `.gz` payload.
   2. Safetensors headers in `checkpoints/` contain zero `__metadata__` leaks and match
-     the exact SHA-256 digests recorded in `loop.json`.
+     the exact SHA-256 digests recorded in `loop.json` or `adapter_config.json`.
   3. All standalone scripts pass `--self-test` (`filter_goldilocks.py`, `decontam_13gram.py`,
-     `train_exam_reflex_lora.py`, `score_gpqa_transferable_vs_arcane.py`, `eval_gpqa_diamond.py`).
-  4. Shipped Goldilocks datasets (`sc1_goldilocks300_train.jsonl.gz`, `sc2_pure_stock_train.jsonl.gz`,
-     `sc2_multiturn_conversations.jsonl.gz`) pass `filter_goldilocks.py --audit` with 0 rejections.
+     `train_exam_reflex_lora.py`, `export_spark_ds41f_lora.py`, `train_exam_reflex_pytorch.py`,
+     `reproduce_from_scratch.py`, `score_gpqa_transferable_vs_arcane.py`, `eval_gpqa_diamond.py`,
+     `optimal_trace_length_db.py`, `exam_reflex_generator.py`).
+  4. Shipped `1017` Goldilocks datasets pass `filter_goldilocks.py --audit` with 0 rejections,
+     and shipped `1214` datasets (`clean720_1214_train.jsonl.gz`, `t360_1214_train.jsonl.gz`,
+     `val_ruler_45_1214.jsonl.gz`, `erc1_1214_optimal_trace_length_db.jsonl`) match their
+     manifest SHA-256 digests and 6-suite 13-gram decontamination seals.
 """
 from __future__ import annotations
 
@@ -36,6 +40,16 @@ def sha256_file(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def _verify_clean_safetensors_header(st_path: Path) -> dict:
+    raw = st_path.read_bytes()
+    hdr_len = struct.unpack("<Q", raw[:8])[0]
+    hdr_text = raw[8 : 8 + hdr_len].decode("utf-8")
+    hdr = json.loads(hdr_text)
+    assert hdr.get("__metadata__") is None, f"Metadata leak in {st_path}"
+    assert not FORBIDDEN_RE.search(hdr_text), f"Forbidden string in safetensors header {st_path}"
+    return hdr
+
+
 def verify_checkpoint_bundle(ckpt_dir: Path) -> None:
     loop_meta = json.loads((ckpt_dir / "loop.json").read_text(encoding="utf-8"))
     assert loop_meta["control"] is True
@@ -45,18 +59,26 @@ def verify_checkpoint_bundle(ckpt_dir: Path) -> None:
     assert sha256_file(ckpt_dir / "coda" / "adapter.safetensors") == loop_meta["adapters"]["coda"]["adapter_sha256"]
 
     for rel in ("entry.safetensors", "core/adapter.safetensors", "coda/adapter.safetensors"):
-        raw = (ckpt_dir / rel).read_bytes()
-        hdr_len = struct.unpack("<Q", raw[:8])[0]
-        hdr_text = raw[8 : 8 + hdr_len].decode("utf-8")
-        hdr = json.loads(hdr_text)
-        assert hdr.get("__metadata__") is None, f"Metadata leak in {ckpt_dir / rel}"
-        assert not FORBIDDEN_RE.search(hdr_text), f"Forbidden string in safetensors header {rel}"
+        _verify_clean_safetensors_header(ckpt_dir / rel)
+
+
+def verify_spark_native_checkpoint(ckpt_dir: Path) -> None:
+    cfg = json.loads((ckpt_dir / "adapter_config.json").read_text(encoding="utf-8"))
+    st_p = ckpt_dir / "adapter_model.safetensors"
+    assert sha256_file(st_p) == cfg["adapter_sha256"], f"SHA-256 mismatch in {ckpt_dir}"
+    assert cfg["adapter_layers"] == [30, 31, 32, 33, 34, 35, 36, 37]
+    assert sorted(cfg["target_modules"]) == ["shexp_w2", "wkv", "wo_b", "wq_a", "wq_b"]
+    hdr = _verify_clean_safetensors_header(st_p)
+    tensor_keys = [k for k in hdr if k != "__metadata__"]
+    assert len(tensor_keys) == 80, f"Expected 80 LoRA tensors in {st_p}, got {len(tensor_keys)}"
 
 
 def scan_all_files() -> int:
     scanned = 0
+    ignored_roots = {".git", "__pycache__", "runs", "b20_entries", "b30_cache", "stq-model", "bench_cache", ".venv"}
     for p in sorted(REPO_ROOT.rglob("*")):
-        if not p.is_file() or ".git" in p.parts or "__pycache__" in p.parts:
+        rel_parts = p.relative_to(REPO_ROOT).parts
+        if not p.is_file() or any(part in ignored_roots for part in rel_parts):
             continue
         if p.name == "verify_repo_hygiene.py":
             continue
@@ -80,25 +102,33 @@ def main() -> None:
         verify_checkpoint_bundle(ckpt_dir)
         print(f"[hygiene] Verified checkpoints/{ckpt_name} SHA-256 digests & clean safetensors headers.")
 
+    for native_name in ("tiny-erc1-clean720", "tiny-erc1-t360"):
+        ckpt_dir = REPO_ROOT / "checkpoints" / native_name
+        verify_spark_native_checkpoint(ckpt_dir)
+        print(f"[hygiene] Verified checkpoints/{native_name} spark-ds41f native SHA-256 & 80-tensor header.")
+
     for script in (
         "filter_goldilocks.py",
         "decontam_13gram.py",
+        "export_spark_ds41f_lora.py",
         "train_exam_reflex_lora.py",
+        "train_exam_reflex_pytorch.py",
+        "reproduce_from_scratch.py",
         "score_gpqa_transferable_vs_arcane.py",
         "eval_gpqa_diamond.py",
         "optimal_trace_length_db.py",
         "exam_reflex_generator.py",
     ):
-        subprocess.run([sys.executable, str(REPO_ROOT / "scripts" / script), "--self-test"], check=True)
+        subprocess.run([sys.executable, "-B", str(REPO_ROOT / "scripts" / script), "--self-test"], check=True)
 
-    # Audit all three shipped datasets
+    # Audit all three shipped 1017 Goldilocks datasets
     for ds_rel, extra in (
         ("data/sc1_goldilocks300_train.jsonl.gz", ["--allow-adapter-lineage", "--strict-nonfinal-turns"]),
         ("data/sc2_pure_stock_train.jsonl.gz", []),
         ("data/sc2_multiturn_conversations.jsonl.gz", []),
     ):
         out = subprocess.check_output(
-            [sys.executable, str(REPO_ROOT / "scripts" / "filter_goldilocks.py"), "--audit", str(REPO_ROOT / ds_rel), *extra],
+            [sys.executable, "-B", str(REPO_ROOT / "scripts" / "filter_goldilocks.py"), "--audit", str(REPO_ROOT / ds_rel), *extra],
             text=True,
         )
         summary = json.loads(out)

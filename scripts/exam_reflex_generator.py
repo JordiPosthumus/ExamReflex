@@ -138,7 +138,8 @@ def compute_locked_race_cutoff_toks(
     """Return dynamic Branch-and-Bound `<think>` token ceiling `L_cap` (`0` = unarmed).
     All 24 rollouts still explore `[0 .. L_cap]` (0.00% winner length loss, 0.00% missed left-edge fails),
     while right-tail spirals past `L_cap` close immediately once `>=6` clean passes lock the 5-bar left edge."""
-    if not any(p.get("selection_eligible", True) for p in solved_passes):
+    elig_tt = sorted(int(p["total_think_tokens"]) for p in solved_passes if p.get("selection_eligible", True))
+    if not elig_tt:
         return 0
     n_ok = len(solved_passes)
     n_fail = len(failed_tries)
@@ -148,8 +149,9 @@ def compute_locked_race_cutoff_toks(
     ft = sorted(int(f.get("total_think_tokens") or 0) for f in failed_tries if int(f.get("total_think_tokens") or 0) > 0)
     if n_fail > 0 and len(ft) < n_fail:
         return 0
+    p_elig = elig_tt[0]
     if len(tt) >= 5 and (not ft or min(ft) > tt[4]):
-        return max(tt[4] + 80, int(round(1.85 * tt[0])), tt[0] + 190)
+        return max(tt[4] + 80, int(round(1.85 * p_elig)), p_elig + 190)
     if ft:
         _, safe_fl, reg_now = ODB.compute_length_quartiles_and_floor(tt, ft)
         if reg_now == "underthinking_floor":

@@ -1,0 +1,26 @@
+{
+  "preset": "t360-1214",
+  "tranche": 2,
+  "cum_sup": 360,
+  "ret_rows": 120,
+  "trunk_step": 120,
+  "total_steps": 132,
+  "lr_schedule": "wsd",
+  "selected_kind": "cooldown",
+  "selected_step": 126,
+  "stock_step0_nll": 0.403775,
+  "trunk_val_nll": 0.401006,
+  "cooldown_val_nlls": {
+    "0": 0.403775,
+    "126": 0.400686,
+    "132": 0.400741
+  },
+  "best_val_ruler_45_nll": 0.400686,
+  "trained_at": "2026-12-16 09:31:13",
+  "checkpoint": "checkpoints/tiny-erc1-t360",
+  "adapter_sha256": "a1827fb4f38571fa2aea2f17b4bde935a8e6cb3e5ac6fbe98ca86e89337868b2",
+  "base_model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+  "active_lora_params": 17104896,
+  "params": 17391616,
+  "layers": "L30-37 (single-pass control, r=32, scale=2.0, L0-29 & L38-39 frozen)"
+}

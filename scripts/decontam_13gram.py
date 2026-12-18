@@ -61,6 +61,8 @@ def load_benchmark_ngrams(paths: Iterable[Path], n: int = 13) -> set[bytes]:
         if p.suffix.lower() == ".csv":
             for row in csv.DictReader(text.splitlines()):
                 index |= word_ngrams(extract_text(row), n=n)
+        elif p.suffix.lower() == ".json" or p.name.lower().endswith(".json.gz"):
+            index |= word_ngrams(extract_text(json.loads(text)), n=n)
         else:
             for ln in text.splitlines():
                 if ln.strip():
