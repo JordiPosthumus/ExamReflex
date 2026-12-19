@@ -1,13 +1,20 @@
-# ExamReflex — `TinyERC1` for `DeepSeek-V4.1-Flash-1214`
+# ExamReflex — `TinyERC1` & `TinyERC2` for `DeepSeek-V4.1-Flash-1214`
 
 ![TinyERC1 — Teaching DeepSeek-V4.1-Flash When to Put the Chalk Down](assets/tinyerc1_hero.jpg)
 
-Open-source weights (`MIT`), **`1,091`-task 24-rollout Optimal Trace-Length Database**, evaluation receipts, and **1-command from-scratch reproduction kit** for **`TinyERC1`**: a surgical **`17.10M`-parameter (`0.0031%` of `552B`; `17.39M` control-equivalent) single-pass late-layer (`L30–37`) LoRA** for [`deepseek-ai/DeepSeek-V4.1-Flash-1214`](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214) (`8108c1f4`).
+Open-source weights (`MIT`), **`1,091`-task 24-rollout Optimal Trace-Length Database**, balanced **Stage-2 Goldilocks DPO preference pairs**, evaluation receipts, and **1-command from-scratch reproduction kit** for **`TinyERC1`** (Stage-1 SFT + Teacher-KL) and **`TinyERC2`** (+80-Step Balanced `<think>`-Only Goldilocks DPO): surgical **`17.10M`-parameter (`0.0031%` of `552B`; `17.39M` control-equivalent) single-pass late-layer (`L30–37`) LoRAs** for [`deepseek-ai/DeepSeek-V4.1-Flash-1214`](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214) (`8108c1f4`).
 
-- **Blog Write-Up & Full Study:** [`jordisblog.com/posts/tinyerc1-1214/`](https://jordisblog.com/posts/tinyerc1-1214/) *(companion benchmark note: [`jordisblog.com/posts/hourglass-benchmark/`](https://jordisblog.com/posts/hourglass-benchmark/))*
-- **Hugging Face Weights (`MIT`, native `christopherowen/spark-ds41f` 80-tensor bundle):** [`JordiHugging/DeepSeek-V4.1-Flash-1214-TinyERC1`](https://huggingface.co/JordiHugging/DeepSeek-V4.1-Flash-1214-TinyERC1)
-  - Pinned 40-hex weights `revision`: `90d5ec3fccc37538a81ef84ca7a8e293e1696e21`
-  - Pinned `adapter_model.safetensors` `sha256` (`checkpoints/tiny-erc1`): `799ae05da3b626ad55a54be191968a31d9652f2a49daaa9d89803d37bde334f3`
+- **Blog Write-Ups:**
+  - **`TinyERC1`:** [`jordisblog.com/posts/tinyerc1-1214/`](https://jordisblog.com/posts/tinyerc1-1214/)
+  - **`TinyERC2` (+80-Step Goldilocks DPO):** [`jordisblog.com/posts/tinyerc2-1214/`](https://jordisblog.com/posts/tinyerc2-1214/)
+  - **`Hourglass` 60-Minute Benchmark:** [`jordisblog.com/posts/hourglass-benchmark/`](https://jordisblog.com/posts/hourglass-benchmark/)
+- **Hugging Face Weights (`MIT`, native `christopherowen/spark-ds41f` 80-tensor bundles):**
+  - **`TinyERC2` (Stage-2 Goldilocks DPO — Recommended):** [`JordiHugging/DeepSeek-V4.1-Flash-1214-TinyERC2`](https://huggingface.co/JordiHugging/DeepSeek-V4.1-Flash-1214-TinyERC2)
+    - Pinned 40-hex weights `revision`: `51d564197d509291d07c404eba56d9143664ee7b`
+    - Pinned `adapter_model.safetensors` `sha256` (`checkpoints/tiny-erc2`): `7ba2fd567fc7762c1901c3928c497668542931a5713c1f4b2b6ed0a77693b1a1`
+  - **`TinyERC1` (Stage-1 Single-Pass Clean-720 SFT + KL):** [`JordiHugging/DeepSeek-V4.1-Flash-1214-TinyERC1`](https://huggingface.co/JordiHugging/DeepSeek-V4.1-Flash-1214-TinyERC1)
+    - Pinned 40-hex weights `revision`: `90d5ec3fccc37538a81ef84ca7a8e293e1696e21`
+    - Pinned `adapter_model.safetensors` `sha256` (`checkpoints/tiny-erc1`): `799ae05da3b626ad55a54be191968a31d9652f2a49daaa9d89803d37bde334f3`
 - **Serving Runtime & 3-Boot `A-B-A` Qualification:** Loads natively into **Christopher Owen**'s **[`christopherowen/spark-ds41f`](https://github.com/christopherowen/spark-ds41f)** (`candidate-85+` / `candidate-86`, [PR #1441](https://github.com/christopherowen/spark-ds41f/pull/1441)) at **`~99%` of native token speed (`~0.9%–1.2%` per-token cost)** with **`0-ULP` bit-identical Stock isolation**, `0%` `DSpark` speculative draft-acceptance loss, and `<= 0.10 GiB` extra memory per rank.
 - **60-Minute Real-Work Benchmark Harness:** **[`JordiPosthumus/hourglass`](https://github.com/JordiPosthumus/hourglass)** (`v4.1.0`, frozen `Pi 0.85.1` coding agent, `net-hour-v3` protocol).
 
@@ -42,10 +49,12 @@ Both `1214` Stock and `1214 + TinyERC1` ran contention-free back-to-back through
 
 ### B. Multi-Epoch & Multi-Seed Sampled Benchmarks (`effort = 75`, `temperature = 1.0`, `top_p = 1.0`, `64k` Max Tokens)
 
-| Benchmark (`effort = 75`, `T = 1.0`) | Stock `DeepSeek-V4.1-Flash-1214` | **`1214 + TinyERC1` (`checkpoints/tiny-erc1`)** | Accuracy & Token Outcome vs. Stock `1214` |
-|---|---:|---:|---|
-| **`GPQA Diamond` (`4 Epochs × 198 Q = 792` Paired)** | `89.65% ± 1.83%` (`710 / 792`) · `3,852t` mean / `1,596.5t` med | **`92.05% ± 1.71%` (`729 / 792`) · `3,772t` mean / `1,705.5t` med** | **`+2.40 pp` (`95% CI [+1.14, +3.79]`, McNemar `p = 0.0043`, `30W / 11L`, `175` vs. `162` `4/4` Qs)** |
-| **`LiveCodeBench v6` `hard20_disjoint` (`4 Seeds = 80` Runs)** | `72 / 80` (`90.0%`; `18 / 20` Seed 42, `5,079.0t` med) | **`68 / 80` (`85.0%`, 4 Seeds: `17, 16, 18, 17 / 20`) · `4,469.5t` med** | **`20 / 20` (`100%`) LeetCode Hard (`5/5 × 4`) · `0` caps · `-12.0%` med tok · gap isolated to `abc399_e`** |
+![TinyERC2 — Adding Balanced 50/50 Goldilocks DPO onto TinyERC1](assets/tinyerc2_hero.jpg)
+
+| Benchmark (`effort = 75`, `T = 1.0`) | Stock `DeepSeek-V4.1-Flash-1214` | `1214 + TinyERC1` (`checkpoints/tiny-erc1`) | **`1214 + TinyERC2` (`checkpoints/tiny-erc2`)** |
+|---|---:|---:|---:|
+| **`GPQA Diamond` (`4 Epochs × 198 Q = 792` Paired)** | `89.65% ± 1.83%` (`710 / 792`) · `3,852t` mean / `1,596.5t` med | `92.05% ± 1.71%` (`729 / 792`) · `3,772t` mean / `1,705.5t` med (`p = 0.0043`) | **`92.42% ± 1.66%` (`732 / 792`) · `3,861t` mean / `1,590.5t` med (`+2.78 pp`, `p = 0.00094`, `32W / 10L`)** |
+| **`LiveCodeBench v6` `hard20_disjoint` (`4 Seeds = 80` Runs)** | `72 / 80` (`90.0%`) · `8,818t` mean / `5,505.5t` med | `68 / 80` (`85.0%`, `17, 16, 18, 17`) · `8,474t` mean / `4,469.5t` med | **`68 / 80` (`85.0%`, `17, 16, 17, 18`) · `8,311t` mean / `4,456.5t` med (`20/20` LeetCode Hard, `0` caps)** |
 
 *(Candid note on `LiveCodeBench Hard-20` & `TinyERC2`: virtually the entire 4-run gap vs. Stock `1214` comes from a single AtCoder functional-graph cycle problem, `abc399_e`, where an extra second-pass check catches a subtle tributary corner case `indegree > 1`. Because single-stage SFT gently trims all late second-guessing, our follow-on `TinyERC2` study tests a balanced 50/50 Anti-Spiral + Anti-Rush `<think>`-only "Goldilocks" DPO pass with zero net length bias to preserve edge-case counterexample checks when rushing fails.)*
 
@@ -68,12 +77,12 @@ Grouped strictly by Rein et al.'s unmodified `gpqa_diamond.csv` **`High-level do
 
 ### D. Deterministic Agentic & Groundedness Benchmarks (`temperature = 0.0`, `effort = 75` for `Think`, `enable_thinking = False` for `Direct`)
 
-| Deterministic Suite (`T = 0.0`) | Stock `DeepSeek-V4.1-Flash-1214` | **`1214 + TinyERC1` (`checkpoints/tiny-erc1`)** | Token & Tool-Fidelity Outcome vs. Stock `1214` |
-|---|---:|---:|---|
-| **`Agentic19` Multi-File Repo Bugfixes** *(`<\|DSML\|>`, `effort = 75`)* | `16 / 19` (`84.2%`) · `8,165t` med / `8,848t` mean · `7.05` turns (`1` tool err) | **`16 / 19` (`84.2%`) · `5,489t` med / `7,085t` mean · `5.84` turns (`0` tool err)** | **`-32.8%` med / `-19.9%` mean tokens · `100.0%` (`139 / 139`) valid tool calls** |
-| **`DSH + Nous Hermes 16` Multi-Turn CLI** *(`effort = 75`)* | `16 / 16` (`100.0%`) · `1,358t` mean · `6.06` turns (`0` tool err) | **`16 / 16` (`100.0%`) · `1,032t` mean · `5.62` turns (`0` tool err)** | **`100%` pass · `-24.0%` mean tokens · `0` tool errors** |
-| **`GroundedFaith-Hard24` (`Think`)** *(Adversarial Context, `effort = 75`)* | `24 / 24` (`100.0%`, `0` halluc.) · `301.9t` mean | **`24 / 24` (`100.0%`, `0` halluc.) · `244.6t` mean** | **`0` hallucinations · `-19.0%` mean tokens** |
-| **`GroundedFaith-Hard24` (`Direct`)** *(`enable_thinking = False`)* | `21 / 24` (`87.5%`) · `48.1t` mean | **`21 / 24` (`87.5%`) · `48.0t` mean** | **`0.0%` Direct-mode drift** (non-thinking behavior preserved) |
+| Deterministic Suite (`T = 0.0`) | Stock `DeepSeek-V4.1-Flash-1214` | `1214 + TinyERC1` (`checkpoints/tiny-erc1`) | **`1214 + TinyERC2` (`checkpoints/tiny-erc2`)** |
+|---|---:|---:|---:|
+| **`Agentic19` Multi-File Repo Bugfixes** *(`<\|DSML\|>`, `effort = 75`)* | `16 / 19` (`84.2%`) · `8,165t` med / `8,848t` mean (`1` tool err) | `16 / 19` (`84.2%`) · `5,489t` med / `7,085t` mean (`0` tool err) | **`17 / 19` (`89.5%`) · `4,970t` med / `6,416t` mean (`-39.1%` med / `-27.5%` mean vs Stock, `0` tool err)** |
+| **`DSH + Nous Hermes 16` Multi-Turn CLI** *(`effort = 75`)* | `16 / 16` (`100.0%`) · `1,358t` mean (`0` tool err) | `16 / 16` (`100.0%`) · `1,032t` mean (`0` tool err) | **`16 / 16` (`100.0%`) · `993t` mean (`-26.9%` vs Stock, `-3.8%` vs `TinyERC1`, `0` tool err)** |
+| **`GroundedFaith-Hard24` (`Think`)** *(Adversarial Context, `effort = 75`)* | `24 / 24` (`100.0%`, `0` halluc.) · `301.9t` mean | `24 / 24` (`100.0%`, `0` halluc.) · `244.6t` mean | **`24 / 24` (`100.0%`, `0` halluc.) · `289.0t` mean** |
+| **`GroundedFaith-Hard24` (`Direct`)** *(`enable_thinking = False`)* | `21 / 24` (`87.5%`) · `48.1t` mean | `21 / 24` (`87.5%`) · `48.0t` mean | **`21 / 24` (`87.5%`) · `47.9t` mean (`0.0%` Direct-mode drift)** |
 
 ### E. 3-Boot `A-B-A` `sampled` Hardware Qualification on `christopherowen/spark-ds41f` `candidate-86` ([PR #1441](https://github.com/christopherowen/spark-ds41f/pull/1441))
 
@@ -91,18 +100,20 @@ Interleaved 3-boot `A1 → B → A2` Sonar qualification on an isolated, gateway
 
 ## 3. Serving on `christopherowen/spark-ds41f` & 5-Second Audit
 
-### A. Serving `TinyERC1` on a `3`-Node DGX Spark `tp3-triangle` Cluster
+### A. Serving `TinyERC2` (or `TinyERC1`) on a `3`-Node DGX Spark `tp3-triangle` Cluster
 
-Add the pinned `"lora"` block to your `spark-ds41f` profile (fetched and SHA-256 verified across all ranks automatically by `bin/spark doctor --download`), or point `"path"` at `checkpoints/tiny-erc1`:
+Add the pinned `"lora"` block to your `spark-ds41f` profile (fetched and SHA-256 verified across all ranks automatically by `bin/spark doctor --download`), or point `"path"` at `checkpoints/tiny-erc2` (or `checkpoints/tiny-erc1`):
 
 ```json
 "lora": {
-  "served_model_name": "deepseek-v4.1-flash-tiny-erc1",
-  "repo": "JordiHugging/DeepSeek-V4.1-Flash-1214-TinyERC1",
-  "revision": "90d5ec3fccc37538a81ef84ca7a8e293e1696e21",
-  "sha256": "799ae05da3b626ad55a54be191968a31d9652f2a49daaa9d89803d37bde334f3"
+  "served_model_name": "deepseek-v4.1-flash-tiny-erc2",
+  "repo": "JordiHugging/DeepSeek-V4.1-Flash-1214-TinyERC2",
+  "revision": "51d564197d509291d07c404eba56d9143664ee7b",
+  "sha256": "7ba2fd567fc7762c1901c3928c497668542931a5713c1f4b2b6ed0a77693b1a1"
 }
 ```
+
+*(For Stage-1 `TinyERC1`, use `"repo": "JordiHugging/DeepSeek-V4.1-Flash-1214-TinyERC1"`, `"revision": "90d5ec3fccc37538a81ef84ca7a8e293e1696e21"`, `"sha256": "799ae05da3b626ad55a54be191968a31d9652f2a49daaa9d89803d37bde334f3"`.)*
 
 ### B. Audit Checkpoints, SHA-256 Digests, 6-Suite 13-Gram Seals & Paired `GPQA` Tables in 5 Seconds
 
@@ -110,25 +121,31 @@ Add the pinned `"lora"` block to your `spark-ds41f` profile (fetched and SHA-256
 git clone https://github.com/JordiPosthumus/ExamReflex.git
 cd ExamReflex
 
-# 1. Verify safetensors SHA-256 digests, hygiene scan, dataset audits & all 10 scripts' --self-test suites:
+# 1. Verify safetensors SHA-256 digests, hygiene scan, dataset audits & all 11 scripts' --self-test suites:
 python3 scripts/verify_repo_hygiene.py
 
-# 2. Verify TinyERC1 1214 dataset SHA-256s, 0 train/val overlap, 6-suite 13-gram seal & 80-tensor bundle:
-python3 scripts/reproduce_from_scratch.py --verify-only
+# 2. Verify TinyERC1 & TinyERC2 1214 dataset SHA-256s, 0 train/val/holdout overlap, 6-suite 13-gram seals & 80-tensor bundles:
+python3 scripts/reproduce_from_scratch.py --preset tiny-erc1 --verify-only
+python3 scripts/reproduce_from_scratch.py --preset tiny-erc2 --verify-only
 
-# 3. Recompute the 792-sample 4-epoch paired GPQA Diamond table & official Rein et al. domain/subdomain breakdown:
+# 3. Recompute the 792-sample 4-epoch paired GPQA Diamond tables (Stock 1214 vs TinyERC1 & TinyERC2):
 python3 scripts/score_gpqa_domains.py
+python3 scripts/score_gpqa_domains.py --paired \
+  receipts/stock_1214/gpqa_diamond_4epoch_outcomes.jsonl \
+  receipts/tiny_erc2_1214/gpqa_diamond_4epoch_outcomes.jsonl
 ```
 
 ---
 
-## 4. Reproducing `TinyERC1` From Scratch
+## 4. Reproducing `TinyERC1` & `TinyERC2` From Scratch
 
 ### Shipped `DeepSeek-V4.1-Flash-1214` Datasets & Manifests (`MIT` License)
 
 | Dataset / Manifest File | Rows & Composition | Uncompressed `.jsonl` SHA-256 | 6-Suite `13`-Gram Gate |
 |---|---|---|---:|
 | `data/clean720_1214_train.jsonl.gz` (`clean720_1214_manifest.json`) | **`960` rows:** `720` Latin-square stratified 24-rollout SUP + `240` Stock `1214` RET (`120` Direct + `120` `effort=75` `<think>`) | `8c08a0dc2458780a...` | **`0` collisions** (`960 / 960` clean) |
+| `data/tinyerc2_1214_dpo_train.jsonl.gz` (`tinyerc2_1214_dpo_manifest.json`) | **`80` balanced steps (`400` rows):** `80` Anti-Rush `PASS > FAIL` pairs + `80` Anti-Spiral `PASS > FAIL` pairs + `80` Stock `1214` RET (`40` Direct + `40` `effort=75` `<think>`) | `78fe3796bb034543...` | **`0` collisions** (`352 / 352` unique clean) |
+| `data/tinyerc2_1214_dpo_holdout.jsonl.gz` | **`11` unseen pairs:** Disjoint out-of-sample preference holdout (`4` Anti-Rush + `7` Anti-Spiral; `0` train overlap) | `3838e127b0e4c806...` | **`0` collisions** (included in `352 / 352`) |
 | `data/val_ruler_45_1214.jsonl.gz` | **`45` rows:** Immutable held-out validation ruler (`0` task or sequence overlap with train) | `758a072a5d178363...` | **`0` collisions** (`45 / 45` clean) |
 | `data/erc1_1214_optimal_trace_length_db.jsonl` | **`1,091` tasks:** Full 24-rollout `Q1..Q4` accuracy-by-length quartiles & `L_floor(Q)` regime database | `a6a333c7b0571797...` | Verified clean |
 
@@ -156,11 +173,19 @@ python3 scripts/reproduce_from_scratch.py \
   --pack /path/to/stq-model \
   --entries /path/to/b20_entries \
   --out-dir ./runs/tiny-erc1-spark
+# Run 1-command Stage-2 Goldilocks DPO (`TinyERC1 -> TinyERC2`, 80 balanced <think>-only steps) on MLX:
+python3 scripts/reproduce_from_scratch.py \
+  --preset tiny-erc2 \
+  --backend mlx \
+  --trainer-dir ../mlx-stq-trainer \
+  --pack /path/to/stq-model \
+  --entries /path/to/b20_entries \
+  --out-dir ./runs/tiny-erc2-spark
 ```
 
 ### Path B — Multi-GPU Linux CUDA (`PyTorch Boundary-30` Reference Trainer)
 
-`scripts/train_exam_reflex_pytorch.py` provides a self-contained PyTorch / CUDA `Boundary-30` implementation of the exact `TinyERC1` objective (`3 SUP : 1 RET` deterministic tranche schedule, `240`-step Cosine, `lr = 7.5e-6`, `K2` interior `<think>` `192`-tok @ `0.50` + `128`-tok tail Teacher-KL @ `0.25`, direct 80-tensor `spark-ds41f` export). Because `DeepSeek-V4.1-Flash-1214` is a `552B` MoE (`~1.1 TB` in BF16; `~276 GB` for the `L30–39` suffix), running this full-precision PyTorch trainer end-to-end requires a multi-GPU CUDA node (`device_map="auto"`, e.g. `8×H100` / `8×B200`) rather than a single `128 GiB` DGX Spark node:
+`scripts/train_exam_reflex_pytorch.py` and `scripts/train_tinyerc2_dpo.py --backend pytorch-cuda` provide self-contained PyTorch / CUDA `Boundary-30` implementations of both stages (`TinyERC1` 240-step SFT + KL and `TinyERC2` 80-step balanced Goldilocks DPO, direct 80-tensor `spark-ds41f` export). Because `DeepSeek-V4.1-Flash-1214` is a `552B` MoE (`~1.1 TB` in BF16; `~276 GB` for the `L30–39` suffix), running this full-precision PyTorch trainer end-to-end requires a multi-GPU CUDA node (`device_map="auto"`, e.g. `8×H100` / `8×B200`) rather than a single `128 GiB` DGX Spark node:
 
 ```bash
 # Preview the resolved Boundary-30 training & export plan (zero GPU required):
@@ -169,13 +194,21 @@ python3 scripts/reproduce_from_scratch.py \
   --backend pytorch-cuda \
   --dry-run
 
-# Run multi-GPU Linux CUDA Boundary-30 prefix caching + L30-37 training + spark-ds41f export:
+# Run multi-GPU Linux CUDA Boundary-30 prefix caching + L30-37 TinyERC1 training + spark-ds41f export:
 python3 scripts/reproduce_from_scratch.py \
   --preset tiny-erc1 \
   --backend pytorch-cuda \
   --model-dir /path/to/DeepSeek-V4.1-Flash-1214 \
   --b30-cache ./b30_cache \
   --out-dir ./runs/tiny-erc1-spark
+
+# Run multi-GPU Linux CUDA Stage-2 Goldilocks DPO (`TinyERC1 -> TinyERC2`, 80 steps):
+python3 scripts/reproduce_from_scratch.py \
+  --preset tiny-erc2 \
+  --backend pytorch-cuda \
+  --model-dir /path/to/DeepSeek-V4.1-Flash-1214 \
+  --b30-cache ./b30_cache \
+  --out-dir ./runs/tiny-erc2-spark
 ```
 
 ---
@@ -199,12 +232,16 @@ Measuring **`1,091` twenty-four-rollout distributions** (`data/erc1_1214_optimal
 ```text
 ExamReflex/
 ├── assets/
-│   └── tinyerc1_hero.jpg                        # Editorial summary graphic for TinyERC1
+│   ├── tinyerc1_hero.jpg                        # Editorial summary graphic for TinyERC1
+│   └── tinyerc2_hero.jpg                        # Editorial visual-equation graphic for TinyERC2 (+Goldilocks DPO)
 ├── checkpoints/
-│   ├── tiny-erc1/                               # Official 1214 TinyERC1 native spark-ds41f L30-37 r=32 LoRA (sha256: 799ae05d...)
+│   ├── tiny-erc2/                               # Official 1214 TinyERC2 Stage-2 Goldilocks DPO L30-37 r=32 LoRA (sha256: 7ba2fd56...)
+│   ├── tiny-erc1/                               # Official 1214 TinyERC1 Stage-1 Clean-720 L30-37 r=32 LoRA (sha256: 799ae05d...)
 │   └── simple-candidate-1/                      # Appendix (1017): earlier SC1 split sushi/MLX 1-Pass LoRA
 ├── data/
 │   ├── clean720_1214_train.jsonl.gz             # TinyERC1 1214 training set (720 stratified SUP + 240 Stock 1214 RET)
+│   ├── tinyerc2_1214_dpo_train.jsonl.gz         # TinyERC2 80-step balanced 50/50 <think>-only DPO set (160 pairs + 80 Stock RET)
+│   ├── tinyerc2_1214_dpo_holdout.jsonl.gz       # TinyERC2 11 unseen preference holdout pairs (4 Anti-Rush + 7 Anti-Spiral)
 │   ├── val_ruler_45_1214.jsonl.gz               # Immutable 45-task held-out validation ruler for 1214
 │   ├── erc1_1214_optimal_trace_length_db.jsonl  # 1,091-task 24-rollout 1214 Optimal Trace-Length Database
 │   ├── gpqa_diamond_metadata.json               # Official Rein et al. 198-Q GPQA Diamond Domain & Subdomain metadata
@@ -215,17 +252,20 @@ ExamReflex/
 │   ├── sc2_multiturn_conversations.jsonl.gz     # Appendix (1017): 59 human-readable OpenAI messages+tools traces
 │   └── manifests/
 │       ├── clean720_1214_manifest.json          # TinyERC1 1214 SHA-256 digests, stratification & 6-suite 13-gram seal
+│       ├── tinyerc2_1214_dpo_manifest.json      # TinyERC2 1214 SHA-256 digests, 50/50 pairing & 6-suite 13-gram seal
 │       ├── sc1_goldilocks300_manifest.json      # Appendix (1017): SC1 provenance & filter counts
 │       └── sc2_pure_stock_manifest.json         # Appendix (1017): SC2 provenance & filter counts
 ├── receipts/
-│   ├── tiny_erc1_1214/                          # TinyERC1 1214 training receipt, 792-row GPQA outcomes, 4-seed LCB & simple evals
-│   ├── stock_1214/                              # Unmodified Stock 1214 792-row GPQA outcomes & simple evals summary
+│   ├── tiny_erc2_1214/                          # TinyERC2 1214 training receipt, 792-row GPQA outcomes (92.42%), 4-seed LCB & simple evals
+│   ├── tiny_erc1_1214/                          # TinyERC1 1214 training receipt, 792-row GPQA outcomes (92.05%), 4-seed LCB & simple evals
+│   ├── stock_1214/                              # Unmodified Stock 1214 792-row GPQA outcomes (89.65%) & simple evals summary
 │   ├── sc1_1pass/                               # Appendix (1017): SC1 scorecard, loss curve & 198-Q GPQA outcomes
 │   └── stock_t1/                                # Appendix (1017): Unmodified Stock 1017 198-Q GPQA outcomes
 └── scripts/
-    ├── reproduce_from_scratch.py                # 1-command TinyERC1 audit & from-scratch reproduction driver (MLX & CUDA)
-    ├── train_exam_reflex_lora.py                # Apple Silicon MLX Boundary-20 single-pass trainer + native exporter
-    ├── train_exam_reflex_pytorch.py             # Multi-GPU Linux CUDA PyTorch Boundary-30 reference trainer
+    ├── reproduce_from_scratch.py                # 1-command TinyERC1 & TinyERC2 audit & reproduction driver (MLX & CUDA)
+    ├── train_exam_reflex_lora.py                # Stage-1 Apple Silicon MLX Boundary-20 single-pass trainer + native exporter
+    ├── train_exam_reflex_pytorch.py             # Stage-1 Multi-GPU Linux CUDA PyTorch Boundary-30 reference trainer
+    ├── train_tinyerc2_dpo.py                    # Stage-2 Balanced 50/50 <think>-only Goldilocks DPO trainer (MLX & CUDA)
     ├── export_spark_ds41f_lora.py               # Split core/coda or PyTorch LoRA -> spark-ds41f 80-tensor converter
     ├── score_gpqa_domains.py                    # Official Rein et al. GPQA Domain/Subdomain paired McNemar & bootstrap scorer
     ├── optimal_trace_length_db.py               # 24-rollout Q1..Q4 quartile, L_floor(Q) & regime selector
@@ -233,7 +273,7 @@ ExamReflex/
     ├── decontam_13gram.py                       # Exact 13-gram benchmark decontamination filter & verifier
     ├── eval_gpqa_diamond.py                     # Live OpenAI-endpoint GPQA Diamond evaluator (effort=high, temp=1.0)
     ├── filter_goldilocks.py                     # Appendix (1017): two-sided Goldilocks band & empty-think guard
-    └── verify_repo_hygiene.py                   # Automated SHA-256, dataset audit, hygiene & 10-script self-test suite
+    └── verify_repo_hygiene.py                   # Automated SHA-256, dataset audit, hygiene & 11-script self-test suite
 ```
 
 ---

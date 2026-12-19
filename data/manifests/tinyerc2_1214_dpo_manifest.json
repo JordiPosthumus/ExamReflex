@@ -1,0 +1,152 @@
+{
+  "dataset_id": "tinyerc2-goldilocks-dpo-1214",
+  "stage": "stage2_think_only_goldilocks_dpo",
+  "base_model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+  "warm_start_checkpoint": {
+    "path": "checkpoints/tiny-erc1",
+    "adapter_sha256": "799ae05da3b626ad55a54be191968a31d9652f2a49daaa9d89803d37bde334f3"
+  },
+  "teacher_effort": 75,
+  "pure_stock_lineage_pct": 100.0,
+  "release_license": "MIT",
+  "train_file": {
+    "path": "data/tinyerc2_1214_dpo_train.jsonl.gz",
+    "gz_bytes": 2014283,
+    "gz_sha256": "60b2fe99ddc41c6554b8c416d4f8247de4e9c05f6542102f52d0b2dbf2058095",
+    "jsonl_bytes": 11856574,
+    "jsonl_sha256": "78fe3796bb0345434043504e8e83378819d5a147d5ba2b6a03d1cc427fb2846e",
+    "total_steps": 80
+  },
+  "holdout_file": {
+    "path": "data/tinyerc2_1214_dpo_holdout.jsonl.gz",
+    "gz_bytes": 142883,
+    "gz_sha256": "e93631ee70742d2e6e9b69e83ece9d022e31d3791630dc65dfe4bdf31ffc5db4",
+    "jsonl_bytes": 821709,
+    "jsonl_sha256": "1d0d4ca660a388c28b1ceaec76bed5c178cde7fdd1f11544fafd965abbf53677",
+    "total_pairs": 11,
+    "by_regime": {
+      "anti_spiral": 7,
+      "anti_rush": 4
+    }
+  },
+  "val_file": {
+    "path": "data/val_ruler_45_1214.jsonl.gz",
+    "total_rows": 45,
+    "gz_bytes": 241621,
+    "gz_sha256": "fa76fb528bb66db020edb8aadf003862d880375130b47b72dacc52b581c1bd72",
+    "jsonl_bytes": 1493218,
+    "jsonl_sha256": "758a072a5d1783633f937b10b80d7e673b462de863d9e09328608ca915195582",
+    "by_bucket": {
+      "mt_multifile_repos": 16,
+      "mt_solidcraft_cad": 3,
+      "mt_tool_workflows": 15,
+      "st_comp_code": 7,
+      "st_comp_math": 4
+    }
+  },
+  "optimal_trace_length_db": {
+    "path": "data/erc1_1214_optimal_trace_length_db.jsonl",
+    "total_tasks": 1091,
+    "sha256": "a6a333c7b05717978e215c58d4ffb5a134937e4806653cc66e4bc467d453f507"
+  },
+  "composition": {
+    "steps": 80,
+    "train_anti_rush_pairs": 80,
+    "train_anti_spiral_pairs": 80,
+    "train_total_pairs": 160,
+    "retention_rows": 80,
+    "retention_direct_rows": 40,
+    "retention_think_rows": 40,
+    "dual_goldilocks_overlap_tasks_in_train": 68,
+    "unique_sequences_total": 352,
+    "anti_rush_buckets": {
+      "st_comp_code": 20,
+      "mt_multifile_repos": 21,
+      "st_classic_lit": 10,
+      "mt_tool_workflows": 20,
+      "st_comp_math": 8,
+      "mt_solidcraft_cad": 1
+    },
+    "anti_spiral_buckets": {
+      "mt_multifile_repos": 19,
+      "st_comp_math": 11,
+      "st_comp_code": 19,
+      "st_classic_lit": 10,
+      "mt_tool_workflows": 19,
+      "mt_solidcraft_cad": 2
+    },
+    "median_chosen_think_tokens": 570.5,
+    "median_rejected_think_tokens": 736.5,
+    "anti_rush_median_chosen_minus_rejected_tok": 151.5,
+    "anti_spiral_median_chosen_minus_rejected_tok": -394.5
+  },
+  "training_preset": {
+    "preset": "tiny-erc2",
+    "warm_start_reference_policy": "TinyERC1 (pi_ref == checkpoints/tiny-erc1, Step-0 margin == 0.0)",
+    "kl_shield_policy": "Stock DeepSeek-V4.1-Flash-1214 (post-</think> pos_row tail + K2 retention rows)",
+    "architecture": "L30-35 core + L36-37 coda (control=True 1-pass, L0-29 & L38-39 frozen)",
+    "lora_rank": 32,
+    "lora_alpha": 64.0,
+    "scale": 2.0,
+    "targets": [
+      "wq_a",
+      "wkv",
+      "wq_b",
+      "wo_b",
+      "shexp_w2"
+    ],
+    "steps": 80,
+    "pairs_per_step": "2 (1 Anti-Rush PASS > cut-short FAIL + 1 Anti-Spiral PASS > over-thinking FAIL) + 1 Stock RET",
+    "dpo_mask": "strict <think>...</think> only (exact shared completion prefix zeroed; turn-normalized across multi-turn tool calls; 0.0 negative gradient outside <think>)",
+    "beta": 2.0,
+    "lam_rpo": 0.1,
+    "lam_kl": 0.25,
+    "lam_ret_kl": 0.25,
+    "kl_window": 128,
+    "kl_topk": 128,
+    "ret_think_kl_window": 192,
+    "ret_think_kl_weight": 0.5,
+    "lr_schedule": "cosine",
+    "lora_lr": 1.5e-06,
+    "warmup_frac": 0.1,
+    "min_lr_ratio": 0.1,
+    "wd": 0.01,
+    "clip": 1.0,
+    "seed": 20261218
+  },
+  "decontamination_13gram": {
+    "ngram": 13,
+    "threshold": 0.2,
+    "unique_sequences_sha256": "60decd499abf9300416cbb9c9a5b58c0247c2ab167b9ba9c79336479f02a63d3",
+    "n_in": 352,
+    "n_kept": 352,
+    "contaminated_dropped": 0,
+    "pass": true,
+    "benchmarks_verified": {
+      "agentic19": {
+        "n": 19,
+        "ids_sha256": "ee54ca953d79c48a3f3cdc3234d875978441d7c9a100089449eb9137494bbfa3"
+      },
+      "dsh_hermes16": {
+        "n": 16,
+        "ids_sha256": "3a4dac56179a39aab166d0f7930440bafe7cef87db3e21e09f33b2386879a6a9"
+      },
+      "gpqa_diamond": {
+        "n": 198,
+        "ids_sha256": "6e8758b1e52defc47915335343df7a878c73db2064abd39f275ab65df095677d"
+      },
+      "humaneval": {
+        "n": 164,
+        "ids_sha256": "77da7ef3747c414099876a7a633bba803d6349f5387bfdfedc8f42a6ffc2e6c3"
+      },
+      "livecodebench": {
+        "n": 69,
+        "ids_sha256": "f8324878675e9450dc8050efdeb2ae7db46a512854b5644249fa83f28a1d1e3e"
+      },
+      "mbpp": {
+        "n": 500,
+        "ids_sha256": "af2f2a5fcb10d1c44e0da4453bebb6ee984568e1ea8e9c2881de215dcfba9989"
+      }
+    }
+  }
+}

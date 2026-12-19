@@ -1,0 +1,32 @@
+{
+  "r": 32,
+  "rank": 32,
+  "lora_alpha": 64.0,
+  "lora_scale": 2.0,
+  "fan_in_fan_out": false,
+  "adapter_layers": [
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37
+  ],
+  "target_modules": [
+    "shexp_w2",
+    "wkv",
+    "wo_b",
+    "wq_a",
+    "wq_b"
+  ],
+  "adapter_sha256": "7ba2fd567fc7762c1901c3928c497668542931a5713c1f4b2b6ed0a77693b1a1",
+  "source_export": "tiny-erc2-goldilocks-dpo",
+  "training": {
+    "source": "runs/tinyerc2_1214_goldilocks_dpo_80/ckpt/step-000080/loop",
+    "loop_sha256": "f1a519cb020b485f5a29c4ce075db64ddfd8458129c7b99bd25082d8b426ca0b",
+    "step": 80,
+    "zeroed": false
+  }
+}
