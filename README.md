@@ -5,8 +5,9 @@
 Open-source weights (`MIT`), **`1,091`-task 24-rollout Optimal Trace-Length Database**, balanced **Stage-2 & Stage-3 Focal Triplet Goldilocks DPO preference pairs**, evaluation receipts, and **1-command from-scratch reproduction kit** for **`TinyERC1`** (Stage-1 SFT + Teacher-KL), **`TinyERC2`** (+80-Step Balanced `<think>`-Only Goldilocks DPO), and **`TinyERC3`** (+53-Step On-Policy Focal Same-Prompt Triplet `<think>`-Only DPO): surgical **`17.10M`-parameter (`0.0031%` of `552B`; `17.39M` control-equivalent) single-pass late-layer (`L30–37`) LoRAs** for [`deepseek-ai/DeepSeek-V4.1-Flash-1214`](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214) (`8108c1f4`).
 
 - **Blog Write-Ups:**
-  - **`TinyERC1`:** [`jordisblog.com/posts/tinyerc1-1214/`](https://jordisblog.com/posts/tinyerc1-1214/)
+  - **`TinyERC3` (+53-Step Focal Triplet DPO):** [`jordisblog.com/posts/tinyerc3-1214/`](https://jordisblog.com/posts/tinyerc3-1214/)
   - **`TinyERC2` (+80-Step Goldilocks DPO):** [`jordisblog.com/posts/tinyerc2-1214/`](https://jordisblog.com/posts/tinyerc2-1214/)
+  - **`TinyERC1`:** [`jordisblog.com/posts/tinyerc1-1214/`](https://jordisblog.com/posts/tinyerc1-1214/)
   - **`Hourglass` 60-Minute Benchmark:** [`jordisblog.com/posts/hourglass-benchmark/`](https://jordisblog.com/posts/hourglass-benchmark/)
 - **Hugging Face Weights (`MIT`, native `christopherowen/spark-ds41f` 80-tensor bundles):**
   - **`TinyERC3` (Stage-3 On-Policy Focal Same-Prompt Triplet DPO — Recommended):** [`JordiHugging/DeepSeek-V4.1-Flash-1214-TinyERC3`](https://huggingface.co/JordiHugging/DeepSeek-V4.1-Flash-1214-TinyERC3)
