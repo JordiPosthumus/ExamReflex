@@ -1,0 +1,84 @@
+{
+  "arm": "tiny_erc3_1214",
+  "served_model_name": "deepseek-v4.1-flash-tiny-erc3",
+  "benchmark": "LiveCodeBench v6 hard20_disjoint (15 AtCoder Hard + 5 LeetCode Hard)",
+  "effort": 75,
+  "eval_temp": 1.0,
+  "top_p": 1.0,
+  "max_tokens": 65536,
+  "seeds": [
+    42,
+    43,
+    44,
+    45
+  ],
+  "total_rollouts": 80,
+  "total_passed": 70,
+  "mean_pass_pct": 87.5,
+  "leetcode_hard_passed": "20/20",
+  "atcoder_hard_passed": "50/60",
+  "total_cap_hits": 0,
+  "pooled_median_tokens": 5367.0,
+  "pooled_mean_tokens": 7863.4,
+  "pass_count_histogram_0_to_4": {
+    "0": 2,
+    "1": 0,
+    "2": 0,
+    "3": 2,
+    "4": 16
+  },
+  "per_seed": [
+    {
+      "seed": 42,
+      "n": 20,
+      "passed": 18,
+      "pass_pct": 90.0,
+      "by_platform": {
+        "atcoder": "13/15",
+        "leetcode": "5/5"
+      },
+      "cap_hits": 0,
+      "median_tokens": 4353.5,
+      "mean_tokens": 7911.1
+    },
+    {
+      "seed": 43,
+      "n": 20,
+      "passed": 16,
+      "pass_pct": 80.0,
+      "by_platform": {
+        "atcoder": "11/15",
+        "leetcode": "5/5"
+      },
+      "cap_hits": 0,
+      "median_tokens": 5926.0,
+      "mean_tokens": 8850.6
+    },
+    {
+      "seed": 44,
+      "n": 20,
+      "passed": 18,
+      "pass_pct": 90.0,
+      "by_platform": {
+        "atcoder": "13/15",
+        "leetcode": "5/5"
+      },
+      "cap_hits": 0,
+      "median_tokens": 5029.5,
+      "mean_tokens": 7139.3
+    },
+    {
+      "seed": 45,
+      "n": 20,
+      "passed": 18,
+      "pass_pct": 90.0,
+      "by_platform": {
+        "atcoder": "13/15",
+        "leetcode": "5/5"
+      },
+      "cap_hits": 0,
+      "median_tokens": 5104.0,
+      "mean_tokens": 7552.6
+    }
+  ]
+}

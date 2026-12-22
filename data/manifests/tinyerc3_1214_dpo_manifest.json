@@ -1,0 +1,157 @@
+{
+  "dataset_id": "tinyerc3-focal-triplet-dpo-1214",
+  "stage": "stage3_onpolicy_focal_triplet_think_only_dpo",
+  "base_model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+  "warm_start_checkpoint": {
+    "path": "checkpoints/tiny-erc2",
+    "adapter_sha256": "7ba2fd567fc7762c1901c3928c497668542931a5713c1f4b2b6ed0a77693b1a1"
+  },
+  "teacher_effort": 75,
+  "on_policy_rollout_checkpoint": "checkpoints/tiny-erc2",
+  "release_license": "MIT",
+  "train_file": {
+    "path": "data/tinyerc3_1214_dpo_train.jsonl.gz",
+    "gz_bytes": 2396154,
+    "gz_sha256": "dd3d2c809e6741a9326ccc5c5791706d628f0d4fbc23c1394c838c90380b2db2",
+    "jsonl_bytes": 12792454,
+    "jsonl_sha256": "2dd8ea0d027b533c7ab48391fd318fdbd5e6c296a23b9af464c2dcd8b5cdc517",
+    "total_steps": 53
+  },
+  "holdout_file": {
+    "path": "data/tinyerc3_1214_dpo_holdout.jsonl.gz",
+    "gz_bytes": 289473,
+    "gz_sha256": "d4c263a21f5d9de53ddbe2bcecc0cbec39836da00e9bd97fa46167fbabd1260a",
+    "jsonl_bytes": 1561870,
+    "jsonl_sha256": "afe3caaa5b1a1a023d3debbbc9c1c73e37f9433179a7d1523eec456915adb9de",
+    "total_pairs": 16,
+    "by_regime": {
+      "anti_rush": 8,
+      "anti_spiral": 8
+    }
+  },
+  "val_file": {
+    "path": "data/val_ruler_45_1214.jsonl.gz",
+    "total_rows": 45,
+    "gz_bytes": 241621,
+    "gz_sha256": "fa76fb528bb66db020edb8aadf003862d880375130b47b72dacc52b581c1bd72",
+    "jsonl_bytes": 1493218,
+    "jsonl_sha256": "758a072a5d1783633f937b10b80d7e673b462de863d9e09328608ca915195582",
+    "by_bucket": {
+      "mt_multifile_repos": 16,
+      "mt_solidcraft_cad": 3,
+      "mt_tool_workflows": 15,
+      "st_comp_code": 7,
+      "st_comp_math": 4
+    }
+  },
+  "optimal_trace_length_db": {
+    "path": "data/erc1_1214_optimal_trace_length_db.jsonl",
+    "total_tasks": 1091,
+    "sha256": "a6a333c7b05717978e215c58d4ffb5a134937e4806653cc66e4bc467d453f507"
+  },
+  "composition": {
+    "steps": 53,
+    "same_prompt_triplet_steps": 16,
+    "train_anti_rush_pairs": 53,
+    "train_anti_spiral_pairs": 53,
+    "train_total_pairs": 106,
+    "retention_rows": 53,
+    "retention_direct_rows": 27,
+    "retention_think_rows": 26,
+    "unique_sequences_total": 273,
+    "anti_rush_buckets": {
+      "st_comp_code": 38,
+      "mt_solidcraft_cad": 1,
+      "st_comp_math": 3,
+      "mt_tool_workflows": 6,
+      "mt_midflight_forks": 2,
+      "mt_multifile_repos": 2,
+      "st_codeforces_hard": 1
+    },
+    "anti_spiral_buckets": {
+      "mt_midflight_forks": 17,
+      "mt_multifile_repos": 10,
+      "mt_tool_workflows": 9,
+      "st_comp_code": 12,
+      "mt_solidcraft_cad": 4,
+      "st_comp_math": 1
+    },
+    "median_chosen_think_tokens": 976.5,
+    "median_rejected_think_tokens": 1163.0,
+    "anti_rush_median_chosen_minus_rejected_tok": 171.0,
+    "anti_spiral_median_chosen_minus_rejected_tok": -1027.0
+  },
+  "training_preset": {
+    "preset": "tiny-erc3",
+    "warm_start_reference_policy": "TinyERC2 (pi_ref == checkpoints/tiny-erc2, Step-0 margin == 0.0)",
+    "kl_shield_policy": "Stock DeepSeek-V4.1-Flash-1214 (post-</think> pos_row tail + K2 retention rows)",
+    "architecture": "L30-35 core + L36-37 coda (control=True 1-pass, L0-29 & L38-39 frozen)",
+    "lora_rank": 32,
+    "lora_alpha": 64.0,
+    "scale": 2.0,
+    "targets": [
+      "wq_a",
+      "wkv",
+      "wq_b",
+      "wo_b",
+      "shexp_w2"
+    ],
+    "steps": 53,
+    "pairs_per_step": "2 (1 Anti-Rush PASS > cut-short FAIL + 1 Anti-Spiral PASS > over-thinking FAIL, coupled on same prompt where dual) + 1 Stock RET",
+    "dpo_mask": "focal <think>...</think> only (256t post-divergence fork + 384t pre-</think> tail @ 2.5x union weight, interior mass capped at 640.0, safe span norm min(4.0, bar_l/max(lu,32)); 0.0 outside <think>)",
+    "beta": 2.0,
+    "lam_rpo": 0.08,
+    "lam_kl": 0.25,
+    "lam_ret_kl": 0.25,
+    "kl_window": 128,
+    "kl_topk": 128,
+    "ret_think_kl_window": 192,
+    "ret_think_kl_weight": 0.5,
+    "fork_window": 256,
+    "tail_window": 384,
+    "focal_weight": 2.5,
+    "interior_cap": 640.0,
+    "lr_schedule": "cosine",
+    "lora_lr": 1.1e-06,
+    "warmup_frac": 0.1,
+    "min_lr_ratio": 0.1,
+    "wd": 0.01,
+    "clip": 1.0,
+    "seed": 20261220
+  },
+  "decontamination_13gram": {
+    "ngram": 13,
+    "threshold": 0.2,
+    "unique_sequences_sha256": "1050fb30ab56912ba2347d1eedcbc2c94ed6122f35d94174204b2bf3a451f1fd",
+    "n_in": 273,
+    "n_kept": 273,
+    "contaminated_dropped": 0,
+    "pass": true,
+    "benchmarks_verified": {
+      "agentic19": {
+        "n": 19,
+        "ids_sha256": "ee54ca953d79c48a3f3cdc3234d875978441d7c9a100089449eb9137494bbfa3"
+      },
+      "dsh_hermes16": {
+        "n": 16,
+        "ids_sha256": "3a4dac56179a39aab166d0f7930440bafe7cef87db3e21e09f33b2386879a6a9"
+      },
+      "gpqa_diamond": {
+        "n": 198,
+        "ids_sha256": "6e8758b1e52defc47915335343df7a878c73db2064abd39f275ab65df095677d"
+      },
+      "humaneval": {
+        "n": 164,
+        "ids_sha256": "77da7ef3747c414099876a7a633bba803d6349f5387bfdfedc8f42a6ffc2e6c3"
+      },
+      "livecodebench": {
+        "n": 69,
+        "ids_sha256": "f8324878675e9450dc8050efdeb2ae7db46a512854b5644249fa83f28a1d1e3e"
+      },
+      "mbpp": {
+        "n": 500,
+        "ids_sha256": "af2f2a5fcb10d1c44e0da4453bebb6ee984568e1ea8e9c2881de215dcfba9989"
+      }
+    }
+  }
+}
