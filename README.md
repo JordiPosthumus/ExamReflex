@@ -10,7 +10,7 @@ Open-source weights (`MIT`), **`1,091`-task 24-rollout Optimal Trace-Length Data
   - **`TinyERC2` (+80-Step Goldilocks DPO):** [`jordisblog.com/posts/tinyerc2-1214/`](https://jordisblog.com/posts/tinyerc2-1214/)
   - **`TinyERC1`:** [`jordisblog.com/posts/tinyerc1-1214/`](https://jordisblog.com/posts/tinyerc1-1214/)
   - **`Hourglass` 60-Minute Benchmark:** [`jordisblog.com/posts/hourglass-benchmark/`](https://jordisblog.com/posts/hourglass-benchmark/)
-  - **Procedural 3D WebGL Scenes (`TinyERC4` *Last Ride* & `TinyERC3` *Skeleton Warrior*):** [`jordisblog.com/scenes/`](https://jordisblog.com/scenes/)
+  - **Procedural 3D WebGL Scenes (`TinyERC3` *Last Ride* & *Skeleton Warrior*):** [`jordisblog.com/scenes/`](https://jordisblog.com/scenes/)
 - **Hugging Face Weights (`MIT`, native `christopherowen/spark-ds41f` 80-tensor bundles):**
   - **`TinyERC4` (Stage-4 Dual-Overthinker Focal DPO — *"The Watts Method"*):** [`JordiHugging/DeepSeek-V4.1-Flash-1214-TinyERC4`](https://huggingface.co/JordiHugging/DeepSeek-V4.1-Flash-1214-TinyERC4)
     - Pinned 40-hex weights `revision`: `318c317632c6636ec1fb5ba4eeb6f6392652599e`
