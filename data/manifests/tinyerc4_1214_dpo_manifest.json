@@ -1,0 +1,180 @@
+{
+  "dataset_id": "tinyerc4-dual-overthinker-focal-dpo-1214",
+  "stage": "stage4_onpolicy_dual_overthinker_focal_k3_dsml_dpo",
+  "base_model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+  "warm_start_checkpoint": {
+    "path": "checkpoints/tiny-erc3",
+    "adapter_sha256": "87eeb0dc443bb76df3f8e879918deef274c6ca3da5ab7e2c7dce68557fc14aeb"
+  },
+  "teacher_effort": 75,
+  "on_policy_rollout_checkpoint": "checkpoints/tiny-erc3",
+  "release_license": "MIT",
+  "train_file": {
+    "path": "data/tinyerc4_1214_dpo_train.jsonl.gz",
+    "gz_bytes": 2561291,
+    "gz_sha256": "e2b9c5d91ab11b88bbf577d4b6d7613555b8365a5a75ddd763f888f56b3be751",
+    "jsonl_bytes": 14773957,
+    "jsonl_sha256": "2e95a110c08044d6306ac996f071d7de816e904d92e7e18e4a3c0f15406fb90f",
+    "total_steps": 46
+  },
+  "holdout_file": {
+    "path": "data/tinyerc4_1214_dpo_holdout.jsonl.gz",
+    "gz_bytes": 362322,
+    "gz_sha256": "dc21d33f49732fc5d9e15225c0cb6f9d9845b502941ee02155e02ab0a5bc3412",
+    "jsonl_bytes": 1963413,
+    "jsonl_sha256": "1979efa7d35526f85aa8a60103412b0c7c397ec3504f321fcc1504656e27b4cb",
+    "total_pairs": 20,
+    "by_regime": {
+      "anti_rush": 8,
+      "anti_spiral": 12
+    }
+  },
+  "val_dsml_tool_file": {
+    "path": "data/val_dsml_tool_8_1214.jsonl.gz",
+    "gz_bytes": 15573,
+    "gz_sha256": "1ba8630116f06f214ab0a4961da91ed1f8991383fbff4b35df429271b86037bc",
+    "jsonl_bytes": 150927,
+    "jsonl_sha256": "1e09b6623068b7ca852b1394845291ea0dc6a35fcdbdee213922c032d8b772b2",
+    "total_rows": 8
+  },
+  "val_file": {
+    "path": "data/val_ruler_45_1214.jsonl.gz",
+    "total_rows": 45,
+    "gz_bytes": 241621,
+    "gz_sha256": "fa76fb528bb66db020edb8aadf003862d880375130b47b72dacc52b581c1bd72",
+    "jsonl_bytes": 1493218,
+    "jsonl_sha256": "758a072a5d1783633f937b10b80d7e673b462de863d9e09328608ca915195582",
+    "by_bucket": {
+      "mt_multifile_repos": 16,
+      "mt_solidcraft_cad": 3,
+      "mt_tool_workflows": 15,
+      "st_comp_code": 7,
+      "st_comp_math": 4
+    }
+  },
+  "optimal_trace_length_db": {
+    "path": "data/erc1_1214_optimal_trace_length_db.jsonl",
+    "total_tasks": 1091,
+    "sha256": "a6a333c7b05717978e215c58d4ffb5a134937e4806653cc66e4bc467d453f507"
+  },
+  "composition": {
+    "steps": 46,
+    "same_prompt_triplet_steps": 19,
+    "train_anti_rush_pairs": 46,
+    "train_anti_spiral_pairs": 92,
+    "train_total_pairs": 138,
+    "retention_rows": 46,
+    "retention_direct_rows": 15,
+    "retention_think_rows": 31,
+    "retention_by_source": {
+      "stock_1214_dsml_tool_think": 16,
+      "stock_1214_direct": 15,
+      "stock_1214_think": 15
+    },
+    "unique_sequences_total": 333,
+    "anti_rush_buckets": {
+      "mt_solidcraft_cad": 3,
+      "mt_branch_hygiene": 15,
+      "mt_tool_workflows": 15,
+      "st_comp_math": 6,
+      "mt_test_vs_guess": 6,
+      "st_codeforces_hard": 1
+    },
+    "anti_spiral_buckets": {
+      "mt_multifile_repos": 6,
+      "mt_test_vs_guess": 44,
+      "mt_branch_hygiene": 21,
+      "mt_visual_eyesight": 20,
+      "st_comp_math": 1
+    },
+    "anti_rush_subregimes": {
+      "anti_rush_length": 39,
+      "anti_cowboy_unprobed": 7
+    },
+    "anti_spiral_subregimes": {
+      "anti_armchair_suboptimal_pass": 69,
+      "anti_spiral_fail": 23
+    }
+  },
+  "training_preset": {
+    "preset": "tiny-erc4",
+    "warm_start_reference_policy": "TinyERC3 (pi_ref == checkpoints/tiny-erc3, Step-0 margin == 0.0)",
+    "kl_shield_policy": "Stock DeepSeek-V4.1-Flash-1214 (K3 Turn-Spanning DSML post-</think> + 3-way retention rows)",
+    "architecture": "L30-35 core + L36-37 coda (control=True 1-pass, L0-29 & L38-39 frozen)",
+    "lora_rank": 32,
+    "lora_alpha": 64.0,
+    "scale": 2.0,
+    "targets": [
+      "wq_a",
+      "wkv",
+      "wq_b",
+      "wo_b",
+      "shexp_w2"
+    ],
+    "steps": 46,
+    "pairs_per_step": "1.0x Anti-Rush + (0.5x + 0.5x) Dual Anti-Spiral/Overthinker + 1 Stock 1214 K3 RET",
+    "dpo_mask": "inversion-free Overthinker focal <think>...</think> only (flat 2.5x on >=384t Overthinker spans & 192t/128t substantive divergence fork, <8t bare closers excluded, pre-sabotage cowboy isolation, 640.0 non-focal interior cap; 0.0 outside <think>)",
+    "beta": 2.0,
+    "lam_rpo": 0.08,
+    "lam_kl": 0.25,
+    "lam_ret_kl": 0.25,
+    "kl_window": 128,
+    "kl_per_tool_span_cap": 48,
+    "kl_max_post_positions": 320,
+    "kl_topk": 128,
+    "ret_think_kl_window": 192,
+    "ret_think_kl_weight": 0.5,
+    "fork_window": 192,
+    "div_turn_tail_window": 128,
+    "overthink_span_min": 384,
+    "peak_span_head_window": 192,
+    "peak_span_tail_window": 192,
+    "max_overthink_focal_tokens": 640,
+    "tail_window": 256,
+    "multi_turn_tail_window": 64,
+    "focal_weight": 2.5,
+    "interior_cap": 640.0,
+    "lr_schedule": "cosine",
+    "lora_lr": 1e-06,
+    "warmup_frac": 0.1,
+    "min_lr_ratio": 0.1,
+    "wd": 0.01,
+    "clip": 1.0,
+    "seed": 20261223
+  },
+  "decontamination_13gram": {
+    "ngram": 13,
+    "threshold": 0.2,
+    "unique_sequences_sha256": "7a19e598cd68c3b4cb217c41b095c5346d4ea1df6149df355f80b269861202b1",
+    "n_in": 333,
+    "n_kept": 333,
+    "contaminated_dropped": 0,
+    "pass": true,
+    "benchmarks_verified": {
+      "agentic19": {
+        "n": 19,
+        "ids_sha256": "ee54ca953d79c48a3f3cdc3234d875978441d7c9a100089449eb9137494bbfa3"
+      },
+      "dsh_hermes16": {
+        "n": 16,
+        "ids_sha256": "3a4dac56179a39aab166d0f7930440bafe7cef87db3e21e09f33b2386879a6a9"
+      },
+      "gpqa_diamond": {
+        "n": 198,
+        "ids_sha256": "6e8758b1e52defc47915335343df7a878c73db2064abd39f275ab65df095677d"
+      },
+      "humaneval": {
+        "n": 164,
+        "ids_sha256": "77da7ef3747c414099876a7a633bba803d6349f5387bfdfedc8f42a6ffc2e6c3"
+      },
+      "livecodebench": {
+        "n": 69,
+        "ids_sha256": "f8324878675e9450dc8050efdeb2ae7db46a512854b5644249fa83f28a1d1e3e"
+      },
+      "mbpp": {
+        "n": 500,
+        "ids_sha256": "af2f2a5fcb10d1c44e0da4453bebb6ee984568e1ea8e9c2881de215dcfba9989"
+      }
+    }
+  }
+}

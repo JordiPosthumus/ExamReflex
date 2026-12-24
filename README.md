@@ -1,16 +1,21 @@
-# ExamReflex — `TinyERC1`, `TinyERC2` & `TinyERC3` for `DeepSeek-V4.1-Flash-1214`
+# ExamReflex — `TinyERC1`, `TinyERC2`, `TinyERC3` & `TinyERC4` for `DeepSeek-V4.1-Flash-1214`
 
-![TinyERC3 — On-Policy Focal Same-Prompt Triplet DPO for DeepSeek-V4.1-Flash-1214](assets/tinyerc3_hero.jpg)
+![TinyERC4 — The Watts Method: Dual-Overthinker Focal DPO for DeepSeek-V4.1-Flash-1214](assets/tinyerc4_hero.jpg)
 
-Open-source weights (`MIT`), **`1,091`-task 24-rollout Optimal Trace-Length Database**, balanced **Stage-2 & Stage-3 Focal Triplet Goldilocks DPO preference pairs**, evaluation receipts, and **1-command from-scratch reproduction kit** for **`TinyERC1`** (Stage-1 SFT + Teacher-KL), **`TinyERC2`** (+80-Step Balanced `<think>`-Only Goldilocks DPO), and **`TinyERC3`** (+53-Step On-Policy Focal Same-Prompt Triplet `<think>`-Only DPO): surgical **`17.10M`-parameter (`0.0031%` of `552B`; `17.39M` control-equivalent) single-pass late-layer (`L30–37`) LoRAs** for [`deepseek-ai/DeepSeek-V4.1-Flash-1214`](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214) (`8108c1f4`).
+Open-source weights (`MIT`), **`1,091`-task 24-rollout Optimal Trace-Length Database**, balanced **Stage-2, Stage-3 & Stage-4 Focal Goldilocks / Dual-Overthinker DPO preference pairs**, evaluation receipts, and **1-command from-scratch reproduction kit** for **`TinyERC1`** (Stage-1 SFT + Teacher-KL), **`TinyERC2`** (+80-Step Balanced `<think>`-Only Goldilocks DPO), **`TinyERC3`** (+53-Step On-Policy Focal Same-Prompt Triplet `<think>`-Only DPO), and **`TinyERC4`** (*"The Watts Method"* — +46-Step On-Policy Dual-Overthinker Focal `<think>`-Only DPO + `K3` Turn-Spanning DSML KL): surgical **`17.10M`-parameter (`0.0031%` of `552B`; `65 MiB`) single-pass late-layer (`L30–37`) LoRAs** for [`deepseek-ai/DeepSeek-V4.1-Flash-1214`](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214) (`8108c1f4`).
 
 - **Blog Write-Ups:**
+  - **`TinyERC4` (*"Watt's Up with TinyERC4?"* — +46-Step Dual-Overthinker Focal DPO):** [`jordisblog.com/posts/tinyerc4-1214/`](https://jordisblog.com/posts/tinyerc4-1214/)
   - **`TinyERC3` (+53-Step Focal Triplet DPO):** [`jordisblog.com/posts/tinyerc3-1214/`](https://jordisblog.com/posts/tinyerc3-1214/)
   - **`TinyERC2` (+80-Step Goldilocks DPO):** [`jordisblog.com/posts/tinyerc2-1214/`](https://jordisblog.com/posts/tinyerc2-1214/)
   - **`TinyERC1`:** [`jordisblog.com/posts/tinyerc1-1214/`](https://jordisblog.com/posts/tinyerc1-1214/)
   - **`Hourglass` 60-Minute Benchmark:** [`jordisblog.com/posts/hourglass-benchmark/`](https://jordisblog.com/posts/hourglass-benchmark/)
+  - **Procedural 3D WebGL Scenes (`TinyERC4` *Last Ride* & `TinyERC3` *Skeleton Warrior*):** [`jordisblog.com/scenes/`](https://jordisblog.com/scenes/)
 - **Hugging Face Weights (`MIT`, native `christopherowen/spark-ds41f` 80-tensor bundles):**
-  - **`TinyERC3` (Stage-3 On-Policy Focal Same-Prompt Triplet DPO — Recommended):** [`JordiHugging/DeepSeek-V4.1-Flash-1214-TinyERC3`](https://huggingface.co/JordiHugging/DeepSeek-V4.1-Flash-1214-TinyERC3)
+  - **`TinyERC4` (Stage-4 Dual-Overthinker Focal DPO — *"The Watts Method"*):** [`JordiHugging/DeepSeek-V4.1-Flash-1214-TinyERC4`](https://huggingface.co/JordiHugging/DeepSeek-V4.1-Flash-1214-TinyERC4)
+    - Pinned 40-hex weights `revision`: `318c317632c6636ec1fb5ba4eeb6f6392652599e`
+    - Pinned `adapter_model.safetensors` `sha256` (`checkpoints/tiny-erc4`): `f4ac6a4f8d7aad42007abebb8926ab919cce7e790bf38e49950be4d85d68e949`
+  - **`TinyERC3` (Stage-3 On-Policy Focal Same-Prompt Triplet DPO):** [`JordiHugging/DeepSeek-V4.1-Flash-1214-TinyERC3`](https://huggingface.co/JordiHugging/DeepSeek-V4.1-Flash-1214-TinyERC3)
     - Pinned 40-hex weights `revision`: `43acfdccb245164c7ec072eb13be9502a997c3e8`
     - Pinned `adapter_model.safetensors` `sha256` (`checkpoints/tiny-erc3`): `87eeb0dc443bb76df3f8e879918deef274c6ca3da5ab7e2c7dce68557fc14aeb`
   - **`TinyERC2` (Stage-2 Goldilocks DPO):** [`JordiHugging/DeepSeek-V4.1-Flash-1214-TinyERC2`](https://huggingface.co/JordiHugging/DeepSeek-V4.1-Flash-1214-TinyERC2)
@@ -104,20 +109,20 @@ Interleaved 3-boot `A1 → B → A2` Sonar qualification on an isolated, gateway
 
 ## 3. Serving on `christopherowen/spark-ds41f` & 5-Second Audit
 
-### A. Serving `TinyERC3` (`TinyERC2` / `TinyERC1`) on a `3`-Node DGX Spark `tp3-triangle` Cluster
+### A. Serving `TinyERC4` (`TinyERC3` / `TinyERC2` / `TinyERC1`) on a `3`-Node DGX Spark `tp3-triangle` Cluster
 
-Add the pinned `"lora"` block to your `spark-ds41f` profile (fetched and SHA-256 verified across all ranks automatically by `bin/spark doctor --download`), or point `"path"` at `checkpoints/tiny-erc3`:
+Add the pinned `"ultra"` / `"lora"` block to your `spark-ds41f` profile (fetched and SHA-256 verified across all ranks automatically by `bin/spark doctor --download`), or point `"path"` at `checkpoints/tiny-erc4`:
 
 ```json
-"lora": {
+"ultra": {
   "served_model_name": "deepseek-v4.1-flash-ultra",
-  "repo": "JordiHugging/DeepSeek-V4.1-Flash-1214-TinyERC3",
-  "revision": "43acfdccb245164c7ec072eb13be9502a997c3e8",
-  "sha256": "87eeb0dc443bb76df3f8e879918deef274c6ca3da5ab7e2c7dce68557fc14aeb"
+  "repo": "JordiHugging/DeepSeek-V4.1-Flash-1214-TinyERC4",
+  "revision": "318c317632c6636ec1fb5ba4eeb6f6392652599e",
+  "sha256": "f4ac6a4f8d7aad42007abebb8926ab919cce7e790bf38e49950be4d85d68e949"
 }
 ```
 
-*(For Stage-2 `TinyERC2`, use `"repo": "JordiHugging/DeepSeek-V4.1-Flash-1214-TinyERC2"`, `"revision": "51d564197d509291d07c404eba56d9143664ee7b"`, `"sha256": "7ba2fd567fc7762c1901c3928c497668542931a5713c1f4b2b6ed0a77693b1a1"`. For Stage-1 `TinyERC1`, use `"repo": "JordiHugging/DeepSeek-V4.1-Flash-1214-TinyERC1"`, `"revision": "90d5ec3fccc37538a81ef84ca7a8e293e1696e21"`, `"sha256": "799ae05da3b626ad55a54be191968a31d9652f2a49daaa9d89803d37bde334f3"`.)*
+*(For Stage-3 `TinyERC3`, use `"repo": "JordiHugging/DeepSeek-V4.1-Flash-1214-TinyERC3"`, `"revision": "43acfdccb245164c7ec072eb13be9502a997c3e8"`, `"sha256": "87eeb0dc443bb76df3f8e879918deef274c6ca3da5ab7e2c7dce68557fc14aeb"`. For Stage-2 `TinyERC2`, use `"repo": "JordiHugging/DeepSeek-V4.1-Flash-1214-TinyERC2"`, `"revision": "51d564197d509291d07c404eba56d9143664ee7b"`, `"sha256": "7ba2fd567fc7762c1901c3928c497668542931a5713c1f4b2b6ed0a77693b1a1"`. For Stage-1 `TinyERC1`, use `"repo": "JordiHugging/DeepSeek-V4.1-Flash-1214-TinyERC1"`, `"revision": "90d5ec3fccc37538a81ef84ca7a8e293e1696e21"`, `"sha256": "799ae05da3b626ad55a54be191968a31d9652f2a49daaa9d89803d37bde334f3"`.)*
 
 ### B. Audit Checkpoints, SHA-256 Digests, 6-Suite 13-Gram Seals & Paired `GPQA` Tables in 5 Seconds
 
@@ -132,6 +137,7 @@ python3 scripts/verify_repo_hygiene.py
 python3 scripts/reproduce_from_scratch.py --preset tiny-erc1 --verify-only
 python3 scripts/reproduce_from_scratch.py --preset tiny-erc2 --verify-only
 python3 scripts/reproduce_from_scratch.py --preset tiny-erc3 --verify-only
+python3 scripts/reproduce_from_scratch.py --preset tiny-erc4 --verify-only
 
 # 3. Recompute the 792-sample 4-epoch paired GPQA Diamond tables (Stock 1214 vs TinyERC1 & TinyERC2):
 python3 scripts/score_gpqa_domains.py
@@ -153,6 +159,8 @@ python3 scripts/score_gpqa_domains.py --paired \
 | `data/tinyerc2_1214_dpo_holdout.jsonl.gz` | **`11` unseen pairs:** Disjoint out-of-sample preference holdout (`4` Anti-Rush + `7` Anti-Spiral; `0` train overlap) | `1d0d4ca660a388c2...` | **`0` collisions** (included in `352 / 352`) |
 | `data/tinyerc3_1214_dpo_train.jsonl.gz` (`tinyerc3_1214_dpo_manifest.json`) | **`53` balanced steps (`106` pairs + `53` RET):** On-policy `TinyERC2` focal triplets (`16` coupled same-prompt triplet steps, `0` prose/lit) | Verified in manifest | **`0` collisions** (`273 / 273` unique clean) |
 | `data/tinyerc3_1214_dpo_holdout.jsonl.gz` | **`16` unseen pairs:** `8` Anti-Rush + `8` Anti-Spiral disjoint same-prompt holdout pairs (`0` train overlap) | Verified in manifest | **`0` collisions** (included in `273 / 273`) |
+| `data/tinyerc4_1214_dpo_train.jsonl.gz` (`tinyerc4_1214_dpo_manifest.json`) | **`46` Dual-Overthinker steps (`138` pairs + `46` 3-way Stock RET):** On-policy `TinyERC3` Test-Not-Guess, Multi-Angle Visual & Workspace Hygiene pairs + `K3` Turn-Spanning DSML KL | Verified in manifest | **`0` collisions** (`333 / 333` unique clean) |
+| `data/tinyerc4_1214_dpo_holdout.jsonl.gz` | **`20` unseen pairs:** `8` Anti-Rush + `12` Anti-Spiral disjoint same-prompt holdout pairs (`0` train overlap) + `data/val_dsml_tool_8_1214.jsonl.gz` (`8` pure DSML rows) | Verified in manifest | **`0` collisions** (included in `333 / 333`) |
 | `data/val_ruler_45_1214.jsonl.gz` | **`45` rows:** Immutable held-out validation ruler (`0` task or sequence overlap with train) | `758a072a5d178363...` | **`0` collisions** (`45 / 45` clean) |
 | `data/erc1_1214_optimal_trace_length_db.jsonl` | **`1,091` tasks:** Full 24-rollout `Q1..Q4` accuracy-by-length quartiles & `L_floor(Q)` regime database | `a6a333c7b0571797...` | Verified clean |
 
@@ -197,6 +205,15 @@ python3 scripts/reproduce_from_scratch.py \
   --pack /path/to/stq-model \
   --entries /path/to/b20_entries \
   --out-dir ./runs/tiny-erc3-spark
+
+# Run 1-command Stage-4 Dual-Overthinker Focal DPO (`TinyERC3 -> TinyERC4`, 46 steps, "The Watts Method") on MLX:
+python3 scripts/reproduce_from_scratch.py \
+  --preset tiny-erc4 \
+  --backend mlx \
+  --trainer-dir ../mlx-stq-trainer \
+  --pack /path/to/stq-model \
+  --entries /path/to/b20_entries \
+  --out-dir ./runs/tiny-erc4-spark
 ```
 
 ### Path B — Multi-GPU Linux CUDA (`PyTorch Boundary-30` Reference Trainer)

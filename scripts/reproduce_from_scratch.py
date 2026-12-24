@@ -44,6 +44,7 @@ MANIFEST_BY_PRESET: dict[str, Path] = {
     "clean720-1214": REPO_ROOT / "data" / "manifests" / "clean720_1214_manifest.json",
     "tiny-erc2": REPO_ROOT / "data" / "manifests" / "tinyerc2_1214_dpo_manifest.json",
     "tiny-erc3": REPO_ROOT / "data" / "manifests" / "tinyerc3_1214_dpo_manifest.json",
+    "tiny-erc4": REPO_ROOT / "data" / "manifests" / "tinyerc4_1214_dpo_manifest.json",
 }
 
 SHIPPED_CKPT_BY_PRESET: dict[str, Path] = {
@@ -51,6 +52,7 @@ SHIPPED_CKPT_BY_PRESET: dict[str, Path] = {
     "clean720-1214": REPO_ROOT / "checkpoints" / "tiny-erc1",
     "tiny-erc2": REPO_ROOT / "checkpoints" / "tiny-erc2",
     "tiny-erc3": REPO_ROOT / "checkpoints" / "tiny-erc3",
+    "tiny-erc4": REPO_ROOT / "checkpoints" / "tiny-erc4",
 }
 
 
@@ -94,7 +96,7 @@ def verify_dataset_and_decontam(preset: str, extra_bench_files: list[Path] | Non
     val_tids = {r.get("task_id") for r in val_rows if r.get("task_id")}
     comp = mf["composition"]
 
-    if preset in ("tiny-erc2", "tiny-erc3"):
+    if preset in ("tiny-erc2", "tiny-erc3", "tiny-erc4"):
         hold_rel = mf["holdout_file"]["path"]
         hold_gz = (REPO_ROOT / hold_rel).read_bytes()
         if sha256_bytes(hold_gz) != mf["holdout_file"]["gz_sha256"]:
@@ -121,10 +123,23 @@ def verify_dataset_and_decontam(preset: str, extra_bench_files: list[Path] | Non
         ):
             raise ValueError(f"{train_rel}: step/RET mismatch ({n_steps}, {n_ret_d}, {n_ret_t}) vs {comp}")
 
+        if "val_dsml_tool_file" in mf:
+            vdsml_info = mf["val_dsml_tool_file"]
+            vdsml_gz = (REPO_ROOT / vdsml_info["path"]).read_bytes()
+            if sha256_bytes(vdsml_gz) != vdsml_info["gz_sha256"]:
+                raise ValueError(f"{vdsml_info['path']}: gz_sha256 mismatch")
+            vdsml_raw = gzip.decompress(vdsml_gz)
+            if sha256_bytes(vdsml_raw) != vdsml_info["jsonl_sha256"]:
+                raise ValueError(f"{vdsml_info['path']}: uncompressed jsonl_sha256 mismatch")
+
         flat_train: list[dict[str, Any]] = []
         train_tids: set[str] = set()
+        n_pairs_total = 0
         for sr in train_rows:
-            for pk in ("anti_rush", "anti_spiral"):
+            for pk in ("anti_rush", "anti_spiral", "anti_spiral_2"):
+                if not sr.get(pk):
+                    continue
+                n_pairs_total += 1
                 flat_train.extend([sr[pk]["pos_row"], sr[pk]["neg_row"]])
                 if sr[pk].get("task_id"):
                     train_tids.add(str(sr[pk]["task_id"]))
@@ -152,7 +167,7 @@ def verify_dataset_and_decontam(preset: str, extra_bench_files: list[Path] | Non
             "warm_start_checkpoint": mf["warm_start_checkpoint"]["path"],
             "train_path": train_rel,
             "steps": n_steps,
-            "preference_pairs": 2 * n_steps,
+            "preference_pairs": n_pairs_total,
             "retention_rows": n_ret_d + n_ret_t,
             "holdout_path": hold_rel,
             "holdout_pairs": len(hold_rows),
@@ -225,9 +240,13 @@ def build_backend_command(
     export_dtype: str,
     dry_run: bool,
 ) -> list[str]:
-    if preset in ("tiny-erc2", "tiny-erc3"):
-        script_name = "train_tinyerc2_dpo.py" if preset == "tiny-erc2" else "train_tinyerc3_dpo.py"
-        init_name = "tiny-erc1" if preset == "tiny-erc2" else "tiny-erc2"
+    if preset in ("tiny-erc2", "tiny-erc3", "tiny-erc4"):
+        script_by_preset = {
+            "tiny-erc2": ("train_tinyerc2_dpo.py", "tiny-erc1"),
+            "tiny-erc3": ("train_tinyerc3_dpo.py", "tiny-erc2"),
+            "tiny-erc4": ("train_tinyerc4_dpo.py", "tiny-erc3"),
+        }
+        script_name, init_name = script_by_preset[preset]
         cmd = [
             python_exe,
             "-B",
@@ -282,7 +301,7 @@ def build_backend_command(
 
 
 def run_self_test() -> None:
-    for preset in ("tiny-erc1", "clean720-1214", "tiny-erc2", "tiny-erc3"):
+    for preset in ("tiny-erc1", "clean720-1214", "tiny-erc2", "tiny-erc3", "tiny-erc4"):
         rep = verify_dataset_and_decontam(preset)
         assert rep["train_val_overlap"] == 0
         assert len(rep["decontam_6suite_verified"]) == 6
@@ -317,7 +336,7 @@ def main() -> None:
     ap.add_argument("--self-test", action="store_true")
     ap.add_argument("--verify-only", action="store_true", help="Verify datasets, manifests & shipped spark-ds41f checkpoint")
     ap.add_argument("--dry-run", action="store_true", help="Verify datasets, print backend training command/plan & exit")
-    ap.add_argument("--preset", choices=("tiny-erc1", "clean720-1214", "tiny-erc2", "tiny-erc3"), default="tiny-erc3")
+    ap.add_argument("--preset", choices=("tiny-erc1", "clean720-1214", "tiny-erc2", "tiny-erc3", "tiny-erc4"), default="tiny-erc4")
     ap.add_argument("--backend", choices=("mlx", "pytorch-cuda"), default="mlx")
     ap.add_argument("--out-dir", type=Path, default=None, help="Output directory for spark-ds41f native LoRA bundle")
     ap.add_argument("--export-dtype", choices=("F32", "BF16"), default="F32")

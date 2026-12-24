@@ -1,0 +1,32 @@
+{
+  "r": 32,
+  "rank": 32,
+  "lora_alpha": 64.0,
+  "lora_scale": 2.0,
+  "fan_in_fan_out": false,
+  "adapter_layers": [
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37
+  ],
+  "target_modules": [
+    "shexp_w2",
+    "wkv",
+    "wo_b",
+    "wq_a",
+    "wq_b"
+  ],
+  "adapter_sha256": "f4ac6a4f8d7aad42007abebb8926ab919cce7e790bf38e49950be4d85d68e949",
+  "source_export": "tiny-erc4-goldilocks-dpo",
+  "training": {
+    "source": "checkpoints/tiny-erc4-goldilocks-dpo/mlx_1pass",
+    "loop_sha256": "903be988a8b23448f117039d91db91c466970e1a8f9b0cdfbebf6d9c5d005d74",
+    "step": 46,
+    "zeroed": false
+  }
+}
