@@ -291,6 +291,98 @@ def active_lora_param_count(rank: int = 32, layers: tuple[int, ...] = DEFAULT_LA
 # PyTorch Boundary-30 LoRA Adapters, Loss & Suffix Execution
 # ---------------------------------------------------------------------------
 
+def chunked_weighted_nll(
+    pred_logits: Any,
+    targets: Any,
+    weights_np: np.ndarray,
+    *,
+    chunk_size: int = 256,
+) -> Any:
+    """Compute exact FP32 weighted NLL in `chunk_size` slices to avoid full `[T, V]` FP32 materialization."""
+    import torch
+    import torch.nn.functional as F
+
+    n = int(pred_logits.shape[0])
+    total = pred_logits[:0].to(torch.float32).sum()
+    step = max(1, int(chunk_size))
+    weights = np.asarray(weights_np, dtype=np.float32)
+    for c0 in range(0, n, step):
+        c1 = min(n, c0 + step)
+        w_np = weights[c0:c1]
+        if not np.any(w_np != 0.0):
+            continue
+        lg_c = pred_logits[c0:c1].to(torch.float32)
+        lp_c = F.log_softmax(lg_c, dim=-1)
+        tgt_c = targets[c0:c1].unsqueeze(-1)
+        nll_c = -lp_c.gather(dim=-1, index=tgt_c).squeeze(-1)
+        w_t = torch.from_numpy(w_np).to(device=pred_logits.device, dtype=torch.float32)
+        total = total + torch.sum(nll_c * w_t)
+    return total
+
+
+def chunked_masked_mean_logp(
+    logits: Any,
+    row: dict[str, Any],
+    mask_np: np.ndarray,
+    *,
+    chunk_size: int = 256,
+) -> Any:
+    """Compute exact masked mean token log-probability over `logits[ls-1 : len(ids)-1]` in chunks."""
+    import torch
+
+    ids = row["input_ids"]
+    ls = int(row["loss_start"])
+    n = len(ids) - ls
+    pred_logits = logits[ls - 1 : ls - 1 + n]
+    targets = torch.tensor(ids[ls : ls + n], dtype=torch.long, device=pred_logits.device)
+    nll_sum = chunked_weighted_nll(pred_logits, targets, mask_np, chunk_size=chunk_size)
+    denom = max(1.0, float(np.asarray(mask_np, dtype=np.float32).sum()))
+    return -nll_sum / denom
+
+
+def select_cached_topk_for_rel(
+    entry: dict[str, Any],
+    req_rel: np.ndarray,
+    device: Any,
+) -> tuple[Any, Any]:
+    """Slice cached teacher top-k tensors so they align 1:1 with `req_rel` positions."""
+    import torch
+
+    tk_idx = entry["topk_idx"]
+    tk_lp = entry["topk_logp"]
+    req = np.asarray(req_rel, dtype=np.int64)
+    if len(req) == 0:
+        return tk_idx[:0].to(device), tk_lp[:0].to(device)
+
+    cached_rel = entry.get("kl_rel")
+    if cached_rel is not None:
+        c_rel = (
+            cached_rel.detach().cpu().numpy().astype(np.int64, copy=False)
+            if isinstance(cached_rel, torch.Tensor)
+            else np.asarray(cached_rel, dtype=np.int64)
+        )
+        if len(c_rel) == 0:
+            raise ValueError(
+                f"Cached Boundary-30 kl_rel is empty but {len(req)} KL positions were requested; "
+                "re-run Boundary-30 caching for this dataset."
+            )
+        loc = np.searchsorted(c_rel, req)
+        if np.any(loc >= len(c_rel)) or not np.array_equal(c_rel[loc], req):
+            raise ValueError(
+                "Cached Boundary-30 kl_rel does not cover all requested KL positions; "
+                "re-run Boundary-30 caching for this dataset."
+            )
+        loc_t = torch.from_numpy(loc.astype(np.int64))
+        return tk_idx[loc_t].to(device), tk_lp[loc_t].to(device)
+
+    if int(tk_idx.shape[0]) != len(req):
+        raise ValueError(
+            f"Legacy Boundary-30 cache length mismatch: cached topk has {int(tk_idx.shape[0])} rows "
+            f"but {len(req)} KL positions were requested; re-run Boundary-30 caching for this dataset."
+        )
+    return tk_idx.to(device), tk_lp.to(device)
+
+
 def _build_pytorch_components():
     import torch
     import torch.nn as nn
@@ -352,17 +444,15 @@ def _build_pytorch_components():
         ids = row["input_ids"]
         ls = obj["ls"]
         n = obj["n"]
-        pred_logits = logits_full[ls - 1 : ls - 1 + n].to(torch.float32)
+        pred_logits = logits_full[ls - 1 : ls - 1 + n]
         targets = torch.tensor(ids[ls : ls + n], dtype=torch.long, device=pred_logits.device)
 
-        ce_loss = pred_logits.sum() * 0.0
         if obj["is_sup"]:
-            log_probs = F.log_softmax(pred_logits, dim=-1)
-            token_nll = -log_probs.gather(dim=-1, index=targets.unsqueeze(-1)).squeeze(-1)
-            ce_w = torch.from_numpy(obj["ce_w"]).to(pred_logits.device)
-            ce_loss = torch.sum(token_nll * ce_w)
+            ce_loss = chunked_weighted_nll(pred_logits, targets, obj["ce_w"])
+        else:
+            ce_loss = pred_logits[:0].to(torch.float32).sum()
 
-        kl_loss = pred_logits.sum() * 0.0
+        kl_loss = pred_logits[:0].to(torch.float32).sum()
         kl_rel = obj["kl_rel"]
         if obj["w_kl"] > 0.0 and len(kl_rel) > 0:
             rel_t = torch.from_numpy(kl_rel).to(device=pred_logits.device, dtype=torch.long)
@@ -462,34 +552,76 @@ def cache_boundary30_states(
     cache_dir: Path,
     cfg: PyTorchB30Config,
     device: str = "cuda",
+    *,
+    kl_positions_fn: Any = None,
+    row_key_fn: Any = None,
 ) -> int:
     """Run frozen `L0..29` once per unique row to cache `Boundary-30` hidden states + `T=1` top-128 teacher log-probs."""
     import torch
     import torch.nn.functional as F
-    from transformers import AutoModelForCausalLM
 
     cache_dir.mkdir(parents=True, exist_ok=True)
+    key_fn = row_key_fn if row_key_fn is not None else (lambda r: row_hex_key(r["input_ids"]))
+    kl_fn = kl_positions_fn if kl_positions_fn is not None else (lambda r: compute_row_objective(r, cfg)["kl_rel"])
+
     unique_rows: dict[str, dict[str, Any]] = {}
+    kl_rel_by_hx: dict[str, np.ndarray] = {}
     for r in rows:
-        hx = row_hex_key(r["input_ids"])
+        hx = key_fn(r)
+        rel = np.unique(np.asarray(kl_fn(r), dtype=np.int64))
         if hx not in unique_rows:
             unique_rows[hx] = r
+            kl_rel_by_hx[hx] = rel
+        elif len(rel) > 0:
+            kl_rel_by_hx[hx] = np.union1d(kl_rel_by_hx[hx], rel)
 
-    todo = [hx for hx in sorted(unique_rows) if not (cache_dir / f"{hx}.pt").is_file()]
+    todo: list[str] = []
+    for hx in sorted(unique_rows):
+        pt_path = cache_dir / f"{hx}.pt"
+        if not pt_path.is_file():
+            todo.append(hx)
+            continue
+        req_rel = kl_rel_by_hx[hx]
+        ent = torch.load(str(pt_path), map_location="cpu", weights_only=True)
+        cached_rel = ent.get("kl_rel")
+        if cached_rel is not None:
+            c_rel = (
+                cached_rel.detach().cpu().numpy().astype(np.int64, copy=False)
+                if isinstance(cached_rel, torch.Tensor)
+                else np.asarray(cached_rel, dtype=np.int64)
+            )
+            if len(req_rel) > 0 and not np.all(np.isin(req_rel, c_rel)):
+                todo.append(hx)
+        elif kl_positions_fn is not None and int(ent["topk_idx"].shape[0]) != len(req_rel):
+            todo.append(hx)
+
     if not todo:
         print(f"[b30-cache] All {len(unique_rows)} Boundary-30 entries already cached in {cache_dir}.")
         return 0
 
+    uncached_mm = [hx for hx in todo if hx.startswith("mm1_") or bool(unique_rows[hx].get("image_sha256s"))]
+    if uncached_mm:
+        raise ValueError(
+            f"Found {len(uncached_mm)} uncached multimodal Boundary-30 row(s) (e.g. {uncached_mm[0]}); "
+            f"precomputed Boundary-30 .pt states are required in {cache_dir} because raw image tensors "
+            "are not stored in the JSONL dataset."
+        )
+
+    from transformers import AutoModelForCausalLM
+
+    use_auto_map = device == "auto" or device.startswith("cuda")
     print(f"[b30-cache] Loading {model_dir} on {device} to cache {len(todo)} Boundary-30 states...")
     model = AutoModelForCausalLM.from_pretrained(
         str(model_dir),
         torch_dtype=torch.bfloat16,
         trust_remote_code=True,
-        device_map="auto" if device.startswith("cuda") else device,
+        device_map="auto" if use_auto_map else device,
     )
     model.eval()
     backbone = getattr(model, "model", model)
     layers = backbone.layers
+    emb_mod = getattr(backbone, "embed_tokens", model)
+    inp_dev = next(emb_mod.parameters()).device
 
     captured: dict[str, torch.Tensor] = {}
 
@@ -502,12 +634,11 @@ def cache_boundary30_states(
         with torch.no_grad():
             for idx_r, hx in enumerate(todo, 1):
                 r = unique_rows[hx]
-                obj = compute_row_objective(r, cfg)
-                inp = torch.tensor([r["input_ids"][:-1]], dtype=torch.long, device=device)
+                ls = int(r["loss_start"])
+                kl_rel = kl_rel_by_hx[hx]
+                inp = torch.tensor([r["input_ids"][:-1]], dtype=torch.long, device=inp_dev)
                 out = model(input_ids=inp, use_cache=False)
                 logits = out.logits[0]  # [seq_len, vocab]
-                ls = obj["ls"]
-                kl_rel = obj["kl_rel"]
                 if len(kl_rel) > 0:
                     abs_pos = torch.from_numpy(kl_rel + (ls - 1)).to(device=logits.device, dtype=torch.long)
                     sub_logits = logits[abs_pos].to(torch.float32)
@@ -520,6 +651,7 @@ def cache_boundary30_states(
                 torch.save(
                     {
                         "h30": captured["h30"][0],
+                        "kl_rel": torch.from_numpy(kl_rel.astype(np.int64)).cpu(),
                         "topk_idx": topk_idx.to(torch.int32).cpu(),
                         "topk_logp": topk_lp.to(torch.float32).cpu(),
                     },
@@ -611,12 +743,9 @@ def train_boundary30_from_cache(
                 logits = forward_from_b30(entry["h30"])
                 obj = compute_row_objective(vr, cfg)
                 ls, n = obj["ls"], obj["n"]
-                pred = logits[ls - 1 : ls - 1 + n].to(torch.float32)
+                pred = logits[ls - 1 : ls - 1 + n]
                 tgt = torch.tensor(vr["input_ids"][ls : ls + n], dtype=torch.long, device=pred.device)
-                lp = F.log_softmax(pred, dim=-1)
-                tok_nll = -lp.gather(dim=-1, index=tgt.unsqueeze(-1)).squeeze(-1)
-                ce_w = torch.from_numpy(obj["ce_w"]).to(pred.device)
-                nlls.append(float(torch.sum(tok_nll * ce_w).cpu().item()))
+                nlls.append(float(chunked_weighted_nll(pred, tgt, obj["ce_w"]).cpu().item()))
         return float(np.mean(nlls)) if nlls else 0.0
 
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -826,6 +955,81 @@ def run_self_test() -> None:
                 assert grad_norm > 0.0, "Expected non-zero LoRA gradient across L30..37"
                 opt.step()
                 step_losses.append(tot_s)
+
+            # Verify chunked FP32 log_softmax matches full FP32 forward & backward grads
+            lg_ref = torch.randn(23, vocab_mini, dtype=torch.float32, requires_grad=True)
+            lg_chk = lg_ref.detach().clone().requires_grad_(True)
+            tg_chk = torch.randint(0, vocab_mini, (23,), dtype=torch.long)
+            w_chk = np.zeros(23, dtype=np.float32)
+            w_chk[0:5] = 0.25
+            w_chk[15:21] = 0.50  # middle chunk [7:14] is intentionally all-zero
+            ref_nll = torch.sum(
+                -F.log_softmax(lg_ref, dim=-1).gather(dim=-1, index=tg_chk.unsqueeze(-1)).squeeze(-1)
+                * torch.from_numpy(w_chk)
+            )
+            chk_nll = chunked_weighted_nll(lg_chk, tg_chk, w_chk, chunk_size=7)
+            assert torch.allclose(ref_nll, chk_nll, rtol=1e-6, atol=1e-6)
+            ref_nll.backward()
+            chk_nll.backward()
+            assert float((lg_ref.grad - lg_chk.grad).abs().max().item()) < 1e-6
+
+            synth_row_chk = {"input_ids": [0] * 4 + tg_chk.tolist(), "loss_start": 4}
+            lg_lp_ref = torch.randn(26, vocab_mini, dtype=torch.float32, requires_grad=True)
+            lg_lp_chk = lg_lp_ref.detach().clone().requires_grad_(True)
+            lp_ref = (
+                torch.sum(
+                    F.log_softmax(lg_lp_ref[3:26], dim=-1)
+                    .gather(dim=-1, index=tg_chk.unsqueeze(-1))
+                    .squeeze(-1)
+                    * torch.from_numpy(w_chk)
+                )
+                / float(w_chk.sum())
+            )
+            lp_chk = chunked_masked_mean_logp(lg_lp_chk, synth_row_chk, w_chk, chunk_size=7)
+            assert torch.allclose(lp_ref, lp_chk, rtol=1e-6, atol=1e-6)
+            lp_ref.backward()
+            lp_chk.backward()
+            assert float((lg_lp_ref.grad - lg_lp_chk.grad).abs().max().item()) < 1e-6
+
+            zero_out = chunked_weighted_nll(lg_chk.detach().clone().requires_grad_(True), tg_chk, np.zeros(23, dtype=np.float32), chunk_size=7)
+            assert float(zero_out.item()) == 0.0 and zero_out.requires_grad
+
+            # Verify select_cached_topk_for_rel with weights_only=True reload & legacy cache checks
+            cache_tmp = Path(tmp) / "topk_test.pt"
+            c_rel = np.array([2, 5, 9, 14], dtype=np.int64)
+            c_idx = torch.arange(4 * 8, dtype=torch.int32).view(4, 8)
+            c_lp = torch.linspace(-4.0, -0.1, 4 * 8, dtype=torch.float32).view(4, 8)
+            torch.save({"kl_rel": torch.from_numpy(c_rel), "topk_idx": c_idx, "topk_logp": c_lp}, str(cache_tmp))
+            reloaded = torch.load(str(cache_tmp), map_location="cpu", weights_only=True)
+            sel_i, sel_l = select_cached_topk_for_rel(reloaded, c_rel, torch.device("cpu"))
+            assert torch.equal(sel_i, c_idx) and torch.equal(sel_l, c_lp)
+            sub_i, sub_l = select_cached_topk_for_rel(reloaded, np.array([5, 14], dtype=np.int64), torch.device("cpu"))
+            assert torch.equal(sub_i, c_idx[[1, 3]]) and torch.equal(sub_l, c_lp[[1, 3]])
+            legacy_ent = {"topk_idx": c_idx, "topk_logp": c_lp}
+            leg_i, leg_l = select_cached_topk_for_rel(legacy_ent, np.array([0, 1, 2, 3], dtype=np.int64), torch.device("cpu"))
+            assert torch.equal(leg_i, c_idx) and torch.equal(leg_l, c_lp)
+            for bad_ent, bad_req in ((reloaded, np.array([5, 99], dtype=np.int64)), (legacy_ent, np.array([0, 1], dtype=np.int64))):
+                try:
+                    select_cached_topk_for_rel(bad_ent, bad_req, torch.device("cpu"))
+                    raise AssertionError("Expected ValueError on mismatched cached KL positions")
+                except ValueError:
+                    pass
+
+            # Verify cache_boundary30_states fails fast on uncached multimodal mm1_ row
+            mm_row = {"input_ids": [1, 129264, 5, 6], "loss_start": 2, "image_sha256s": ["a" * 64], "row_hex": "mm1_" + ("a" * 64)}
+            try:
+                cache_boundary30_states(
+                    Path(tmp) / "missing_model",
+                    [mm_row],
+                    Path(tmp) / "mm_cache",
+                    test_cfg,
+                    device="cpu",
+                    kl_positions_fn=lambda _r: np.array([0], dtype=np.int64),
+                    row_key_fn=lambda r: r["row_hex"],
+                )
+                raise AssertionError("Expected ValueError on uncached multimodal row")
+            except ValueError as exc:
+                assert "multimodal" in str(exc)
 
             # Verify step-0 B=0 moved on all 80 tensors and loss decreased on deterministic replay
             raw_st = Path(tmp) / "raw_after_2steps.safetensors"

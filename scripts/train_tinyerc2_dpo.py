@@ -657,6 +657,43 @@ def run_mlx_backend(
     )
 
 
+def build_pytorch_dpo_kl_plan(
+    step_records: list[dict[str, Any]],
+    cfg: TinyERC2Config,
+    pt_cfg: Any,
+) -> dict[str, np.ndarray]:
+    """Precompute DPO masks and exact `pos_row`/`ret_row` KL positions keyed by Boundary-30 row hash."""
+    import train_exam_reflex_pytorch as PT
+
+    kl_by_key: dict[str, np.ndarray] = {}
+
+    def _register(row: dict[str, Any], rel: np.ndarray) -> None:
+        hx = PT.row_hex_key(row["input_ids"])
+        rel_arr = np.unique(np.asarray(rel, dtype=np.int64))
+        if hx not in kl_by_key:
+            kl_by_key[hx] = rel_arr
+        elif len(rel_arr) > 0:
+            kl_by_key[hx] = np.union1d(kl_by_key[hx], rel_arr)
+
+    for sr in step_records:
+        for pk in ("anti_rush", "anti_spiral"):
+            pr = sr[pk]
+            m_p, m_n, m_post = build_pair_dpo_masks(
+                pr["pos_row"], pr["neg_row"], turn_norm_think=cfg.turn_norm_think
+            )
+            rel_p = build_pos_post_think_kl_positions(m_post, cfg.kl_window)
+            pr["m_dpo_pos"], pr["m_dpo_neg"], pr["m_post_pos"] = m_p, m_n, m_post
+            pr["rel_kl_pos"] = rel_p
+            _register(pr["pos_row"], rel_p)
+        r_copy = dict(sr["ret_row"])
+        r_copy["kind"] = "ret"
+        ret_obj = PT.compute_row_objective(r_copy, pt_cfg)
+        sr["ret_rel"] = ret_obj["kl_rel"]
+        sr["ret_pos_w"] = ret_obj["kl_pos_w"]
+        _register(sr["ret_row"], sr["ret_rel"])
+    return kl_by_key
+
+
 def run_pytorch_cuda_backend(
     *,
     cfg: TinyERC2Config,
@@ -694,12 +731,20 @@ def run_pytorch_cuda_backend(
         export_dtype=export_dtype,
     )
 
+    kl_by_key = build_pytorch_dpo_kl_plan(step_records, cfg, pt_cfg)
     all_rows: list[dict[str, Any]] = list(ruler_rows)
     for sr in step_records:
         all_rows.extend([sr["anti_rush"]["pos_row"], sr["anti_rush"]["neg_row"], sr["anti_spiral"]["pos_row"], sr["anti_spiral"]["neg_row"], sr["ret_row"]])
     for hp in holdout_records:
         all_rows.extend([hp["pos_row"], hp["neg_row"]])
-    PT.cache_boundary30_states(model_dir, all_rows, b30_cache, pt_cfg, device=device)
+    PT.cache_boundary30_states(
+        model_dir,
+        all_rows,
+        b30_cache,
+        pt_cfg,
+        device=device,
+        kl_positions_fn=lambda r: kl_by_key.get(PT.row_hex_key(r["input_ids"]), np.zeros(0, dtype=np.int64)),
+    )
 
     use_auto = device == "auto" or device.startswith("cuda")
     full_model = AutoModelForCausalLM.from_pretrained(
@@ -751,14 +796,7 @@ def run_pytorch_cuda_backend(
         return full_model.lm_head(h.to(head_dev))[0], entry
 
     def masked_mean_lp(logits: torch.Tensor, row: dict[str, Any], mask_np: np.ndarray) -> torch.Tensor:
-        ids = row["input_ids"]
-        ls = int(row["loss_start"])
-        n = len(ids) - ls
-        pred = logits[ls - 1 : ls - 1 + n].to(torch.float32)
-        tgt = torch.tensor(ids[ls : ls + n], dtype=torch.long, device=pred.device)
-        lp = F.log_softmax(pred, dim=-1).gather(dim=-1, index=tgt.unsqueeze(-1)).squeeze(-1)
-        m = torch.from_numpy(mask_np).to(device=pred.device, dtype=torch.float32)
-        return torch.sum(lp * m) / torch.clamp(torch.sum(m), min=1.0)
+        return PT.chunked_masked_mean_logp(logits, row, mask_np)
 
     # Precompute Step-0 pi_ref == TinyERC1 masked <think> log-probs
     full_model.eval()
@@ -766,13 +804,12 @@ def run_pytorch_cuda_backend(
         for sr in step_records:
             for pk in ("anti_rush", "anti_spiral"):
                 pr = sr[pk]
-                m_p, m_n, m_post = build_pair_dpo_masks(pr["pos_row"], pr["neg_row"], turn_norm_think=cfg.turn_norm_think)
-                pr["m_dpo_pos"], pr["m_dpo_neg"], pr["m_post_pos"] = m_p, m_n, m_post
                 lg_p, _ = forward_from_b30(pr["pos_row"])
                 lg_n, _ = forward_from_b30(pr["neg_row"])
-                pr["lp_pos_ref"] = float(masked_mean_lp(lg_p, pr["pos_row"], m_p).cpu().item())
-                pr["lp_neg_ref"] = float(masked_mean_lp(lg_n, pr["neg_row"], m_n).cpu().item())
+                pr["lp_pos_ref"] = float(masked_mean_lp(lg_p, pr["pos_row"], pr["m_dpo_pos"]).cpu().item())
+                pr["lp_neg_ref"] = float(masked_mean_lp(lg_n, pr["neg_row"], pr["m_dpo_neg"]).cpu().item())
 
+    _, _, F, _, sparse_topk_teacher_kl, _ = PT._build_pytorch_components()
     lora_params = list(registry.values())
     opt = torch.optim.AdamW(lora_params, lr=cfg.lora_lr, weight_decay=cfg.wd, betas=(0.9, 0.999), eps=1e-8)
 
@@ -791,20 +828,24 @@ def run_pytorch_cuda_backend(
             lp_neg = masked_mean_lp(lg_n, pr["neg_row"], pr["m_dpo_neg"])
             margin = (lp_pos - pr["lp_pos_ref"]) - (lp_neg - pr["lp_neg_ref"])
             pair_loss = F.softplus(-cfg.beta * margin) - cfg.lam_rpo * lp_pos
-            if cfg.lam_kl > 0.0 and ent_p["topk_idx"].numel() > 0:
-                p_copy = dict(pr["pos_row"])
-                p_copy["kind"] = "ret"
-                _, kl_info = PT._build_pytorch_components()[5](lg_p, p_copy, pt_cfg, ent_p["topk_idx"].to(lg_p.device), ent_p["topk_logp"].to(lg_p.device))
-                # kl_info already tracked inside loss; compute post-</think> Stock KL directly:
-                kl_loss, _ = PT._build_pytorch_components()[5](lg_p, p_copy, pt_cfg, ent_p["topk_idx"].to(lg_p.device), ent_p["topk_logp"].to(lg_p.device))
-                pair_loss = pair_loss + 0.5 * kl_loss
+            if cfg.lam_kl > 0.0 and len(pr["rel_kl_pos"]) > 0:
+                ls_p = int(pr["pos_row"]["loss_start"])
+                rel_p = pr["rel_kl_pos"]
+                tk_idx, tk_lp = PT.select_cached_topk_for_rel(ent_p, rel_p, lg_p.device)
+                abs_p = torch.from_numpy(rel_p + (ls_p - 1)).to(device=lg_p.device, dtype=torch.long)
+                pos_w_p = torch.full((len(rel_p),), 1.0 / float(len(rel_p)), device=lg_p.device, dtype=torch.float32)
+                kl_loss = sparse_topk_teacher_kl(lg_p[abs_p], tk_idx, tk_lp, pos_w_p)
+                pair_loss = pair_loss + (0.5 * cfg.lam_kl) * kl_loss
             (0.5 * pair_loss).backward()
 
-        if cfg.lam_ret_kl > 0.0:
-            r_copy = dict(sr["ret_row"])
-            r_copy["kind"] = "ret"
-            lg_r, ent_r = forward_from_b30(r_copy)
-            ret_loss, _ = PT._build_pytorch_components()[5](lg_r, r_copy, pt_cfg, ent_r["topk_idx"].to(lg_r.device), ent_r["topk_logp"].to(lg_r.device))
+        if cfg.lam_ret_kl > 0.0 and len(sr["ret_rel"]) > 0:
+            lg_r, ent_r = forward_from_b30(sr["ret_row"])
+            ls_r = int(sr["ret_row"]["loss_start"])
+            rel_r = sr["ret_rel"]
+            tk_idx, tk_lp = PT.select_cached_topk_for_rel(ent_r, rel_r, lg_r.device)
+            abs_r = torch.from_numpy(rel_r + (ls_r - 1)).to(device=lg_r.device, dtype=torch.long)
+            pos_w_r = torch.from_numpy(sr["ret_pos_w"]).to(device=lg_r.device, dtype=torch.float32)
+            ret_loss = cfg.lam_ret_kl * sparse_topk_teacher_kl(lg_r[abs_r], tk_idx, tk_lp, pos_w_r)
             ret_loss.backward()
 
         torch.nn.utils.clip_grad_norm_(lora_params, max_norm=cfg.clip)
@@ -902,13 +943,71 @@ def run_self_test() -> None:
         steps = load_jsonl_any(train_gz)
         holds = load_jsonl_any(hold_gz)
         assert len(steps) == 80 and len(holds) == 11
+        import train_exam_reflex_pytorch as PT
+        cfg2_test = TinyERC2Config()
+        pt_cfg2 = PT.PyTorchB30Config(
+            preset="tiny-erc2",
+            steps=cfg2_test.steps,
+            kl_window=cfg2_test.kl_window,
+            kl_topk=cfg2_test.kl_topk,
+            ret_think_kl_window=cfg2_test.ret_think_kl_window,
+            ret_think_kl_weight=cfg2_test.ret_think_kl_weight,
+        )
+        kl_by_key = build_pytorch_dpo_kl_plan(steps, cfg2_test, pt_cfg2)
         for sr in steps:
             for pk in ("anti_rush", "anti_spiral"):
-                m_p, m_n, _ = build_pair_dpo_masks(sr[pk]["pos_row"], sr[pk]["neg_row"], turn_norm_think=True)
-                assert float(m_p.sum()) >= 1.0 and float(m_n.sum()) >= 1.0
+                pr = sr[pk]
+                assert float(pr["m_dpo_pos"].sum()) >= 1.0 and float(pr["m_dpo_neg"].sum()) >= 1.0
+                hx_p = PT.row_hex_key(pr["pos_row"]["input_ids"])
+                assert np.all(np.isin(pr["rel_kl_pos"], kl_by_key[hx_p]))
+            hx_r = PT.row_hex_key(sr["ret_row"]["input_ids"])
+            assert np.all(np.isin(sr["ret_rel"], kl_by_key[hx_r]))
         for hp in holds:
             m_p, m_n, _ = build_pair_dpo_masks(hp["pos_row"], hp["neg_row"], turn_norm_think=True)
             assert float(m_p.sum()) >= 1.0 and float(m_n.sum()) >= 1.0
+
+    # Optional synthetic PyTorch autograd check for chunked logp + aligned sparse KL
+    try:
+        import train_exam_reflex_pytorch as PT
+        torch, _, F, _, sparse_topk_teacher_kl, _ = PT._build_pytorch_components()
+        has_torch = True
+    except ImportError:
+        has_torch = False
+    if has_torch:
+        torch.manual_seed(20261218)
+        v_sz = 32
+        lg_p = torch.randn(20, v_sz, requires_grad=True)
+        lg_n = torch.randn(18, v_sz, requires_grad=True)
+        lg_r = torch.randn(22, v_sz, requires_grad=True)
+        r_p = {"input_ids": [1, 2, 3, 4] + [i % v_sz for i in range(16)], "loss_start": 4}
+        r_n = {"input_ids": [1, 2, 3, 4] + [(i + 3) % v_sz for i in range(14)], "loss_start": 4}
+        m_p = np.array([1.0] * 6 + [0.0] * 10, dtype=np.float32)
+        m_n = np.array([1.0] * 5 + [0.0] * 9, dtype=np.float32)
+        rel_p = np.array([6, 9, 12, 15], dtype=np.int64)
+        rel_r = np.array([1, 4, 14, 17], dtype=np.int64)
+        ent_p = {
+            "kl_rel": torch.from_numpy(rel_p),
+            "topk_idx": torch.arange(8, dtype=torch.int32).unsqueeze(0).expand(len(rel_p), -1).contiguous(),
+            "topk_logp": torch.full((len(rel_p), 8), -math.log(8.0), dtype=torch.float32),
+        }
+        ent_r = {
+            "kl_rel": torch.from_numpy(rel_r),
+            "topk_idx": torch.arange(8, dtype=torch.int32).unsqueeze(0).expand(len(rel_r), -1).contiguous(),
+            "topk_logp": torch.full((len(rel_r), 8), -math.log(8.0), dtype=torch.float32),
+        }
+        lp_p = PT.chunked_masked_mean_logp(lg_p, r_p, m_p, chunk_size=5)
+        lp_n = PT.chunked_masked_mean_logp(lg_n, r_n, m_n, chunk_size=5)
+        margin = (lp_p - float(lp_p.detach())) - (lp_n - float(lp_n.detach()))
+        ti_p, tl_p = PT.select_cached_topk_for_rel(ent_p, rel_p, lg_p.device)
+        ti_r, tl_r = PT.select_cached_topk_for_rel(ent_r, rel_r, lg_r.device)
+        kl_p = sparse_topk_teacher_kl(lg_p[torch.from_numpy(rel_p + 3)], ti_p, tl_p, torch.full((len(rel_p),), 1.0 / len(rel_p)))
+        kl_r = sparse_topk_teacher_kl(lg_r[torch.from_numpy(rel_r + 3)], ti_r, tl_r, torch.full((len(rel_r),), 1.0 / len(rel_r)))
+        loss = 0.5 * (F.softplus(-2.0 * margin) - 0.10 * lp_p + 0.125 * kl_p) + 0.25 * kl_r
+        assert math.isfinite(float(loss.item()))
+        loss.backward()
+        assert lg_p.grad is not None and float(lg_p.grad.abs().sum().item()) > 0.0
+        assert lg_n.grad is not None and float(lg_n.grad.abs().sum().item()) > 0.0
+        assert lg_r.grad is not None and float(lg_r.grad.abs().sum().item()) > 0.0
 
     print(
         "[train_tinyerc2_dpo] self-test PASSED "
