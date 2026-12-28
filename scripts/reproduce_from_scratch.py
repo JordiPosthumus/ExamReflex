@@ -45,6 +45,7 @@ MANIFEST_BY_PRESET: dict[str, Path] = {
     "tiny-erc2": REPO_ROOT / "data" / "manifests" / "tinyerc2_1214_dpo_manifest.json",
     "tiny-erc3": REPO_ROOT / "data" / "manifests" / "tinyerc3_1214_dpo_manifest.json",
     "tiny-erc4": REPO_ROOT / "data" / "manifests" / "tinyerc4_1214_dpo_manifest.json",
+    "tiny-erc5": REPO_ROOT / "data" / "manifests" / "tinyerc5_1214_dpo_manifest.json",
 }
 
 SHIPPED_CKPT_BY_PRESET: dict[str, Path] = {
@@ -53,6 +54,7 @@ SHIPPED_CKPT_BY_PRESET: dict[str, Path] = {
     "tiny-erc2": REPO_ROOT / "checkpoints" / "tiny-erc2",
     "tiny-erc3": REPO_ROOT / "checkpoints" / "tiny-erc3",
     "tiny-erc4": REPO_ROOT / "checkpoints" / "tiny-erc4",
+    "tiny-erc5": REPO_ROOT / "checkpoints" / "tiny-erc5",
 }
 
 
@@ -96,7 +98,7 @@ def verify_dataset_and_decontam(preset: str, extra_bench_files: list[Path] | Non
     val_tids = {r.get("task_id") for r in val_rows if r.get("task_id")}
     comp = mf["composition"]
 
-    if preset in ("tiny-erc2", "tiny-erc3", "tiny-erc4"):
+    if preset in ("tiny-erc2", "tiny-erc3", "tiny-erc4", "tiny-erc5"):
         hold_rel = mf["holdout_file"]["path"]
         hold_gz = (REPO_ROOT / hold_rel).read_bytes()
         if sha256_bytes(hold_gz) != mf["holdout_file"]["gz_sha256"]:
@@ -240,11 +242,12 @@ def build_backend_command(
     export_dtype: str,
     dry_run: bool,
 ) -> list[str]:
-    if preset in ("tiny-erc2", "tiny-erc3", "tiny-erc4"):
+    if preset in ("tiny-erc2", "tiny-erc3", "tiny-erc4", "tiny-erc5"):
         script_by_preset = {
             "tiny-erc2": ("train_tinyerc2_dpo.py", "tiny-erc1"),
             "tiny-erc3": ("train_tinyerc3_dpo.py", "tiny-erc2"),
             "tiny-erc4": ("train_tinyerc4_dpo.py", "tiny-erc3"),
+            "tiny-erc5": ("train_tinyerc5_dpo.py", "tiny-erc4"),
         }
         script_name, init_name = script_by_preset[preset]
         cmd = [
@@ -301,7 +304,7 @@ def build_backend_command(
 
 
 def run_self_test() -> None:
-    for preset in ("tiny-erc1", "clean720-1214", "tiny-erc2", "tiny-erc3", "tiny-erc4"):
+    for preset in ("tiny-erc1", "clean720-1214", "tiny-erc2", "tiny-erc3", "tiny-erc4", "tiny-erc5"):
         rep = verify_dataset_and_decontam(preset)
         assert rep["train_val_overlap"] == 0
         assert len(rep["decontam_6suite_verified"]) == 6
@@ -336,7 +339,7 @@ def main() -> None:
     ap.add_argument("--self-test", action="store_true")
     ap.add_argument("--verify-only", action="store_true", help="Verify datasets, manifests & shipped spark-ds41f checkpoint")
     ap.add_argument("--dry-run", action="store_true", help="Verify datasets, print backend training command/plan & exit")
-    ap.add_argument("--preset", choices=("tiny-erc1", "clean720-1214", "tiny-erc2", "tiny-erc3", "tiny-erc4"), default="tiny-erc4")
+    ap.add_argument("--preset", choices=("tiny-erc1", "clean720-1214", "tiny-erc2", "tiny-erc3", "tiny-erc4", "tiny-erc5"), default="tiny-erc5")
     ap.add_argument("--backend", choices=("mlx", "pytorch-cuda"), default="mlx")
     ap.add_argument("--out-dir", type=Path, default=None, help="Output directory for spark-ds41f native LoRA bundle")
     ap.add_argument("--export-dtype", choices=("F32", "BF16"), default="F32")

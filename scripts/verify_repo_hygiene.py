@@ -109,6 +109,9 @@ def main() -> None:
     verify_spark_native_checkpoint(REPO_ROOT / "checkpoints" / "tiny-erc4")
     print("[hygiene] Verified checkpoints/tiny-erc4 spark-ds41f native SHA-256 & 80-tensor header.")
 
+    verify_spark_native_checkpoint(REPO_ROOT / "checkpoints" / "tiny-erc5")
+    print("[hygiene] Verified checkpoints/tiny-erc5 spark-ds41f native SHA-256 & 80-tensor header.")
+
     verify_checkpoint_bundle(REPO_ROOT / "checkpoints" / "simple-candidate-1")
     print("[hygiene] Verified checkpoints/simple-candidate-1 (1017 appendix) SHA-256 digests & clean safetensors headers.")
 
@@ -121,6 +124,7 @@ def main() -> None:
         "train_tinyerc2_dpo.py",
         "train_tinyerc3_dpo.py",
         "train_tinyerc4_dpo.py",
+        "train_tinyerc5_dpo.py",
         "reproduce_from_scratch.py",
         "score_gpqa_domains.py",
         "eval_gpqa_diamond.py",

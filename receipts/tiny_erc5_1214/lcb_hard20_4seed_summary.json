@@ -1,0 +1,90 @@
+{
+  "arm": "tiny_erc5_1214",
+  "served_model_name": "deepseek-v4.1-flash-tiny-erc5",
+  "benchmark": "LiveCodeBench v6 hard20_disjoint (15 AtCoder Hard + 5 LeetCode Hard)",
+  "effort": 75,
+  "eval_temp": 1.0,
+  "top_p": 1.0,
+  "max_tokens": 65536,
+  "seeds": [
+    42,
+    43,
+    44,
+    45
+  ],
+  "total_rollouts": 80,
+  "total_passed": 68,
+  "mean_pass_pct": 85.0,
+  "leetcode_hard_passed": "19/20",
+  "atcoder_hard_passed": "49/60",
+  "total_cap_hits": 0,
+  "pooled_median_tokens": 4376.5,
+  "pooled_mean_tokens": 8322.1,
+  "pass_count_histogram_0_to_4": {
+    "0": 2,
+    "1": 0,
+    "2": 0,
+    "3": 4,
+    "4": 14
+  },
+  "per_question_passes": {
+    "3692": 4,
+    "3725": 4,
+    "3733": 4,
+    "3762": 3,
+    "3765": 4,
+    "abc388_g": 4,
+    "abc391_e": 3,
+    "abc392_f": 0,
+    "abc393_d": 4,
+    "abc393_e": 4,
+    "abc393_f": 4,
+    "abc394_e": 4,
+    "abc398_f": 4,
+    "abc399_e": 3,
+    "abc399_f": 4,
+    "arc190_a": 0,
+    "arc192_d": 4,
+    "arc195_b": 4,
+    "arc196_a": 3,
+    "arc196_d": 4
+  },
+  "per_seed": [
+    {
+      "seed": 42,
+      "n": 20,
+      "passed": 17,
+      "total": 20,
+      "acc_pct": 85.0,
+      "mean_tokens": 9190.9,
+      "median_tokens": 4123.0
+    },
+    {
+      "seed": 43,
+      "n": 20,
+      "passed": 18,
+      "total": 20,
+      "acc_pct": 90.0,
+      "mean_tokens": 7511.3,
+      "median_tokens": 5171.5
+    },
+    {
+      "seed": 44,
+      "n": 20,
+      "passed": 18,
+      "total": 20,
+      "acc_pct": 90.0,
+      "mean_tokens": 7987.9,
+      "median_tokens": 4844.0
+    },
+    {
+      "seed": 45,
+      "n": 20,
+      "passed": 15,
+      "total": 20,
+      "acc_pct": 75.0,
+      "mean_tokens": 8598.4,
+      "median_tokens": 3622.0
+    }
+  ]
+}

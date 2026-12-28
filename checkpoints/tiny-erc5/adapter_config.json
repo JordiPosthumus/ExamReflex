@@ -1,0 +1,32 @@
+{
+  "r": 32,
+  "rank": 32,
+  "lora_alpha": 64.0,
+  "lora_scale": 2.0,
+  "fan_in_fan_out": false,
+  "adapter_layers": [
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37
+  ],
+  "target_modules": [
+    "shexp_w2",
+    "wkv",
+    "wo_b",
+    "wq_a",
+    "wq_b"
+  ],
+  "adapter_sha256": "6198d55a1782f1a1bf0148a510ebad1b50bba1d880c4ecec9365a838f6b3adce",
+  "source_export": "tiny-erc5-dpo",
+  "training": {
+    "source": "checkpoints/tiny-erc5/mlx_1pass",
+    "loop_sha256": "384d116bf0a2f0ac66ac702312ca71655015273ba78075cb3e3ddd0adc849980",
+    "step": 120,
+    "zeroed": false
+  }
+}
