@@ -26,10 +26,12 @@ from __future__ import annotations
 import argparse
 import gzip
 import hashlib
+import io
 import json
 from pathlib import Path
 import subprocess
 import sys
+import tarfile
 from typing import Any
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
@@ -134,6 +136,33 @@ def verify_dataset_and_decontam(preset: str, extra_bench_files: list[Path] | Non
             if sha256_bytes(vdsml_raw) != vdsml_info["jsonl_sha256"]:
                 raise ValueError(f"{vdsml_info['path']}: uncompressed jsonl_sha256 mismatch")
 
+        mm1_archive_verified = 0
+        if "mm1_images_file" in mf:
+            mm_info = mf["mm1_images_file"]
+            mm_gz = (REPO_ROOT / mm_info["path"]).read_bytes()
+            if sha256_bytes(mm_gz) != mm_info["gz_sha256"]:
+                raise ValueError(f"{mm_info['path']}: gz_sha256 mismatch")
+            mm_tar = gzip.decompress(mm_gz)
+            if sha256_bytes(mm_tar) != mm_info["tar_sha256"]:
+                raise ValueError(f"{mm_info['path']}: uncompressed tar_sha256 mismatch")
+            archived_shas: set[str] = set()
+            with tarfile.open(fileobj=io.BytesIO(mm_tar), mode="r:") as tf:
+                for member in tf.getmembers():
+                    if not member.isfile() or not member.name.endswith(".png") or len(member.name) != 68:
+                        raise ValueError(f"Unexpected member {member.name!r} in {mm_info['path']}")
+                    expected_sha = member.name[:-4]
+                    fobj = tf.extractfile(member)
+                    assert fobj is not None
+                    raw_png = fobj.read()
+                    if sha256_bytes(raw_png) != expected_sha:
+                        raise ValueError(f"PNG SHA-256 mismatch for {member.name} in {mm_info['path']}")
+                    archived_shas.add(expected_sha)
+            if len(archived_shas) != int(mm_info["unique_images"]):
+                raise ValueError(
+                    f"{mm_info['path']}: expected {mm_info['unique_images']} PNGs, got {len(archived_shas)}"
+                )
+            mm1_archive_verified = len(archived_shas)
+
         flat_train: list[dict[str, Any]] = []
         train_tids: set[str] = set()
         n_pairs_total = 0
@@ -164,6 +193,16 @@ def verify_dataset_and_decontam(preset: str, extra_bench_files: list[Path] | Non
             if collisions != 0:
                 raise ValueError(f"Live 13-gram scan detected {collisions} collisions against {extra_bench_files}")
             live_13gram_checked = len(bench_ngrams)
+        if "mm1_images_file" in mf:
+            needed_shas: set[str] = set()
+            for r in flat_train:
+                needed_shas.update(r.get("image_sha256s") or [])
+            for hp in hold_rows:
+                for rk in ("pos_row", "neg_row"):
+                    needed_shas.update(hp[rk].get("image_sha256s") or [])
+            missing_shas = needed_shas - archived_shas
+            if missing_shas:
+                raise ValueError(f"Missing {len(missing_shas)} multimodal PNG(s) in {mf['mm1_images_file']['path']}")
         return {
             "preset": preset,
             "warm_start_checkpoint": mf["warm_start_checkpoint"]["path"],
@@ -173,6 +212,7 @@ def verify_dataset_and_decontam(preset: str, extra_bench_files: list[Path] | Non
             "retention_rows": n_ret_d + n_ret_t,
             "holdout_path": hold_rel,
             "holdout_pairs": len(hold_rows),
+            "mm1_unique_images_verified": mm1_archive_verified,
             "train_jsonl_sha256": mf["train_file"]["jsonl_sha256"],
             "val_path": val_rel,
             "val_rows": len(val_rows),

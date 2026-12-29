@@ -37,6 +37,17 @@
     "jsonl_sha256": "1e09b6623068b7ca852b1394845291ea0dc6a35fcdbdee213922c032d8b772b2",
     "total_rows": 8
   },
+  "mm1_images_file": {
+    "path": "data/tinyerc5_1214_mm1_images.tar.gz",
+    "unique_images": 790,
+    "format": "png",
+    "license": "MIT",
+    "raw_png_bytes": 2205933,
+    "tar_bytes": 2805760,
+    "tar_sha256": "45ef43b0176a8205383fe1b1607b4456d9c9a0f5ce3668b10ab298da26df9d6d",
+    "gz_bytes": 1515575,
+    "gz_sha256": "228ff3354f2cb1e9ee25dea40675108826104ba0531723d15b09c5adb0979b97"
+  },
   "val_file": {
     "path": "data/val_ruler_45_1214.jsonl.gz",
     "total_rows": 45,

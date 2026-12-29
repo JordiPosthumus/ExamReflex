@@ -685,6 +685,7 @@ def run_pytorch_cuda_backend(
     source_export: str | None = None,
     row_key_fn: Any = None,
     selected_step: int | None = None,
+    mm_images_tar: Path | None = None,
 ) -> dict[str, Any]:
     import gc
     import torch
@@ -723,6 +724,7 @@ def run_pytorch_cuda_backend(
         all_rows.append(sr["ret_row"])
     for hp in holdout_records:
         all_rows.extend([hp["pos_row"], hp["neg_row"]])
+    mm_images_map = PT.load_mm1_images_archive(mm_images_tar) if (mm_images_tar is not None and mm_images_tar.is_file()) else None
     PT.cache_boundary30_states(
         model_dir,
         all_rows,
@@ -731,6 +733,7 @@ def run_pytorch_cuda_backend(
         device=device,
         kl_positions_fn=lambda r: kl_by_key.get(key_fn(r), np.zeros(0, dtype=np.int64)),
         row_key_fn=key_fn,
+        mm_images_map=mm_images_map,
     )
 
     use_auto = device == "auto" or device.startswith("cuda")

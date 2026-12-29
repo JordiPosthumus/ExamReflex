@@ -22,6 +22,7 @@ License: MIT.
 from __future__ import annotations
 
 import argparse
+import base64
 from dataclasses import asdict, dataclass
 import hashlib
 import json
@@ -38,7 +39,11 @@ if str(REPO_ROOT / "scripts") not in sys.path:
     sys.path.insert(0, str(REPO_ROOT / "scripts"))
 
 from export_spark_ds41f_lora import verify_spark_native_bundle  # noqa: E402
-from train_exam_reflex_pytorch import row_hex_key as pytorch_text_row_hex_key  # noqa: E402
+from train_exam_reflex_pytorch import (  # noqa: E402
+    load_mm1_images_archive,
+    plan_dsv41_image_grid,
+    row_hex_key as pytorch_text_row_hex_key,
+)
 from train_tinyerc2_dpo import load_jsonl_any  # noqa: E402
 from train_tinyerc4_dpo import (  # noqa: E402
     TinyERC4Config,
@@ -105,6 +110,39 @@ def pytorch_b30_row_key(row: dict[str, Any]) -> str:
     return pytorch_text_row_hex_key(row["input_ids"])
 
 
+def export_rehydrated_mm1_rows_jsonl(
+    step_records: list[dict[str, Any]],
+    holdout_records: list[dict[str, Any]],
+    mm_images_tar: Path,
+    out_jsonl: Path,
+) -> int:
+    """Write deduplicated multimodal `mm1_` rows with `_image_data_urls` hydrated for MLX `mxfp4_b20_produce.py --rows-jsonl`."""
+    images_map = load_mm1_images_archive(mm_images_tar)
+    seen: dict[str, dict[str, Any]] = {}
+    for sr in step_records:
+        for _, _, pr in step_pair_slots(sr):
+            for rk in ("pos_row", "neg_row"):
+                r = pr[rk]
+                if r.get("image_sha256s"):
+                    seen.setdefault(row_entry_hex(r), r)
+    for hp in holdout_records:
+        for rk in ("pos_row", "neg_row"):
+            r = hp[rk]
+            if r.get("image_sha256s"):
+                seen.setdefault(row_entry_hex(r), r)
+    out_jsonl.parent.mkdir(parents=True, exist_ok=True)
+    with out_jsonl.open("w", encoding="utf-8") as f:
+        for hx in sorted(seen):
+            row = dict(seen[hx])
+            row["row_hex"] = hx
+            row["_image_data_urls"] = [
+                "data:image/png;base64," + base64.b64encode(images_map[sh]).decode("ascii")
+                for sh in (row.get("image_sha256s") or ())
+            ]
+            f.write(json.dumps(row, ensure_ascii=False) + "\n")
+    return len(seen)
+
+
 def run_self_test() -> None:
     cfg = TinyERC5Config()
 
@@ -168,6 +206,20 @@ def run_self_test() -> None:
             m_p, m_n, _ = build_pair_focal_dpo_masks(hp, cfg)
             assert float(m_p.sum()) >= 1.0 and float(m_n.sum()) >= 1.0
         assert len(mm_train_keys) == 207 and len(mm_train_keys | mm_hold_keys) == 226
+        mm_tar_gz = REPO_ROOT / "data" / "tinyerc5_1214_mm1_images.tar.gz"
+        if mm_tar_gz.is_file():
+            import struct
+            mm_imgs = load_mm1_images_archive(mm_tar_gz)
+            assert len(mm_imgs) == 790
+            for sr in steps:
+                for _, _, pr in step_pair_slots(sr):
+                    for rk in ("pos_row", "neg_row"):
+                        r = pr[rk]
+                        for sh, (st, en) in zip(r.get("image_sha256s") or (), r.get("image_spans") or ()):
+                            raw_png = mm_imgs[sh]
+                            w, h = struct.unpack(">II", raw_png[16:24])
+                            lh, lw, _, _ = plan_dsv41_image_grid(w, h)
+                            assert (en - st) == (lh * (lw + 1) + 2)
 
     # Optional synthetic PyTorch autograd check for multimodal mm1_ keying + K3 KL
     try:
@@ -249,6 +301,13 @@ def main() -> None:
     ap.add_argument("--mlx-cache-limit-gb", type=float, default=16.0)
     ap.add_argument("--model-dir", type=Path, default=Path("./DeepSeek-V4.1-Flash-1214"))
     ap.add_argument("--b30-cache", type=Path, default=REPO_ROOT / "b30_cache")
+    ap.add_argument("--mm-images-tar", type=Path, default=REPO_ROOT / "data" / "tinyerc5_1214_mm1_images.tar.gz")
+    ap.add_argument(
+        "--rehydrate-mm1-jsonl",
+        type=Path,
+        default=None,
+        help="Optional path to export the 226 unique mm1_ rows hydrated with base64 PNGs for MLX mxfp4_b20_produce.py --rows-jsonl",
+    )
     ap.add_argument("--device", default="cuda")
     args = ap.parse_args()
 
@@ -269,6 +328,10 @@ def main() -> None:
     )
     step_records = load_jsonl_any(args.steps_jsonl)[: cfg.steps]
     holdout_records = load_jsonl_any(args.holdout_jsonl)
+    if args.rehydrate_mm1_jsonl is not None:
+        n_mm = export_rehydrated_mm1_rows_jsonl(step_records, holdout_records, args.mm_images_tar, args.rehydrate_mm1_jsonl)
+        print(f"[train_tinyerc5_dpo] Rehydrated {n_mm} unique mm1_ multimodal rows -> {args.rehydrate_mm1_jsonl}")
+        return
     ruler_rows = load_jsonl_any(args.ruler_jsonl)
     val_dsml_rows = load_jsonl_any(args.val_dsml_jsonl)
     total_pairs = sum(len(step_pair_slots(s)) for s in step_records)
@@ -281,6 +344,7 @@ def main() -> None:
         "holdout_file": str(args.holdout_jsonl.relative_to(REPO_ROOT) if args.holdout_jsonl.is_relative_to(REPO_ROOT) else args.holdout_jsonl),
         "ruler_file": str(args.ruler_jsonl.relative_to(REPO_ROOT) if args.ruler_jsonl.is_relative_to(REPO_ROOT) else args.ruler_jsonl),
         "val_dsml_file": str(args.val_dsml_jsonl.relative_to(REPO_ROOT) if args.val_dsml_jsonl.is_relative_to(REPO_ROOT) else args.val_dsml_jsonl),
+        "mm_images_tar": str(args.mm_images_tar.relative_to(REPO_ROOT) if args.mm_images_tar.is_relative_to(REPO_ROOT) else args.mm_images_tar),
         "steps_loaded": len(step_records),
         "pairs_loaded": total_pairs,
         "same_prompt_triplet_steps": sum(1 for s in step_records if s.get("same_prompt_triplet")),
@@ -332,6 +396,7 @@ def main() -> None:
             source_export="tiny-erc5-dpo-pytorch",
             row_key_fn=pytorch_b30_row_key,
             selected_step=cfg.selected_step,
+            mm_images_tar=args.mm_images_tar,
         )
     print(f"[train_tinyerc5_dpo] Completed in {time.perf_counter() - t0:.1f}s -> {args.out_dir}")
     print(json.dumps(export_cfg, indent=2))

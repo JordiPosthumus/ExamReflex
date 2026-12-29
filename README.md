@@ -154,7 +154,7 @@ python3 scripts/score_gpqa_domains.py --paired \
 
 ---
 
-## 4. Reproducing `TinyERC1` & `TinyERC2` From Scratch
+## 4. Reproducing `TinyERC1` Through `TinyERC5` From Scratch
 
 ### Shipped `DeepSeek-V4.1-Flash-1214` Datasets & Manifests (`MIT` License)
 
@@ -169,6 +169,7 @@ python3 scripts/score_gpqa_domains.py --paired \
 | `data/tinyerc4_1214_dpo_holdout.jsonl.gz` | **`20` unseen pairs:** `8` Anti-Rush + `12` Anti-Spiral disjoint same-prompt holdout pairs (`0` train overlap) + `data/val_dsml_tool_8_1214.jsonl.gz` (`8` pure DSML rows) | Verified in manifest | **`0` collisions** (included in `333 / 333`) |
 | `data/tinyerc5_1214_dpo_train.jsonl.gz` (`tinyerc5_1214_dpo_manifest.json`) | **`144` Multimodal + Brevity steps (`426` pairs + `144` 4-way Stock RET):** On-policy `TinyERC4` Multimodal `mm1_` Vision (`226` image seqs), Pass-vs-Pass Brevity (`59` pairs), `Hermes` & Research, and Git Hygiene + `K3` DSML KL | Verified in manifest | **`0` collisions** (`955 / 955` unique clean) |
 | `data/tinyerc5_1214_dpo_holdout.jsonl.gz` | **`28` unseen pairs:** `14` Anti-Rush + `14` Anti-Spiral disjoint Wave A–D holdout pairs (`0` train overlap; `64.3%` win rate at selected Step 120) | Verified in manifest | **`0` collisions** (included in `955 / 955`) |
+| `data/tinyerc5_1214_mm1_images.tar.gz` | **`790` clean-room `MIT` PNGs (`1.45 MiB`):** Deduplicated `<sha256>.png` synthetic CAD, GUI crop, WebGL & visual-diff frames covering `100%` (`1,651` spans / `226` `mm1_` seqs) of Stage-5 multimodal inputs | `45ef43b0176a8205...` (`tar`) | **`790 / 790` SHA-256 verified** |
 | `data/val_ruler_45_1214.jsonl.gz` | **`45` rows:** Immutable held-out validation ruler (`0` task or sequence overlap with train) | `758a072a5d178363...` | **`0` collisions** (`45 / 45` clean) |
 | `data/erc1_1214_optimal_trace_length_db.jsonl` | **`1,091` tasks:** Full 24-rollout `Q1..Q4` accuracy-by-length quartiles & `L_floor(Q)` regime database | `a6a333c7b0571797...` | Verified clean |
 
@@ -223,7 +224,9 @@ python3 scripts/reproduce_from_scratch.py \
   --entries /path/to/b20_entries \
   --out-dir ./runs/tiny-erc4-spark
 
-# Run 1-command Stage-5 Multimodal Vision & Brevity Focal DPO (`TinyERC4 -> TinyERC5`, 144 steps) on MLX:
+# Run 1-command Stage-5 Multimodal Vision & Brevity Focal DPO (`TinyERC4 -> TinyERC5`, 144 steps, selected Step 120) on MLX:
+# (Optional: rehydrate the 226 mm1_ rows with base64 PNGs from data/tinyerc5_1214_mm1_images.tar.gz for mxfp4_b20_produce.py --rows-jsonl)
+python3 scripts/train_tinyerc5_dpo.py --rehydrate-mm1-jsonl ./runs/tinyerc5_mm1_rows.jsonl
 python3 scripts/reproduce_from_scratch.py \
   --preset tiny-erc5 \
   --backend mlx \
@@ -235,7 +238,7 @@ python3 scripts/reproduce_from_scratch.py \
 
 ### Path B — Multi-GPU Linux CUDA (`PyTorch Boundary-30` Reference Trainer)
 
-`scripts/train_exam_reflex_pytorch.py` and `scripts/train_tinyerc2_dpo.py --backend pytorch-cuda` provide self-contained PyTorch / CUDA `Boundary-30` implementations of both stages (`TinyERC1` 240-step SFT + KL and `TinyERC2` 80-step balanced Goldilocks DPO, direct 80-tensor `spark-ds41f` export). Because `DeepSeek-V4.1-Flash-1214` is a `552B` MoE (`~1.1 TB` in BF16; `~276 GB` for the `L30–39` suffix), running this full-precision PyTorch trainer end-to-end requires a multi-GPU CUDA node (`device_map="auto"`, e.g. `8×H100` / `8×B200`) rather than a single `128 GiB` DGX Spark node:
+`scripts/train_exam_reflex_pytorch.py` and `scripts/train_tinyerc{2,3,4,5}_dpo.py --backend pytorch-cuda` provide self-contained PyTorch / CUDA `Boundary-30` implementations across all five stages (`TinyERC1` 240-step SFT + `K2` KL, `TinyERC2` 80-step balanced Goldilocks DPO, `TinyERC3` 53-step focal triplet DPO, `TinyERC4` 46-step Dual-Overthinker + `K3` DSML Teacher-KL DPO, and `TinyERC5` 144-step / cooled Step-120 Multimodal `mm1_` `ViT + Aligner` + `K3` DPO using `data/tinyerc5_1214_mm1_images.tar.gz`, with lossless chunked FP32 `log_softmax` and direct 80-tensor `spark-ds41f` export). Because `DeepSeek-V4.1-Flash-1214` is a `552B` MoE (`~1.1 TB` in BF16; `~276 GB` for the `L30–39` suffix), running this full-precision PyTorch trainer end-to-end requires a multi-GPU CUDA node (`device_map="auto"`, e.g. `8×H100` / `8×B200`) rather than a single `128 GiB` DGX Spark node:
 
 ```bash
 # Preview the resolved Boundary-30 training & export plan (zero GPU required):
@@ -267,6 +270,22 @@ python3 scripts/reproduce_from_scratch.py \
   --model-dir /path/to/DeepSeek-V4.1-Flash-1214 \
   --b30-cache ./b30_cache \
   --out-dir ./runs/tiny-erc3-spark
+
+# Run multi-GPU Linux CUDA Stage-4 Dual-Overthinker + K3 DSML Teacher-KL DPO (`TinyERC3 -> TinyERC4`, 46 steps):
+python3 scripts/reproduce_from_scratch.py \
+  --preset tiny-erc4 \
+  --backend pytorch-cuda \
+  --model-dir /path/to/DeepSeek-V4.1-Flash-1214 \
+  --b30-cache ./b30_cache \
+  --out-dir ./runs/tiny-erc4-spark
+
+# Run multi-GPU Linux CUDA Stage-5 Multimodal mm1_ ViT+Aligner + Brevity Focal DPO (`TinyERC4 -> TinyERC5`, 144 steps, exports Step 120):
+python3 scripts/reproduce_from_scratch.py \
+  --preset tiny-erc5 \
+  --backend pytorch-cuda \
+  --model-dir /path/to/DeepSeek-V4.1-Flash-1214 \
+  --b30-cache ./b30_cache \
+  --out-dir ./runs/tiny-erc5-spark
 ```
 
 ---
@@ -293,6 +312,9 @@ ExamReflex/
 │   ├── tinyerc1_hero.jpg                        # Editorial summary graphic for TinyERC1
 │   └── tinyerc2_hero.jpg                        # Editorial visual-equation graphic for TinyERC2 (+Goldilocks DPO)
 ├── checkpoints/
+│   ├── tiny-erc5/                               # Official 1214 TinyERC5 Stage-5 Multimodal & Brevity Focal DPO L30-37 r=32 LoRA (sha256: 6198d55a...)
+│   ├── tiny-erc4/                               # Official 1214 TinyERC4 Stage-4 Dual-Overthinker Focal DPO L30-37 r=32 LoRA (sha256: f4ac6a4f...)
+│   ├── tiny-erc3/                               # Official 1214 TinyERC3 Stage-3 Focal Triplet DPO L30-37 r=32 LoRA (sha256: 87eeb0dc...)
 │   ├── tiny-erc2/                               # Official 1214 TinyERC2 Stage-2 Goldilocks DPO L30-37 r=32 LoRA (sha256: 7ba2fd56...)
 │   ├── tiny-erc1/                               # Official 1214 TinyERC1 Stage-1 Clean-720 L30-37 r=32 LoRA (sha256: 799ae05d...)
 │   └── simple-candidate-1/                      # Appendix (1017): earlier SC1 split sushi/MLX 1-Pass LoRA
@@ -300,6 +322,14 @@ ExamReflex/
 │   ├── clean720_1214_train.jsonl.gz             # TinyERC1 1214 training set (720 stratified SUP + 240 Stock 1214 RET)
 │   ├── tinyerc2_1214_dpo_train.jsonl.gz         # TinyERC2 80-step balanced 50/50 <think>-only DPO set (160 pairs + 80 Stock RET)
 │   ├── tinyerc2_1214_dpo_holdout.jsonl.gz       # TinyERC2 11 unseen preference holdout pairs (4 Anti-Rush + 7 Anti-Spiral)
+│   ├── tinyerc3_1214_dpo_train.jsonl.gz         # TinyERC3 53-step on-policy focal triplet DPO set (106 pairs + 53 Stock RET)
+│   ├── tinyerc3_1214_dpo_holdout.jsonl.gz       # TinyERC3 16 unseen same-prompt preference holdout pairs
+│   ├── tinyerc4_1214_dpo_train.jsonl.gz         # TinyERC4 46-step Dual-Overthinker + K3 DSML Teacher-KL DPO set (138 pairs + 46 RET)
+│   ├── tinyerc4_1214_dpo_holdout.jsonl.gz       # TinyERC4 20 unseen preference holdout pairs
+│   ├── tinyerc5_1214_dpo_train.jsonl.gz         # TinyERC5 144-step Multimodal mm1_ + Brevity + 4-way K3 DPO set (426 pairs + 144 RET)
+│   ├── tinyerc5_1214_dpo_holdout.jsonl.gz       # TinyERC5 28 unseen Wave A-D holdout pairs
+│   ├── tinyerc5_1214_mm1_images.tar.gz          # TinyERC5 790 clean-room MIT PNGs (<sha256>.png, 1.45 MiB) for MLX & PyTorch ViT+Aligner
+│   ├── val_dsml_tool_8_1214.jsonl.gz            # Held-out 8-row pure DSML multi-turn tool validation ruler
 │   ├── val_ruler_45_1214.jsonl.gz               # Immutable 45-task held-out validation ruler for 1214
 │   ├── erc1_1214_optimal_trace_length_db.jsonl  # 1,091-task 24-rollout 1214 Optimal Trace-Length Database
 │   ├── gpqa_diamond_metadata.json               # Official Rein et al. 198-Q GPQA Diamond Domain & Subdomain metadata
@@ -320,10 +350,13 @@ ExamReflex/
 │   ├── sc1_1pass/                               # Appendix (1017): SC1 scorecard, loss curve & 198-Q GPQA outcomes
 │   └── stock_t1/                                # Appendix (1017): Unmodified Stock 1017 198-Q GPQA outcomes
 └── scripts/
-    ├── reproduce_from_scratch.py                # 1-command TinyERC1 & TinyERC2 audit & reproduction driver (MLX & CUDA)
+    ├── reproduce_from_scratch.py                # 1-command TinyERC1..5 audit & reproduction driver (MLX & CUDA)
     ├── train_exam_reflex_lora.py                # Stage-1 Apple Silicon MLX Boundary-20 single-pass trainer + native exporter
-    ├── train_exam_reflex_pytorch.py             # Stage-1 Multi-GPU Linux CUDA PyTorch Boundary-30 reference trainer
+    ├── train_exam_reflex_pytorch.py             # Stage-1 Multi-GPU Linux CUDA PyTorch Boundary-30 reference trainer + ViT/Aligner cacher
     ├── train_tinyerc2_dpo.py                    # Stage-2 Balanced 50/50 <think>-only Goldilocks DPO trainer (MLX & CUDA)
+    ├── train_tinyerc3_dpo.py                    # Stage-3 Focal Same-Prompt Triplet DPO trainer (MLX & CUDA)
+    ├── train_tinyerc4_dpo.py                    # Stage-4 Dual-Overthinker Focal + K3 DSML Teacher-KL DPO trainer (MLX & CUDA)
+    ├── train_tinyerc5_dpo.py                    # Stage-5 Multimodal mm1_ Vision & Brevity Focal DPO trainer (MLX & CUDA)
     ├── export_spark_ds41f_lora.py               # Split core/coda or PyTorch LoRA -> spark-ds41f 80-tensor converter
     ├── score_gpqa_domains.py                    # Official Rein et al. GPQA Domain/Subdomain paired McNemar & bootstrap scorer
     ├── optimal_trace_length_db.py               # 24-rollout Q1..Q4 quartile, L_floor(Q) & regime selector
@@ -353,3 +386,4 @@ Before `DeepSeek-V4.1-Flash-1214` was released, we ran an initial causal falsifi
 
 - **License:** MIT (`LICENSE`).
 - **Upstream Acknowledgements:** Built with huge gratitude on **[Christopher Owen](https://github.com/christopherowen)**'s [`spark-ds41f`](https://github.com/christopherowen/spark-ds41f) ([PR #1441](https://github.com/christopherowen/spark-ds41f/pull/1441)), **[Jason Titus](https://github.com/jasontitus)**'s [`mlx-stq-trainer`](https://github.com/jasontitus/mlx-stq-trainer) ([PR #11](https://github.com/jasontitus/mlx-stq-trainer/pull/11)) & [`dsv41-loop-eval`](https://github.com/jasontitus/dsv41-loop-eval), and **[`beamivalice/sushi`](https://github.com/beamivalice/sushi)**.
+- **Contributors:** Huge thanks to **[Erick Murillo (`@erickmsoftware`)](https://github.com/erickmsoftware)** ([PR #1](https://github.com/JordiPosthumus/ExamReflex/pull/1)) for fixing the PyTorch `Boundary-30` DPO KL cache/train parity across Stages 2–5, wiring `K3` turn-spanning DSML Teacher-KL parity, adding `TinyERC5` `mm1_` multimodal keying & cooled Step-120 export support, and contributing lossless chunked FP32 `log_softmax`.

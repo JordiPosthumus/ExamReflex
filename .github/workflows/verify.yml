@@ -1,0 +1,38 @@
+name: Verify Hygiene & Self-Tests
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Hygiene, SHA-256 & PyTorch/NumPy Self-Tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install NumPy and CPU PyTorch
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install numpy
+          python -m pip install --index-url https://download.pytorch.org/whl/cpu torch
+
+      - name: Run repository hygiene, checkpoint SHA-256 & 14-script self-test suite
+        run: python -B scripts/verify_repo_hygiene.py
+
+      - name: Verify TinyERC1..5 manifests, 13-gram seals & multimodal PNG archive
+        run: |
+          for preset in tiny-erc1 tiny-erc2 tiny-erc3 tiny-erc4 tiny-erc5; do
+            python -B scripts/reproduce_from_scratch.py --preset "$preset" --verify-only
+          done

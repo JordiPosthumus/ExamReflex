@@ -41,13 +41,17 @@ import argparse
 from dataclasses import dataclass
 import gzip
 import hashlib
+import io
 import json
 import math
 from pathlib import Path
 import random
+import struct
 import sys
+import tarfile
 import tempfile
 from typing import Any
+import zlib
 
 import numpy as np
 
@@ -546,6 +550,336 @@ def extract_spark_state_f32(registry: dict[str, Any]) -> dict[str, np.ndarray]:
     }
 
 
+def load_mm1_images_archive(tar_gz_path: Path) -> dict[str, bytes]:
+    """Load and SHA-256 verify `<sha256>.png` entries from `data/tinyerc5_1214_mm1_images.tar.gz`."""
+    if not tar_gz_path.is_file():
+        raise FileNotFoundError(f"Multimodal PNG archive not found: {tar_gz_path}")
+    images: dict[str, bytes] = {}
+    with tarfile.open(tar_gz_path, mode="r:gz") as tf:
+        for member in tf.getmembers():
+            if not member.isfile() or not member.name.endswith(".png"):
+                continue
+            sha = Path(member.name).stem.lower()
+            fobj = tf.extractfile(member)
+            if fobj is None:
+                continue
+            raw = fobj.read()
+            if hashlib.sha256(raw).hexdigest() != sha:
+                raise ValueError(f"Corrupt PNG SHA-256 for {member.name} in {tar_gz_path}")
+            images[sha] = raw
+    return images
+
+
+def _decode_png_rgb_stdlib(png_bytes: bytes) -> np.ndarray:
+    """Pure-stdlib RFC-2083 8-bit PNG decoder -> `[H, W, 3]` `uint8` fallback when Pillow is absent."""
+    if len(png_bytes) < 33 or png_bytes[:8] != b"\x89PNG\r\n\x1a\n":
+        raise ValueError("Invalid RFC-2083 PNG header")
+    pos = 8
+    w = h = bit_depth = color_type = 0
+    plte: bytes | None = None
+    idat_chunks: list[bytes] = []
+    while pos + 8 <= len(png_bytes):
+        ln = struct.unpack(">I", png_bytes[pos : pos + 4])[0]
+        tag = png_bytes[pos + 4 : pos + 8]
+        chunk = png_bytes[pos + 8 : pos + 8 + ln]
+        pos += 12 + ln
+        if tag == b"IHDR":
+            w, h, bit_depth, color_type, comp, filt, interlace = struct.unpack(">IIBBBBB", chunk[:13])
+            if bit_depth != 8 or color_type not in (0, 2, 3, 4, 6) or comp != 0 or filt != 0 or interlace != 0:
+                raise ValueError(f"Unsupported PNG IHDR without Pillow (bd={bit_depth}, ct={color_type})")
+        elif tag == b"PLTE":
+            plte = chunk
+        elif tag == b"IDAT":
+            idat_chunks.append(chunk)
+        elif tag == b"IEND":
+            break
+    bpp = {0: 1, 2: 3, 3: 1, 4: 2, 6: 4}[color_type]
+    stride = w * bpp
+    raw = zlib.decompress(b"".join(idat_chunks))
+    prev = bytearray(stride)
+    rows_u8 = np.empty((h, stride), dtype=np.uint8)
+    src = 0
+    for y in range(h):
+        ft = raw[src]
+        src += 1
+        cur = bytearray(raw[src : src + stride])
+        src += stride
+        if ft == 1:
+            for i in range(bpp, stride):
+                cur[i] = (cur[i] + cur[i - bpp]) & 0xFF
+        elif ft == 2:
+            for i in range(stride):
+                cur[i] = (cur[i] + prev[i]) & 0xFF
+        elif ft == 3:
+            for i in range(stride):
+                a = cur[i - bpp] if i >= bpp else 0
+                cur[i] = (cur[i] + ((a + prev[i]) >> 1)) & 0xFF
+        elif ft == 4:
+            for i in range(stride):
+                a = cur[i - bpp] if i >= bpp else 0
+                b = prev[i]
+                c = prev[i - bpp] if i >= bpp else 0
+                p = a + b - c
+                pa, pb, pc = abs(p - a), abs(p - b), abs(p - c)
+                pr = a if (pa <= pb and pa <= pc) else (b if pb <= pc else c)
+                cur[i] = (cur[i] + pr) & 0xFF
+        elif ft != 0:
+            raise ValueError(f"Invalid PNG scanline filter {ft}")
+        prev = cur
+        rows_u8[y] = np.frombuffer(cur, dtype=np.uint8)
+    if color_type == 2:
+        return rows_u8.reshape(h, w, 3)
+    if color_type == 6:
+        return rows_u8.reshape(h, w, 4)[:, :, :3].copy()
+    if color_type == 0:
+        return np.repeat(rows_u8.reshape(h, w, 1), 3, axis=2)
+    if color_type == 4:
+        return np.repeat(rows_u8.reshape(h, w, 2)[:, :, :1], 3, axis=2)
+    assert plte is not None
+    pal = np.frombuffer(plte, dtype=np.uint8).reshape(-1, 3)
+    return pal[rows_u8.reshape(h, w)]
+
+
+def _resize_1d_bicubic(arr: np.ndarray, out_len: int, axis: int) -> np.ndarray:
+    in_len = int(arr.shape[axis])
+    if in_len == out_len:
+        return arr
+    scale = float(in_len) / float(out_len)
+    fscale = max(1.0, scale)
+    support = 2.0 * fscale
+    ksize = int(math.ceil(support)) * 2 + 1
+    centers = (np.arange(out_len, dtype=np.float64) + 0.5) * scale - 0.5
+    starts = np.floor(centers - support + 0.5).astype(np.int64)
+    offsets = starts[:, None] + np.arange(ksize, dtype=np.int64)[None, :]
+    x = np.abs((offsets - centers[:, None]) / fscale)
+    a = -0.5
+    w = np.where(
+        x < 1.0,
+        ((a + 2.0) * x - (a + 3.0)) * x * x + 1.0,
+        np.where(x < 2.0, (((x - 5.0) * x + 8.0) * x - 4.0) * a, 0.0),
+    )
+    w_sum = np.sum(w, axis=1, keepdims=True)
+    w = np.where(w_sum != 0.0, w / w_sum, 0.0).astype(np.float32)
+    moved = np.moveaxis(arr, axis, 0)[np.clip(offsets, 0, in_len - 1)]
+    return np.moveaxis(np.einsum("ok,ok...->o...", w, moved), 0, axis)
+
+
+def plan_dsv41_image_grid(
+    width: int,
+    height: int,
+    *,
+    patch_size: int = 14,
+    downsample_ratio: int = 3,
+    max_image_tokens: int = 1024,
+    min_pixels: int = 295936,
+    max_wh_ratio: float | None = None,
+) -> tuple[int, int, int, int]:
+    """Exact DeepSeek-V4.1 `image_processor.plan_image_grid` -> `(n_llm_h, n_llm_w, best_h, best_w)`."""
+    w_eff, h_eff = float(width), float(height)
+    if max_wh_ratio is not None and w_eff > h_eff * max_wh_ratio:
+        w_eff = h_eff * max_wh_ratio
+    if 0 < w_eff * h_eff < min_pixels:
+        ratio = (min_pixels / (w_eff * h_eff)) ** 0.5
+        w_eff = int(w_eff * ratio)
+        h_eff = int(h_eff * ratio)
+    best_w = math.ceil(w_eff / patch_size) * patch_size
+    best_h = math.ceil(h_eff / patch_size) * patch_size
+    n_llm_h = math.ceil((best_h // patch_size) / downsample_ratio)
+    n_llm_w = math.ceil((best_w // patch_size) / downsample_ratio)
+    if n_llm_h * (n_llm_w + 1) + 2 > max_image_tokens:
+        r = h_eff / w_eff
+        max_w_f = math.sqrt((max_image_tokens - 2) / r + 0.25) - 0.5
+        max_h_f = max_w_f * r
+        cell = patch_size * downsample_ratio
+        if max_w_f < 1.0:
+            best_h, best_w = (max_image_tokens - 2) // 2 * cell, cell
+        elif max_h_f < 1.0:
+            best_h, best_w = cell, (max_image_tokens - 3) * cell
+        else:
+            beta = min(math.floor(max_w_f) * cell / w_eff, math.floor(max_h_f) * cell / h_eff)
+            best_h = math.floor(h_eff * beta / patch_size) * patch_size
+            best_w = math.floor(w_eff * beta / patch_size) * patch_size
+        n_llm_h = math.ceil((best_h // patch_size) / downsample_ratio)
+        n_llm_w = math.ceil((best_w // patch_size) / downsample_ratio)
+    return n_llm_h, n_llm_w, int(best_h), int(best_w)
+
+
+def patchify_dsv41_png(png_bytes: bytes, vcfg: dict[str, Any]) -> tuple[np.ndarray, int, int, int, int]:
+    """Decode PNG bytes and produce normalized ViT patches `[n_vit_h * n_vit_w, 3, p, p]` (`float32`)."""
+    p = int(vcfg.get("patch_size", 14))
+    r = int(vcfg.get("downsample_ratio", 3))
+    max_tok = int(vcfg.get("max_image_tokens", 1024))
+    min_px = int(vcfg.get("min_pixels", 295936))
+    max_wh = vcfg.get("max_wh_ratio", None)
+    try:
+        from PIL import Image, ImageOps
+
+        with Image.open(io.BytesIO(png_bytes)) as src:
+            img = src.convert("RGB")
+        n_llm_h, n_llm_w, best_h, best_w = plan_dsv41_image_grid(
+            img.width, img.height, patch_size=p, downsample_ratio=r, max_image_tokens=max_tok, min_pixels=min_px, max_wh_ratio=max_wh
+        )
+        if max_wh is not None and img.width >= max_wh * img.height:
+            img = img.resize((best_w, best_h))
+        else:
+            img = ImageOps.pad(img, (best_w, best_h), color=(127, 127, 127))
+        rgb = np.asarray(img, dtype=np.float32)
+    except ImportError:
+        arr = _decode_png_rgb_stdlib(png_bytes)
+        h0, w0 = int(arr.shape[0]), int(arr.shape[1])
+        n_llm_h, n_llm_w, best_h, best_w = plan_dsv41_image_grid(
+            w0, h0, patch_size=p, downsample_ratio=r, max_image_tokens=max_tok, min_pixels=min_px, max_wh_ratio=max_wh
+        )
+        arr_f = arr.astype(np.float32)
+        if max_wh is not None and w0 >= max_wh * h0:
+            rgb = np.clip(np.round(_resize_1d_bicubic(_resize_1d_bicubic(arr_f, best_w, 1), best_h, 0)), 0.0, 255.0)
+        else:
+            ratio = float(w0) / float(h0)
+            if float(best_w) / float(best_h) > ratio:
+                rw, rh = max(1, int(round(best_h * ratio))), best_h
+            else:
+                rw, rh = best_w, max(1, int(round(best_w / ratio)))
+            rsz = np.clip(np.round(_resize_1d_bicubic(_resize_1d_bicubic(arr_f, rw, 1), rh, 0)), 0.0, 255.0)
+            canvas = np.full((best_h, best_w, 3), 127.0, dtype=np.float32)
+            y0, x0 = (best_h - rh) // 2, (best_w - rw) // 2
+            canvas[y0 : y0 + rh, x0 : x0 + rw] = rsz
+            rgb = canvas
+    n_vit_h, n_vit_w = best_h // p, best_w // p
+    x = (rgb.transpose(2, 0, 1) / 255.0 - 0.5) / 0.5
+    patches = x.reshape(3, n_vit_h, p, n_vit_w, p).transpose(1, 3, 0, 2, 4).reshape(n_vit_h * n_vit_w, 3, p, p)
+    return patches.astype(np.float32), n_vit_h, n_vit_w, n_llm_h, n_llm_w
+
+
+def _build_dsv41_pytorch_mm1_span_encoder(model_dir: Path, device: Any):
+    """Load `vision.*` + `aligner.*` + `image_{start,end,newline}` from `model_dir` safetensors in pure PyTorch."""
+    import torch
+    import torch.nn.functional as F
+
+    cfg_path = model_dir / "config.json"
+    if not cfg_path.is_file():
+        raise FileNotFoundError(f"Missing config.json in {model_dir} required for multimodal ViT+Aligner caching")
+    raw_cfg = json.loads(cfg_path.read_text(encoding="utf-8"))
+    vcfg = dict(raw_cfg.get("vision_config") or {})
+    tcfg = dict(raw_cfg.get("text_config") or raw_cfg)
+    n_layers = int(vcfg.get("num_hidden_layers", raw_cfg.get("vision_n_layers", 32)))
+    vdim = int(vcfg.get("hidden_size", raw_cfg.get("vision_dim", 1024)))
+    n_heads = int(vcfg.get("num_attention_heads", raw_cfg.get("vision_n_heads", 16)))
+    p_sz = int(vcfg.get("patch_size", raw_cfg.get("vision_patch_size", 14)))
+    theta = float(vcfg.get("rope_theta", raw_cfg.get("vision_rope_theta", 10000.0)))
+    ds_r = int(vcfg.get("downsample_ratio", raw_cfg.get("vision_downsample_ratio", 3)))
+    vcfg_norm = {
+        "patch_size": p_sz,
+        "downsample_ratio": ds_r,
+        "max_image_tokens": int(vcfg.get("max_image_tokens", raw_cfg.get("vision_max_n_token", 1024))),
+        "min_pixels": int(vcfg.get("min_pixels", raw_cfg.get("vision_min_pixels", 295936))),
+        "max_wh_ratio": vcfg.get("max_wh_ratio", raw_cfg.get("vision_max_wh_ratio", None)),
+    }
+    hidden_size = int(tcfg.get("hidden_size", tcfg.get("dim", 5120)))
+
+    needed_keys = {
+        "vision.patch_embed.proj.weight",
+        "vision.patch_embed.proj.bias",
+        "vision.norm.weight",
+        "aligner.w1.weight",
+        "aligner.w1.bias",
+        "aligner.w2.weight",
+        "aligner.w2.bias",
+        "image_start",
+        "image_end",
+        "image_newline",
+    }
+    for i in range(n_layers):
+        for sfx in (
+            "norm1.weight",
+            "attn.wqkv.weight",
+            "attn.wqkv.bias",
+            "attn.wo.weight",
+            "attn.wo.bias",
+            "norm2.weight",
+            "mlp.w1.weight",
+            "mlp.w2.weight",
+        ):
+            needed_keys.add(f"vision.blocks.{i}.{sfx}")
+
+    idx_json = model_dir / "model.safetensors.index.json"
+    files_to_read: set[Path] = set()
+    if idx_json.is_file():
+        wmap = json.loads(idx_json.read_text(encoding="utf-8")).get("weight_map", {})
+        for k in needed_keys:
+            if k not in wmap:
+                raise KeyError(f"Missing multimodal vision tensor {k!r} in {idx_json}")
+            files_to_read.add(model_dir / wmap[k])
+    elif (model_dir / "model.safetensors").is_file():
+        files_to_read.add(model_dir / "model.safetensors")
+    else:
+        raise FileNotFoundError(f"No model.safetensors(.index.json) found in {model_dir}")
+
+    vt: dict[str, Any] = {}
+    for st_file in sorted(files_to_read):
+        arrs, _ = read_safetensors_f32(st_file)
+        for k in needed_keys:
+            if k in arrs:
+                dt = torch.float32 if k.endswith(("norm.weight", "norm1.weight", "norm2.weight")) else torch.bfloat16
+                vt[k] = torch.from_numpy(arrs[k]).to(device=device, dtype=dt)
+    missing_vt = needed_keys - set(vt)
+    if missing_vt:
+        raise KeyError(f"Missing {len(missing_vt)} vision weights in {model_dir}: {sorted(missing_vt)[:5]}")
+
+    head_dim = vdim // n_heads
+    rope_dim = head_dim // 2
+    span_cache: dict[str, Any] = {}
+
+    def _rms_norm(x: Any, w: Any) -> Any:
+        xf = x.float()
+        return (w * (xf * torch.rsqrt(xf.square().mean(-1, keepdim=True) + 1e-6))).to(x.dtype)
+
+    def encode_sha_span(sha: str, png_bytes: bytes) -> Any:
+        if sha in span_cache:
+            return span_cache[sha]
+        patches_np, n_h, n_w, n_lh, n_lw = patchify_dsv41_png(png_bytes, vcfg_norm)
+        patches = torch.from_numpy(patches_np).to(device=device, dtype=torch.bfloat16)
+        x = F.linear(patches.flatten(1), vt["vision.patch_embed.proj.weight"], vt["vision.patch_embed.proj.bias"])
+        inv_freq = 1.0 / (theta ** (torch.arange(0, rope_dim, 2, device=device, dtype=torch.float32) / rope_dim))
+        hp = torch.arange(n_h, device=device).unsqueeze(1).expand(n_h, n_w)
+        wp = torch.arange(n_w, device=device).unsqueeze(0).expand(n_h, n_w)
+        freqs = (torch.stack([hp, wp], dim=-1).reshape(-1, 2, 1).float() * inv_freq).flatten(1)
+        cos, sin = freqs.cos().unsqueeze(1), freqs.sin().unsqueeze(1)
+        n_tok = x.size(0)
+        for i in range(n_layers):
+            pfx = f"vision.blocks.{i}"
+            qkv = F.linear(_rms_norm(x, vt[f"{pfx}.norm1.weight"]), vt[f"{pfx}.attn.wqkv.weight"], vt[f"{pfx}.attn.wqkv.bias"])
+            q, k, v = (t.view(n_tok, n_heads, head_dim) for t in qkv.chunk(3, dim=-1))
+            q1, q2 = q.float().chunk(2, dim=-1)
+            k1, k2 = k.float().chunk(2, dim=-1)
+            q = torch.cat([q1 * cos - q2 * sin, q2 * cos + q1 * sin], dim=-1).to(x.dtype)
+            k = torch.cat([k1 * cos - k2 * sin, k2 * cos + k1 * sin], dim=-1).to(x.dtype)
+            attn_o = F.scaled_dot_product_attention(q.transpose(0, 1), k.transpose(0, 1), v.transpose(0, 1))
+            x = x + F.linear(attn_o.transpose(0, 1).reshape(n_tok, vdim), vt[f"{pfx}.attn.wo.weight"], vt[f"{pfx}.attn.wo.bias"])
+            gate, up = F.linear(_rms_norm(x, vt[f"{pfx}.norm2.weight"]), vt[f"{pfx}.mlp.w1.weight"]).chunk(2, dim=-1)
+            x = x + F.linear(F.silu(gate) * up, vt[f"{pfx}.mlp.w2.weight"])
+        x = _rms_norm(x, vt["vision.norm.weight"])
+        xg = x.view(n_h, n_w, vdim).permute(2, 0, 1)
+        xg = F.pad(xg, (0, (-n_w) % ds_r, 0, (-n_h) % ds_r))
+        unf = F.unfold(xg.unsqueeze(0), ds_r, stride=ds_r).squeeze(0).transpose(0, 1)
+        aligned = F.linear(F.gelu(F.linear(unf, vt["aligner.w1.weight"], vt["aligner.w1.bias"])), vt["aligner.w2.weight"], vt["aligner.w2.bias"])
+        total_span = n_lh * (n_lw + 1) + 2
+        span_emb = torch.empty((total_span, hidden_size), device=device, dtype=torch.bfloat16)
+        span_emb[0] = vt["image_start"]
+        span_emb[-1] = vt["image_end"]
+        src_row = 0
+        pos = 1
+        for _ in range(n_lh):
+            span_emb[pos : pos + n_lw] = aligned[src_row : src_row + n_lw]
+            pos += n_lw
+            span_emb[pos] = vt["image_newline"]
+            pos += 1
+            src_row += n_lw
+        span_cache[sha] = span_emb.detach().cpu()
+        return span_cache[sha]
+
+    return encode_sha_span
+
+
 def cache_boundary30_states(
     model_dir: Path,
     rows: list[dict[str, Any]],
@@ -555,6 +889,7 @@ def cache_boundary30_states(
     *,
     kl_positions_fn: Any = None,
     row_key_fn: Any = None,
+    mm_images_map: dict[str, bytes] | None = None,
 ) -> int:
     """Run frozen `L0..29` once per unique row to cache `Boundary-30` hidden states + `T=1` top-128 teacher log-probs."""
     import torch
@@ -600,12 +935,17 @@ def cache_boundary30_states(
         return 0
 
     uncached_mm = [hx for hx in todo if hx.startswith("mm1_") or bool(unique_rows[hx].get("image_sha256s"))]
-    if uncached_mm:
+    if uncached_mm and mm_images_map is None:
         raise ValueError(
             f"Found {len(uncached_mm)} uncached multimodal Boundary-30 row(s) (e.g. {uncached_mm[0]}); "
-            f"precomputed Boundary-30 .pt states are required in {cache_dir} because raw image tensors "
-            "are not stored in the JSONL dataset."
+            "pass mm_images_map (loaded from data/tinyerc5_1214_mm1_images.tar.gz) or supply "
+            f"precomputed Boundary-30 .pt states in {cache_dir}."
         )
+    if uncached_mm and mm_images_map is not None:
+        for hx in uncached_mm:
+            for sh in (unique_rows[hx].get("image_sha256s") or ()):
+                if sh not in mm_images_map:
+                    raise KeyError(f"Missing multimodal PNG sha256={sh} in mm_images_map for row {hx}")
 
     from transformers import AutoModelForCausalLM
 
@@ -622,22 +962,50 @@ def cache_boundary30_states(
     layers = backbone.layers
     emb_mod = getattr(backbone, "embed_tokens", model)
     inp_dev = next(emb_mod.parameters()).device
+    mm_span_encoder = _build_dsv41_pytorch_mm1_span_encoder(model_dir, inp_dev) if uncached_mm else None
 
     captured: dict[str, torch.Tensor] = {}
+    active_mm_spans: list[tuple[int, int, torch.Tensor]] = []
 
     def _b30_hook(_mod: Any, inputs: tuple[Any, ...], _out: Any) -> None:
         h_in = inputs[0] if isinstance(inputs, tuple) else inputs
         captured["h30"] = h_in.detach().to(torch.bfloat16).cpu()
 
+    def _mm_embed_hook(_mod: Any, _inputs: tuple[Any, ...], out_emb: Any) -> Any:
+        if not active_mm_spans:
+            return out_emb
+        patched = out_emb.clone()
+        seq_len = int(patched.shape[1])
+        for st, en, sp_t in active_mm_spans:
+            if st < seq_len:
+                clip_en = min(en, seq_len)
+                patched[0, st:clip_en] = sp_t[: clip_en - st].to(device=patched.device, dtype=patched.dtype)
+        return patched
+
     handle = layers[cfg.boundary_layer].register_forward_pre_hook(_b30_hook)
+    mm_handle = emb_mod.register_forward_hook(_mm_embed_hook) if (mm_span_encoder is not None and emb_mod is not model) else None
     try:
         with torch.no_grad():
             for idx_r, hx in enumerate(todo, 1):
                 r = unique_rows[hx]
                 ls = int(r["loss_start"])
                 kl_rel = kl_rel_by_hx[hx]
+                active_mm_spans.clear()
+                shas_r = r.get("image_sha256s") or []
+                spans_r = r.get("image_spans") or []
+                if shas_r and mm_span_encoder is not None and mm_images_map is not None:
+                    if len(shas_r) != len(spans_r):
+                        raise ValueError(f"Row {hx} has {len(shas_r)} image_sha256s vs {len(spans_r)} image_spans")
+                    for sh, (st, en) in zip(shas_r, spans_r):
+                        sp_emb = mm_span_encoder(sh, mm_images_map[sh])
+                        if int(sp_emb.shape[0]) != (int(en) - int(st)):
+                            raise ValueError(
+                                f"Row {hx} image span [{st}, {en}) length {int(en) - int(st)} != encoded {int(sp_emb.shape[0])}"
+                            )
+                        active_mm_spans.append((int(st), int(en), sp_emb))
                 inp = torch.tensor([r["input_ids"][:-1]], dtype=torch.long, device=inp_dev)
                 out = model(input_ids=inp, use_cache=False)
+                active_mm_spans.clear()
                 logits = out.logits[0]  # [seq_len, vocab]
                 if len(kl_rel) > 0:
                     abs_pos = torch.from_numpy(kl_rel + (ls - 1)).to(device=logits.device, dtype=torch.long)
@@ -660,6 +1028,8 @@ def cache_boundary30_states(
                 if idx_r % 25 == 0 or idx_r == len(todo):
                     print(f"[b30-cache] Cached {idx_r}/{len(todo)} rows -> {cache_dir}")
     finally:
+        if mm_handle is not None:
+            mm_handle.remove()
         handle.remove()
     return len(todo)
 
@@ -1015,7 +1385,7 @@ def run_self_test() -> None:
                 except ValueError:
                     pass
 
-            # Verify cache_boundary30_states fails fast on uncached multimodal mm1_ row
+            # Verify cache_boundary30_states fails fast on uncached multimodal mm1_ row when mm_images_map is omitted
             mm_row = {"input_ids": [1, 129264, 5, 6], "loss_start": 2, "image_sha256s": ["a" * 64], "row_hex": "mm1_" + ("a" * 64)}
             try:
                 cache_boundary30_states(
@@ -1030,6 +1400,64 @@ def run_self_test() -> None:
                 raise AssertionError("Expected ValueError on uncached multimodal row")
             except ValueError as exc:
                 assert "multimodal" in str(exc)
+
+            # Verify PyTorch ViT + Aligner multimodal span encoder on a synthetic mini checkpoint + PNG
+            mini_mm_dir = Path(tmp) / "mini_mm_model"
+            mini_mm_dir.mkdir(parents=True, exist_ok=True)
+            (mini_mm_dir / "config.json").write_text(
+                json.dumps(
+                    {
+                        "text_config": {"hidden_size": 16},
+                        "vision_config": {
+                            "num_hidden_layers": 1,
+                            "hidden_size": 8,
+                            "num_attention_heads": 2,
+                            "intermediate_size": 12,
+                            "patch_size": 4,
+                            "rope_theta": 10000.0,
+                            "downsample_ratio": 2,
+                            "max_image_tokens": 64,
+                            "min_pixels": 64,
+                        },
+                    }
+                ),
+                encoding="utf-8",
+            )
+            rng_mm = np.random.default_rng(123)
+            mm_tensors = {
+                "vision.patch_embed.proj.weight": (rng_mm.standard_normal((8, 3 * 16)) * 0.05).astype(np.float32),
+                "vision.patch_embed.proj.bias": np.zeros(8, dtype=np.float32),
+                "vision.blocks.0.norm1.weight": np.ones(8, dtype=np.float32),
+                "vision.blocks.0.attn.wqkv.weight": (rng_mm.standard_normal((24, 8)) * 0.05).astype(np.float32),
+                "vision.blocks.0.attn.wqkv.bias": np.zeros(24, dtype=np.float32),
+                "vision.blocks.0.attn.wo.weight": (rng_mm.standard_normal((8, 8)) * 0.05).astype(np.float32),
+                "vision.blocks.0.attn.wo.bias": np.zeros(8, dtype=np.float32),
+                "vision.blocks.0.norm2.weight": np.ones(8, dtype=np.float32),
+                "vision.blocks.0.mlp.w1.weight": (rng_mm.standard_normal((24, 8)) * 0.05).astype(np.float32),
+                "vision.blocks.0.mlp.w2.weight": (rng_mm.standard_normal((8, 12)) * 0.05).astype(np.float32),
+                "vision.norm.weight": np.ones(8, dtype=np.float32),
+                "aligner.w1.weight": (rng_mm.standard_normal((16, 8 * 4)) * 0.05).astype(np.float32),
+                "aligner.w1.bias": np.zeros(16, dtype=np.float32),
+                "aligner.w2.weight": (rng_mm.standard_normal((16, 16)) * 0.05).astype(np.float32),
+                "aligner.w2.bias": np.zeros(16, dtype=np.float32),
+                "image_start": np.full(16, 0.25, dtype=np.float32),
+                "image_end": np.full(16, -0.25, dtype=np.float32),
+                "image_newline": np.full(16, 0.125, dtype=np.float32),
+            }
+            write_clean_safetensors(mm_tensors, mini_mm_dir / "model.safetensors", dtype="F32")
+            # Build minimal valid 8x8 RGB PNG (n_vit=2x2 -> n_llm=1x1 -> span = 1*(1+1)+2 = 4 tokens)
+            def _make_mini_png_8x8() -> bytes:
+                def _ck(tag: bytes, body: bytes) -> bytes:
+                    return struct.pack(">I", len(body)) + tag + body + struct.pack(">I", zlib.crc32(tag + body) & 0xFFFFFFFF)
+                ihdr = struct.pack(">IIBBBBB", 8, 8, 8, 2, 0, 0, 0)
+                scan = b"".join(b"\x00" + bytes(((x * 17 + y * 31) & 0xFF, 120, 200)) * 8 for y in range(8) for x in (y,))
+                return b"\x89PNG\r\n\x1a\n" + _ck(b"IHDR", ihdr) + _ck(b"IDAT", zlib.compress(scan)) + _ck(b"IEND", b"")
+            mini_png = _make_mini_png_8x8()
+            assert _decode_png_rgb_stdlib(mini_png).shape == (8, 8, 3)
+            mini_sha = hashlib.sha256(mini_png).hexdigest()
+            enc_fn = _build_dsv41_pytorch_mm1_span_encoder(mini_mm_dir, torch.device("cpu"))
+            sp_out = enc_fn(mini_sha, mini_png)
+            assert tuple(sp_out.shape) == (4, 16) and torch.isfinite(sp_out).all()
 
             # Verify step-0 B=0 moved on all 80 tensors and loss decreased on deterministic replay
             raw_st = Path(tmp) / "raw_after_2steps.safetensors"
