@@ -25,6 +25,7 @@ import argparse
 from dataclasses import asdict, dataclass
 import hashlib
 import json
+import math
 from pathlib import Path
 import sys
 import time
@@ -37,12 +38,13 @@ if str(REPO_ROOT / "scripts") not in sys.path:
     sys.path.insert(0, str(REPO_ROOT / "scripts"))
 
 from export_spark_ds41f_lora import verify_spark_native_bundle  # noqa: E402
+from train_exam_reflex_pytorch import row_hex_key as pytorch_text_row_hex_key  # noqa: E402
 from train_tinyerc2_dpo import load_jsonl_any  # noqa: E402
 from train_tinyerc4_dpo import (  # noqa: E402
     TinyERC4Config,
-    build_k3_ret_kl_positions,
-    build_k3_turn_spanning_post_think_kl,
     build_pair_focal_dpo_masks,
+    build_pytorch_dpo_kl_plan,
+    resolve_selected_step,
     run_mlx_backend,
     run_pytorch_cuda_backend,
     step_pair_slots,
@@ -95,6 +97,14 @@ def row_entry_hex(row: dict[str, Any]) -> str:
     return multimodal_row_hex(row["input_ids"], row.get("image_sha256s") or ())
 
 
+def pytorch_b30_row_key(row: dict[str, Any]) -> str:
+    """Preserve domain-separated `mm1_` keys for multimodal rows while hashing text rows to 40-char sha256."""
+    rh = row_entry_hex(row)
+    if rh.startswith("mm1_"):
+        return rh
+    return pytorch_text_row_hex_key(row["input_ids"])
+
+
 def run_self_test() -> None:
     cfg = TinyERC5Config()
 
@@ -106,6 +116,12 @@ def run_self_test() -> None:
     mm_a = multimodal_row_hex([1, IMAGE_TOKEN_ID, 305, 42], [sha_a])
     mm_b = multimodal_row_hex([1, IMAGE_TOKEN_ID, 305, 42], [sha_b])
     assert mm_a.startswith("mm1_") and len(mm_a) == 68 and mm_a != mm_b
+    assert pytorch_b30_row_key({"input_ids": [1, IMAGE_TOKEN_ID, 305, 42], "image_sha256s": [sha_a]}) == mm_a
+    assert pytorch_b30_row_key({"input_ids": [1, IMAGE_TOKEN_ID, 305, 42], "image_sha256s": [sha_b]}) == mm_b
+    assert pytorch_b30_row_key({"input_ids": txt_ids}) == pytorch_text_row_hex_key(txt_ids)
+    assert len(pytorch_b30_row_key({"input_ids": txt_ids})) == 40
+    assert resolve_selected_step(TinyERC5Config()) == 120
+    assert resolve_selected_step(TinyERC5Config(steps=24)) == 24
 
     # 2. Verify shipped TinyERC4 -> TinyERC5 checkpoints & 144-step dataset + 28-pair holdout masks
     erc5_dir = REPO_ROOT / "checkpoints" / "tiny-erc5"
@@ -120,8 +136,10 @@ def run_self_test() -> None:
         holds = load_jsonl_any(hold_gz)
         vdsml = load_jsonl_any(vdsml_gz)
         assert len(steps) == 144 and len(holds) == 28 and len(vdsml) == 8
+        kl_by_key = build_pytorch_dpo_kl_plan(steps, cfg, row_key_fn=pytorch_b30_row_key)
         mm_slots = 0
         total_pairs = 0
+        mm_train_keys: set[str] = set()
         for sr in steps:
             slots = step_pair_slots(sr)
             total_pairs += len(slots)
@@ -131,16 +149,71 @@ def run_self_test() -> None:
                     key_hx = row_entry_hex(pr[rk])
                     if key_hx.startswith("mm1_"):
                         mm_slots += 1
-                m_p, m_n, m_post = build_pair_focal_dpo_masks(pr, cfg)
-                assert float(m_p.sum()) >= 1.0 and float(m_n.sum()) >= 1.0
-                rel_kl, _ = build_k3_turn_spanning_post_think_kl(m_post, kl_window=cfg.kl_window)
-                assert len(rel_kl) >= 0
-            ret_rel, _ = build_k3_ret_kl_positions(sr["ret_row"], cfg)
-            assert len(ret_rel) >= 1
+                        mm_train_keys.add(pytorch_b30_row_key(pr[rk]))
+                assert float(pr["m_dpo_pos"].sum()) >= 1.0 and float(pr["m_dpo_neg"].sum()) >= 1.0
+                pos_key = pytorch_b30_row_key(pr["pos_row"])
+                assert np.all(np.isin(pr["rel_kl_pos"], kl_by_key[pos_key]))
+                if len(pr["rel_kl_pos"]) > 0:
+                    assert abs(float(pr["pos_w_kl"].sum()) - 1.0) < 1e-5
+            ret_key = pytorch_b30_row_key(sr["ret_row"])
+            assert len(sr["ret_rel"]) >= 1
+            assert np.all(np.isin(sr["ret_rel"], kl_by_key[ret_key]))
         assert total_pairs == 426 and mm_slots > 200
+        mm_hold_keys: set[str] = set()
         for hp in holds:
+            for rk in ("pos_row", "neg_row"):
+                key_hx = pytorch_b30_row_key(hp[rk])
+                if key_hx.startswith("mm1_"):
+                    mm_hold_keys.add(key_hx)
             m_p, m_n, _ = build_pair_focal_dpo_masks(hp, cfg)
             assert float(m_p.sum()) >= 1.0 and float(m_n.sum()) >= 1.0
+        assert len(mm_train_keys) == 207 and len(mm_train_keys | mm_hold_keys) == 226
+
+    # Optional synthetic PyTorch autograd check for multimodal mm1_ keying + K3 KL
+    try:
+        import train_exam_reflex_pytorch as PT
+        torch, _, F, _, sparse_topk_teacher_kl, _ = PT._build_pytorch_components()
+        has_torch = True
+    except ImportError:
+        has_torch = False
+    if has_torch:
+        torch.manual_seed(20261224)
+        v_sz = 32
+        lg_p = torch.randn(24, v_sz, requires_grad=True)
+        lg_n = torch.randn(20, v_sz, requires_grad=True)
+        lg_r = torch.randn(24, v_sz, requires_grad=True)
+        r_p = {"input_ids": [1, IMAGE_TOKEN_ID % v_sz, 3, 4] + [i % v_sz for i in range(20)], "loss_start": 4, "row_hex": mm_a}
+        r_n = {"input_ids": [1, IMAGE_TOKEN_ID % v_sz, 3, 4] + [(i + 2) % v_sz for i in range(16)], "loss_start": 4, "row_hex": mm_b}
+        assert pytorch_b30_row_key(r_p) == mm_a and pytorch_b30_row_key(r_n) == mm_b
+        m_p = np.array([2.5] * 4 + [1.0] * 4 + [0.0] * 12, dtype=np.float32)
+        m_n = np.array([2.5] * 3 + [1.0] * 3 + [0.0] * 10, dtype=np.float32)
+        rel_p = np.array([8, 10, 17, 19], dtype=np.int64)
+        w_p = np.array([0.25, 0.25, 0.25, 0.25], dtype=np.float32)
+        rel_r = np.array([1, 5, 11, 18], dtype=np.int64)
+        w_r = np.array([0.25, 0.25, 0.25, 0.25], dtype=np.float32)
+        ent_p = {
+            "kl_rel": torch.from_numpy(rel_p),
+            "topk_idx": torch.arange(8, dtype=torch.int32).unsqueeze(0).expand(len(rel_p), -1).contiguous(),
+            "topk_logp": torch.full((len(rel_p), 8), -math.log(8.0), dtype=torch.float32),
+        }
+        ent_r = {
+            "kl_rel": torch.from_numpy(rel_r),
+            "topk_idx": torch.arange(8, dtype=torch.int32).unsqueeze(0).expand(len(rel_r), -1).contiguous(),
+            "topk_logp": torch.full((len(rel_r), 8), -math.log(8.0), dtype=torch.float32),
+        }
+        lp_p = PT.chunked_masked_mean_logp(lg_p, r_p, m_p, chunk_size=6)
+        lp_n = PT.chunked_masked_mean_logp(lg_n, r_n, m_n, chunk_size=6)
+        margin = (lp_p - float(lp_p.detach())) - (lp_n - float(lp_n.detach()))
+        ti_p, tl_p = PT.select_cached_topk_for_rel(ent_p, rel_p, lg_p.device)
+        ti_r, tl_r = PT.select_cached_topk_for_rel(ent_r, rel_r, lg_r.device)
+        kl_p = sparse_topk_teacher_kl(lg_p[torch.from_numpy(rel_p + 3)], ti_p, tl_p, torch.from_numpy(w_p))
+        kl_r = sparse_topk_teacher_kl(lg_r[torch.from_numpy(rel_r + 3)], ti_r, tl_r, torch.from_numpy(w_r))
+        loss = 0.5 * 0.5 * (F.softplus(-cfg.beta * margin) - cfg.lam_rpo * lp_p + cfg.lam_kl * kl_p) + cfg.lam_ret_kl * kl_r
+        assert torch.isfinite(loss)
+        loss.backward()
+        assert lg_p.grad is not None and float(lg_p.grad.abs().sum().item()) > 0.0
+        assert lg_n.grad is not None and float(lg_n.grad.abs().sum().item()) > 0.0
+        assert lg_r.grad is not None and float(lg_r.grad.abs().sum().item()) > 0.0
 
     print(
         "[train_tinyerc5_dpo] self-test PASSED "
@@ -162,6 +235,7 @@ def main() -> None:
     ap.add_argument("--run-dir", type=Path, default=REPO_ROOT / "runs" / "tinyerc5_1214_focal_k3_dpo_144")
     ap.add_argument("--export-dtype", choices=("F32", "BF16"), default="F32")
     ap.add_argument("--steps", type=int, default=144)
+    ap.add_argument("--selected-step", type=int, default=120)
     ap.add_argument("--beta", type=float, default=2.0)
     ap.add_argument("--lam-rpo", type=float, default=0.08)
     ap.add_argument("--lam-kl", type=float, default=0.25)
@@ -184,6 +258,7 @@ def main() -> None:
 
     cfg = TinyERC5Config(
         steps=args.steps,
+        selected_step=args.selected_step,
         beta=args.beta,
         lam_rpo=args.lam_rpo,
         lam_kl=args.lam_kl,
@@ -237,6 +312,9 @@ def main() -> None:
             out_dir=args.out_dir,
             export_dtype=args.export_dtype,
             mlx_cache_limit_gb=args.mlx_cache_limit_gb,
+            row_key_fn=row_entry_hex,
+            source_export="tiny-erc5-dpo",
+            selected_step=cfg.selected_step,
         )
     else:
         export_cfg = run_pytorch_cuda_backend(
@@ -250,6 +328,10 @@ def main() -> None:
             out_dir=args.out_dir,
             export_dtype=args.export_dtype,
             device=args.device,
+            preset_name="tiny-erc5",
+            source_export="tiny-erc5-dpo-pytorch",
+            row_key_fn=pytorch_b30_row_key,
+            selected_step=cfg.selected_step,
         )
     print(f"[train_tinyerc5_dpo] Completed in {time.perf_counter() - t0:.1f}s -> {args.out_dir}")
     print(json.dumps(export_cfg, indent=2))
